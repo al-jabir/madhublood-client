@@ -3,12 +3,13 @@ import { Link } from "react-router-dom";
 import { communityApi, type Stats } from "../api/community.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
-export function CommunityStats() {
+export function CommunityStats({ enabled = true }: { enabled?: boolean }) {
   const { en } = usePrefs();
   const q = useQuery({
     queryKey: ["community-stats"],
     queryFn: communityApi.stats,
     refetchInterval: 60000,
+    enabled,
   });
   const metrics = [
     [

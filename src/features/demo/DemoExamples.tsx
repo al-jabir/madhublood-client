@@ -5,7 +5,13 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { toast } from "sonner";
 import { errorText } from "@/utils/error-text";
-export function DemoExamples({ manage = false }: { manage?: boolean }) {
+export function DemoExamples({
+  manage = false,
+  enabled = true,
+}: {
+  manage?: boolean;
+  enabled?: boolean;
+}) {
   const { en } = usePrefs();
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -13,6 +19,7 @@ export function DemoExamples({ manage = false }: { manage?: boolean }) {
     queryKey: ["demo-data"],
     queryFn: demoApi.list,
     retry: false,
+    enabled,
   });
   async function change(clear: boolean) {
     if (

@@ -10,12 +10,13 @@ import { errorText } from "@/utils/error-text";
 import { Failure } from "@/components/feedback/Failure";
 import { requestLabel } from "@/features/blood-requests/request-labels";
 import "../community-tools.css";
-export function AnnouncementBanner() {
+export function AnnouncementBanner({ enabled = true }: { enabled?: boolean }) {
   const { en } = usePrefs();
   const q = useQuery({
     queryKey: ["community-announcement"],
     queryFn: communityToolsApi.announcement,
     refetchInterval: 60000,
+    enabled,
   });
   if (
     !q.data?.enabled ||

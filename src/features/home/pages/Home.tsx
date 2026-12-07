@@ -60,28 +60,28 @@ export function Home() {
   const platform = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 15000,
-    refetchInterval: 15000,
+    staleTime: 30000,
   });
 
   const isMaintenance = Boolean(platform.data?.maintenance);
   const isAdmin = Boolean(
     me && (me.roles.includes("admin") || me.roles.includes("super-admin")),
   );
+  const canLoadLive = platform.isSuccess && (!isMaintenance || isAdmin);
 
-  // Live Queries from Server (paused during maintenance unless admin)
+  // Live Queries from Server (paused until platform check succeeds and not in maintenance unless admin)
   const locations = useQuery({
     queryKey: ["locations", 50],
     queryFn: () => locationsApi.list(50),
     staleTime: 600000,
-    enabled: !isMaintenance || isAdmin,
+    enabled: canLoadLive,
   });
 
   const urgentRequests = useQuery({
     queryKey: ["requests", "home"],
     queryFn: () => communityToolsApi.urgent({ page: 1 }),
     staleTime: 60000,
-    enabled: !isMaintenance || isAdmin,
+    enabled: canLoadLive,
   });
 
   const activeDonors = useQuery({
@@ -93,7 +93,7 @@ export function Home() {
         page: 1,
       }),
     staleTime: 60000,
-    enabled: !isMaintenance || isAdmin,
+    enabled: canLoadLive,
   });
 
   // Handlers
@@ -179,7 +179,7 @@ export function Home() {
 
   return (
     <>
-      <AnnouncementBanner />
+      <AnnouncementBanner enabled={canLoadLive} />
       {/* ======================================================================
           1. HERO SECTION (রক্তের বন্ধনে বাঁচুক একটি জীবন + Quick Request Form)
           ====================================================================== */}
@@ -529,7 +529,7 @@ export function Home() {
         </div>
       </section>
 
-      <CommunityStats />
+      <CommunityStats enabled={canLoadLive} />
       {/* ======================================================================
           3. EMERGENCY BLOOD REQUESTS (জরুরি রক্তের প্রয়োজন)
           ====================================================================== */}
@@ -716,7 +716,7 @@ export function Home() {
       </section>
 
       <div className="section-wrapper">
-        <DemoExamples />
+        <DemoExamples enabled={canLoadLive} />
       </div>
       {/* ======================================================================
           5. HOW IT WORKS (সহজ ৪টি ধাপে শুরু করুন)

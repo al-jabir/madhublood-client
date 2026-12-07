@@ -6,11 +6,7 @@ import { RootLayout } from "@/layouts/RootLayout";
 import { Info } from "@/components/feedback/Info";
 import { RequireUser } from "@/features/auth/components/RequireUser";
 import { content } from "@/i18n/content";
-const Home = lazy(() =>
-  import("@/features/home/pages/Home").then((module) => ({
-    default: module.Home,
-  })),
-);
+import { Home } from "@/features/home/pages/Home";
 const Donors = lazy(() =>
   import("@/features/donors/pages/Donors").then((module) => ({
     default: module.Donors,

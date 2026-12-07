@@ -7,8 +7,7 @@ export function PlatformNotice() {
   const { data } = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 15000,
-    refetchInterval: 30000,
+    staleTime: 30000,
   });
   if (
     !data ||

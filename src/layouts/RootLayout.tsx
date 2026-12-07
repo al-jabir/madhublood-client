@@ -44,8 +44,8 @@ export function RootLayout() {
   const platformQuery = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 15000,
-    refetchInterval: 15000,
+    staleTime: 30000,
+    refetchInterval: 30000,
   });
 
   const isMaintenance = Boolean(platformQuery.data?.maintenance);
@@ -78,7 +78,11 @@ export function RootLayout() {
       </>
     );
 
-  if (!isAuthRoute && (platformQuery.isPending || platformQuery.isError))
+  const isHomeRoute = pathname === "/";
+  if (
+    !isAuthRoute &&
+    (platformQuery.isError || (platformQuery.isPending && !isHomeRoute))
+  )
     return platformQuery.isPending ? (
       <Loading fullscreen />
     ) : (

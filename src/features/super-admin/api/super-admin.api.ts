@@ -7,7 +7,7 @@ export const superAdminApi = {
         maintenance: boolean;
         registrationOpen: boolean;
         supportMessage: string;
-      }>("/platform")
+      }>("/platform", { timeout: 15000 })
     ).data,
   settings: async () =>
     (
