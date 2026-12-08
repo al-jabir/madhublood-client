@@ -10,9 +10,12 @@ import { Loading } from "@/components/feedback/Loading";
 import { Failure } from "@/components/feedback/Failure";
 import { Field } from "@/components/ui/Field";
 import { errorText } from "@/utils/error-text";
+import { usePrefs } from "@/store/preferences.store";
+import { t } from "@/i18n/translate";
 import { LocationSelector } from "@/features/locations/components/LocationSelector";
 
 export function DonorProfile() {
+  const { en } = usePrefs();
   const { data: me } = useMe();
   const q = useQuery({
     queryKey: ["profile"],
@@ -43,7 +46,7 @@ export function DonorProfile() {
               ? { lastDonation: form.get("lastDonation") }
               : {}),
           });
-          toast.success("Profile saved");
+          toast.success(t(en, "প্রোফাইল সংরক্ষণ হয়েছে", "Profile saved"));
           qc.setQueryData(["profile"], saved);
           await Promise.all([
             qc.invalidateQueries({ queryKey: ["donors"] }),
@@ -56,14 +59,20 @@ export function DonorProfile() {
         }
       }}
     >
-      <Field label="Blood group">
+      <Field label={t(en, "রক্তের গ্রুপ", "Blood group")}>
         <select name="bloodGroup" defaultValue={d?.bloodGroup}>
           {groups.map((g) => (
             <option key={g}>{g}</option>
           ))}
         </select>
       </Field>
-      <Field label="General area (never your home address)">
+      <Field
+        label={t(
+          en,
+          "সাধারণ এলাকা (কখনো বাসার ঠিকানা নয়)",
+          "General area (never your home address)",
+        )}
+      >
         <LocationSelector
           defaultLocationId={d?.locationId ?? me?.locationId}
           defaultArea={
@@ -71,7 +80,13 @@ export function DonorProfile() {
           }
         />
       </Field>
-      <Field label="Last donation date (optional)">
+      <Field
+        label={t(
+          en,
+          "সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক)",
+          "Last donation date (optional)",
+        )}
+      >
         <DatePicker
           name="lastDonation"
           defaultValue={d?.lastDonation}
@@ -79,16 +94,38 @@ export function DonorProfile() {
         />
       </Field>
       {[
-        ["available", "I am available to receive requests"],
+        [
+          "available",
+          t(
+            en,
+            "আমি রক্তের অনুরোধ পেতে প্রস্তুত",
+            "I am available to receive requests",
+          ),
+        ],
         [
           "directoryConsent",
-          "Show my name and general area in the public donor directory",
+          t(
+            en,
+            "পাবলিক দাতা তালিকায় আমার নাম ও সাধারণ এলাকা দেখান",
+            "Show my name and general area in the public donor directory",
+          ),
         ],
         [
           "contactConsent",
-          "Share my phone with request owners only when I accept",
+          t(
+            en,
+            "আমি অনুরোধ গ্রহণ করলে কেবল অনুরোধকারীর সঙ্গে ফোন শেয়ার করুন",
+            "Share my phone with request owners only when I accept",
+          ),
         ],
-        ["notificationConsent", "Receive in-app matching request alerts"],
+        [
+          "notificationConsent",
+          t(
+            en,
+            "মিলে যাওয়া অনুরোধের ইন-অ্যাপ সতর্কতা পান",
+            "Receive in-app matching request alerts",
+          ),
+        ],
       ].map(([name, label]) => (
         <label key={name} className="checkbox span2">
           <input
@@ -108,11 +145,14 @@ export function DonorProfile() {
         </label>
       ))}
       <p className="notice span2">
-        Availability expresses willingness, not medical eligibility. A qualified
-        clinician must assess each donation.
+        {t(
+          en,
+          "উপলব্ধতা মানে রক্তদানের ইচ্ছা, চিকিৎসাগত যোগ্যতা নয়। প্রতিটি রক্তদান একজন যোগ্য চিকিৎসককে যাচাই করতে হবে।",
+          "Availability expresses willingness, not medical eligibility. A qualified clinician must assess each donation.",
+        )}
       </p>
       <button className="button" disabled={busy}>
-        Save profile & consent
+        {t(en, "প্রোফাইল ও সম্মতি সংরক্ষণ করুন", "Save profile & consent")}
       </button>
     </form>
   );

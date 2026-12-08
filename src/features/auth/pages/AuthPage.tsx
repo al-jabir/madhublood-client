@@ -28,7 +28,7 @@ export function AuthPage({ mode }: { mode: "register" | "login" }) {
   const location = useLocation();
   const returnTo = returnToFrom(location.state);
   const register = mode === "register";
-  const schema = authSchema(register);
+  const schema = authSchema(register, en);
   const {
     register: r,
     handleSubmit,

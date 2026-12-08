@@ -12,8 +12,11 @@ import { Failure } from "@/components/feedback/Failure";
 import { Empty } from "@/components/feedback/Empty";
 import { Field } from "@/components/ui/Field";
 import { errorText } from "@/utils/error-text";
+import { usePrefs } from "@/store/preferences.store";
+import { t } from "@/i18n/translate";
 
 export function Donations() {
+  const { en } = usePrefs();
   const [date, setDate] = useState("");
   const pagination = useCursorNavigation("");
   const q = useQuery({
@@ -22,20 +25,28 @@ export function Donations() {
   });
   return (
     <div className="panel">
-      <h2>My donation history</h2>
+      <h2>{t(en, "আমার রক্তদানের ইতিহাস", "My donation history")}</h2>
       <form
         className="inline-form"
         onSubmit={async (e) => {
           e.preventDefault();
           const form = e.currentTarget;
           if (!date) {
-            toast.error("Choose a donation date first");
+            toast.error(
+              t(
+                en,
+                "প্রথমে রক্তদানের তারিখ নির্বাচন করুন",
+                "Choose a donation date first",
+              ),
+            );
             return;
           }
           try {
             await donationsApi.record(Object.fromEntries(new FormData(form)));
             qc.invalidateQueries({ queryKey: ["donations"] });
-            toast.success("Donation recorded");
+            toast.success(
+              t(en, "রক্তদান নথিভুক্ত হয়েছে", "Donation recorded"),
+            );
             form.reset();
             setDate("");
             qc.invalidateQueries({ queryKey: ["community-stats"] });
@@ -44,7 +55,7 @@ export function Donations() {
           }
         }}
       >
-        <Field label="Donation date">
+        <Field label={t(en, "রক্তদানের তারিখ", "Donation date")}>
           <DatePicker
             name="date"
             value={date}
@@ -53,10 +64,12 @@ export function Donations() {
             max={new Date().toLocaleDateString("en-CA")}
           />
         </Field>
-        <Field label="Hospital">
+        <Field label={t(en, "হাসপাতাল", "Hospital")}>
           <input name="hospital" required minLength={2} maxLength={150} />
         </Field>
-        <button className="button">Record donation</button>
+        <button className="button">
+          {t(en, "রক্তদান নথিভুক্ত করুন", "Record donation")}
+        </button>
       </form>
       {q.isError ? (
         <Failure error={q.error} />

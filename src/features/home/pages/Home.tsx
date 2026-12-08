@@ -1,4 +1,5 @@
 import { useMe } from "@/features/auth/hooks/useMe";
+import { canVolunteer } from "@/utils/volunteer-permissions";
 import { AnnouncementBanner } from "@/features/community-tools/components/MemberTools";
 import { CommunityStats } from "../components/CommunityStats";
 import { DemoExamples } from "@/features/demo/DemoExamples";
@@ -37,8 +38,13 @@ import { MaintenanceView } from "../components/MaintenanceView";
 
 export function Home() {
   const { en } = usePrefs();
-  const { data: me } = useMe();
+  const { data: me, isPending: mePending } = useMe();
   const nav = useNavigate();
+  // Only authorized volunteers/admins can submit blood requests.
+  const canCreateRequest = canVolunteer(me, "submit-referrals");
+  // Keep the form for signed-out visitors (they may sign in as a volunteer and
+  // continue), but replace it with guidance for members who cannot submit.
+  const showQuickForm = mePending || !me || canCreateRequest;
 
   // Quick Request Form State (Hero Section)
   const [quickBlood, setQuickBlood] = useState("O+");
@@ -99,6 +105,12 @@ export function Home() {
   // Handlers
   function handleQuickRequestSubmit(e: FormEvent) {
     e.preventDefault();
+    // Signed-out visitors are sent through sign-in first. Signed-in members who
+    // cannot submit are never sent to the restricted form.
+    if (me && !canCreateRequest) {
+      nav("/requests");
+      return;
+    }
     nav("/requests/new", {
       state: {
         prefill: {
@@ -259,97 +271,134 @@ export function Home() {
                 </span>
               </div>
 
-              <form
-                onSubmit={handleQuickRequestSubmit}
-                className="quick-form-grid"
-              >
-                <div className="quick-field-group">
-                  <label htmlFor="quick-blood" className="quick-field-label">
-                    {t(en, "প্রয়োজনীয় রক্তের গ্রুপ", "Required Blood Group")}
-                  </label>
-                  <select
-                    id="quick-blood"
-                    value={quickBlood}
-                    onChange={(e) => setQuickBlood(e.target.value)}
-                    className="quick-field-select"
-                    required
-                  >
-                    {groups.map((g) => (
-                      <option key={g} value={g}>
-                        {g}
-                      </option>
-                    ))}
-                  </select>
-                </div>
+              {showQuickForm ? (
+                <form
+                  onSubmit={handleQuickRequestSubmit}
+                  className="quick-form-grid"
+                >
+                  <div className="quick-field-group">
+                    <label htmlFor="quick-blood" className="quick-field-label">
+                      {t(
+                        en,
+                        "প্রয়োজনীয় রক্তের গ্রুপ",
+                        "Required Blood Group",
+                      )}
+                    </label>
+                    <select
+                      id="quick-blood"
+                      value={quickBlood}
+                      onChange={(e) => setQuickBlood(e.target.value)}
+                      className="quick-field-select"
+                      required
+                    >
+                      {groups.map((g) => (
+                        <option key={g} value={g}>
+                          {g}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
 
-                <div className="quick-two-cols">
+                  <div className="quick-two-cols">
+                    <div className="quick-field-group">
+                      <label
+                        htmlFor="quick-contact"
+                        className="quick-field-label"
+                      >
+                        {t(en, "মোবাইল নম্বর", "Mobile Number")}
+                      </label>
+                      <input
+                        id="quick-contact"
+                        type="tel"
+                        value={quickPhone}
+                        onChange={(e) => setQuickPhone(e.target.value)}
+                        placeholder="01XXXXXXXXX"
+                        className="quick-field-input"
+                        pattern="01[3-9][0-9]{8}"
+                        maxLength={11}
+                        autoComplete="tel"
+                        required
+                      />
+                    </div>
+                    <div className="quick-field-group">
+                      <label
+                        htmlFor="quick-units"
+                        className="quick-field-label"
+                      >
+                        {t(en, "ব্যাগের সংখ্যা", "Units (Bags)")}
+                      </label>
+                      <input
+                        id="quick-units"
+                        type="number"
+                        min={1}
+                        max={20}
+                        value={quickUnits}
+                        onChange={(e) => setQuickUnits(Number(e.target.value))}
+                        className="quick-field-input"
+                        required
+                      />
+                    </div>
+                  </div>
+
                   <div className="quick-field-group">
                     <label
-                      htmlFor="quick-contact"
+                      htmlFor="quick-hospital"
                       className="quick-field-label"
                     >
-                      {t(en, "মোবাইল নম্বর", "Mobile Number")}
+                      {t(en, "হাসপাতালের নাম ও এলাকা", "Hospital & Area")}
                     </label>
                     <input
-                      id="quick-contact"
-                      type="tel"
-                      value={quickPhone}
-                      onChange={(e) => setQuickPhone(e.target.value)}
-                      placeholder="01XXXXXXXXX"
-                      className="quick-field-input"
-                      pattern="01[3-9][0-9]{8}"
-                      maxLength={11}
-                      autoComplete="tel"
-                      required
-                    />
-                  </div>
-                  <div className="quick-field-group">
-                    <label htmlFor="quick-units" className="quick-field-label">
-                      {t(en, "ব্যাগের সংখ্যা", "Units (Bags)")}
-                    </label>
-                    <input
-                      id="quick-units"
-                      type="number"
-                      min={1}
-                      max={20}
-                      value={quickUnits}
-                      onChange={(e) => setQuickUnits(Number(e.target.value))}
+                      id="quick-hospital"
+                      type="text"
+                      value={quickHospital}
+                      onChange={(e) => setQuickHospital(e.target.value)}
+                      placeholder={t(
+                        en,
+                        "যেমন: মধুপুর উপজেলা স্বাস্থ্য কমপ্লেক্স",
+                        "e.g. Madhupur Upazila Health Complex",
+                      )}
                       className="quick-field-input"
                       required
                     />
                   </div>
-                </div>
 
-                <div className="quick-field-group">
-                  <label htmlFor="quick-hospital" className="quick-field-label">
-                    {t(en, "হাসপাতালের নাম ও এলাকা", "Hospital & Area")}
-                  </label>
-                  <input
-                    id="quick-hospital"
-                    type="text"
-                    value={quickHospital}
-                    onChange={(e) => setQuickHospital(e.target.value)}
-                    placeholder={t(
-                      en,
-                      "যেমন: মধুপুর উপজেলা স্বাস্থ্য কমপ্লেক্স",
-                      "e.g. Madhupur Upazila Health Complex",
-                    )}
-                    className="quick-field-input"
-                    required
-                  />
-                </div>
-
-                <button type="submit" className="btn-post-emergency">
-                  <Send size={16} />
-                  <span>
+                  <button type="submit" className="btn-post-emergency">
+                    <Send size={16} />
+                    <span>
+                      {t(
+                        en,
+                        "জরুরি রক্তের অনুরোধ পোস্ট করুন",
+                        "Post Emergency Blood Request",
+                      )}
+                    </span>
+                  </button>
+                </form>
+              ) : (
+                <div className="quick-request-guidance">
+                  <p className="quick-field-label">
                     {t(
                       en,
-                      "জরুরি রক্তের অনুরোধ পোস্ট করুন",
-                      "Post Emergency Blood Request",
+                      "রক্তের অনুরোধ শুধু অনুমোদিত স্বেচ্ছাসেবক ও অ্যাডমিন যোগ করেন।",
+                      "Only authorized volunteers and administrators can add blood requests.",
                     )}
-                  </span>
-                </button>
-              </form>
+                  </p>
+                  <p className="muted">
+                    {t(
+                      en,
+                      "প্রয়োজনে আপনার তথ্য একজন স্বেচ্ছাসেবককে জানান। তাঁরা পরিবারের অনুমতি নিয়ে অনুরোধ যোগ করবেন। আপনি প্রকাশিত অনুরোধ দেখতে ও সাড়া দিতে পারবেন।",
+                      "Share your need with a volunteer. They will add it with the family’s permission. You can browse and respond to published requests.",
+                    )}
+                  </p>
+                  <div className="button-row">
+                    <Link className="button" to="/requests">
+                      {t(en, "প্রকাশিত অনুরোধ দেখুন", "Browse requests")}
+                    </Link>
+                    <Link className="button secondary" to="/how-it-works">
+                      {t(en, "যেভাবে কাজ করে", "How it works")}
+                    </Link>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>

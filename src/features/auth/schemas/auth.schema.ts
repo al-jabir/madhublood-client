@@ -1,5 +1,5 @@
 import { z } from "zod";
-export function authSchema(register: boolean) {
+export function authSchema(register: boolean, en = true) {
   return z
     .object({
       email: z.string().trim().toLowerCase().pipe(z.email().max(254)),
@@ -11,7 +11,7 @@ export function authSchema(register: boolean) {
       consent: register ? z.literal(true) : z.boolean().optional(),
     })
     .refine((data) => !register || data.password === data.confirmPassword, {
-      message: "Passwords do not match",
+      message: en ? "Passwords do not match" : "পাসওয়ার্ড দুটি মিলছে না।",
       path: ["confirmPassword"],
     });
 }

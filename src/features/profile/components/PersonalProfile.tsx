@@ -28,7 +28,11 @@ export function PersonalProfile() {
       qc.setQueryData(["me"], user);
       await qc.invalidateQueries({ queryKey: ["profile"] });
       toast.success(
-        "Personal profile saved. You can now create requests or set up your donor profile.",
+        t(
+          en,
+          "ব্যক্তিগত প্রোফাইল সংরক্ষণ হয়েছে। এখন আপনি দাতা প্রোফাইল সেটআপ করতে বা অনুরোধে সাড়া দিতে পারবেন।",
+          "Personal profile saved. You can now set up your donor profile or respond to requests.",
+        ),
       );
     } catch (error) {
       toast.error(errorText(error));
@@ -42,14 +46,22 @@ export function PersonalProfile() {
         {t(en, "ব্যক্তিগত তথ্য", "Personal information")}
       </h2>
       <p className="notice span2">
-        Your email and contact phone stay private.{" "}
+        {t(
+          en,
+          "আপনার ইমেইল ও যোগাযোগের ফোন গোপন থাকবে।",
+          "Your email and contact phone stay private.",
+        )}{" "}
         {me?.emailVerified ? (
-          "Your email address is verified."
+          t(en, "আপনার ইমেইল যাচাইকৃত।", "Your email address is verified.")
         ) : (
           <>
-            Your email is not verified yet.{" "}
+            {t(
+              en,
+              "আপনার ইমেইল এখনো যাচাই হয়নি।",
+              "Your email is not verified yet.",
+            )}{" "}
             <Link className="text-link" to="/verify-email">
-              Verify your email →
+              {t(en, "ইমেইল যাচাই করুন →", "Verify your email →")}
             </Link>
           </>
         )}
@@ -84,8 +96,11 @@ export function PersonalProfile() {
           pattern="01[3-9][0-9]{8}"
         />
         <small>
-          Needed only when you choose to be available as a donor or share your
-          contact after accepting a request.
+          {t(
+            en,
+            "কেবল আপনি দাতা হিসেবে প্রস্তুত থাকতে চাইলে বা অনুরোধ গ্রহণের পর যোগাযোগ শেয়ার করতে চাইলে এটি প্রয়োজন।",
+            "Needed only when you choose to be available as a donor or share your contact after accepting a request.",
+          )}
         </small>
       </Field>
       <Field label={t(en, "লিঙ্গ (ঐচ্ছিক)", "Gender (optional)")}>
@@ -105,9 +120,11 @@ export function PersonalProfile() {
         />
       </Field>
       <p className="muted span2">
-        No exact home address, national ID or medical history is requested.
-        Blood group, last donation, availability and public/contact consent are
-        in the optional donor section below.
+        {t(
+          en,
+          "সঠিক বাসার ঠিকানা, জাতীয় পরিচয়পত্র বা চিকিৎসার ইতিহাস চাওয়া হয় না। রক্তের গ্রুপ, সর্বশেষ রক্তদান, প্রস্তুতি এবং পাবলিক/যোগাযোগ সম্মতি নিচের ঐচ্ছিক দাতা অংশে আছে।",
+          "No exact home address, national ID or medical history is requested. Blood group, last donation, availability and public/contact consent are in the optional donor section below.",
+        )}
       </p>
       <button className="button" disabled={busy}>
         {busy
