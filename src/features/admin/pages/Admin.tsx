@@ -27,6 +27,7 @@ import {
   Moon,
   Languages,
   HeartHandshake,
+  Heart,
 } from "lucide-react";
 import { toast } from "sonner";
 import { adminApi } from "../api/admin.api";
@@ -124,6 +125,7 @@ export function Admin() {
       label: t(en, "রক্তদাতা যাচাই", "Donor verification"),
       icon: ShieldCheck,
     },
+    ...(administrator ? [{ key: "donations", label: t(en, "রক্তদানের ইতিহাস যাচাই", "Donation record review"), icon: Heart }] : []),
     { key: "reports", label: t(en, "অভিযোগ", "Reports"), icon: Flag },
     ...(administrator
       ? [
@@ -176,6 +178,7 @@ export function Admin() {
           : { donorsAfter: pagination.after },
       ),
   });
+  const donationQueue = useQuery({ queryKey: ["moderation", "donations", pagination.after], enabled: !!administrator && selected.key === "donations", queryFn: () => adminApi.donationQueue(pagination.after) });
   async function moderate(path: string, data: unknown) {
     setBusy(true);
     try {
@@ -187,6 +190,11 @@ export function Admin() {
     } finally {
       setBusy(false);
     }
+  }
+  async function reviewDonation(id: string, status: "verified" | "rejected") {
+    setBusy(true);
+    try { await adminApi.reviewDonation(id, status); await qc.invalidateQueries({ queryKey: ["moderation", "donations"] }); toast.success(t(en, "রক্তদানের রেকর্ড পর্যালোচনা হয়েছে", "Donation record reviewed")); }
+    catch (e) { toast.error(errorText(e)); } finally { setBusy(false); }
   }
   return (
     <RequireUser adminOnly>
@@ -340,6 +348,11 @@ export function Admin() {
                     </Link>
                   </div>
                 </>
+              ) : selected.key === "donations" ? (
+                <section className="panel admin-queue">
+                  {donationQueue.isPending ? <Loading /> : donationQueue.isError ? <Failure error={donationQueue.error} /> : donationQueue.data.items.length ? donationQueue.data.items.map((record) => <div className="list-row" key={record._id}><span><strong>{record.date} · {record.hospital}</strong><small>{t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}</small></span><div className="button-row"><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "verified")}>{t(en, "যাচাই করে অনুমোদন", "Verify & approve")}</button><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "rejected")}>{t(en, "প্রত্যাখ্যান", "Reject")}</button></div></div>) : <Empty text={t(en, "যাচাইয়ের জন্য কোনো রেকর্ড নেই।", "No donation records awaiting review.")} />}
+                  <CursorPager navigation={pagination} busy={donationQueue.isFetching || busy} nextCursor={donationQueue.data?.nextCursor} />
+                </section>
               ) : ["requests", "donors"].includes(selected.key) ? (
                 <section className="panel admin-queue">
                   {q.isPending ? (

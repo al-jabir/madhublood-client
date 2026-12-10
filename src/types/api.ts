@@ -98,6 +98,11 @@ export interface DonationRecord {
   _id: string;
   date: string;
   hospital: string;
+  locationId: string;
+  area?: string;
+  locationLabel?: string;
+  request?: string;
+  status: "pending" | "verified" | "rejected";
 }
 export interface InAppNotification {
   _id: string;

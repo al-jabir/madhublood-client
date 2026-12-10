@@ -8,4 +8,6 @@ export const donationsApi = {
       })
     ).data,
   record: (data: unknown) => api.post("/donors/donations", data),
+  summary: async () => (await api.get<{ lastDonation?: string; nextEligibleDate?: string; totalDonations: number; milestone?: string }>("/donors/donations/summary")).data,
+  remove: (id: string) => api.delete(`/donors/donations/${id}`),
 };

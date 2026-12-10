@@ -19,7 +19,7 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { notificationsApi } from "@/features/notifications/api/notifications.api";
-import { Failure } from "@/components/feedback/Failure";
+import { ConnectionUnavailable } from "@/components/feedback/ConnectionUnavailable";
 import { Loading } from "@/components/feedback/Loading";
 import { content } from "@/i18n/content";
 import { PlatformNotice } from "@/features/super-admin/components/PlatformNotice";
@@ -86,17 +86,10 @@ export function RootLayout() {
     return platformQuery.isPending ? (
       <Loading fullscreen />
     ) : (
-      <main id="main" className="page">
-        <Failure error={platformQuery.error} />
-        <button
-          type="button"
-          className="button"
-          onClick={() => platformQuery.refetch()}
-        >
-          {t(en, "আবার চেষ্টা করুন", "Try again")}
-        </button>
-        <Link to="/admin/login">{t(en, "অ্যাডমিন লগইন", "Admin sign in")}</Link>
-      </main>
+      <ConnectionUnavailable
+        busy={platformQuery.isFetching}
+        onRetry={() => void platformQuery.refetch()}
+      />
     );
 
   return (

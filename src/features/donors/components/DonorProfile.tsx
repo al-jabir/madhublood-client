@@ -1,4 +1,3 @@
-import { DatePicker } from "@/components/ui/DatePicker";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { donorsApi } from "@/features/donors/api/donors.api";
 import { useState } from "react";
@@ -42,9 +41,6 @@ export function DonorProfile() {
             directoryConsent: form.get("directoryConsent") === "on",
             contactConsent: form.get("contactConsent") === "on",
             notificationConsent: form.get("notificationConsent") === "on",
-            ...(form.get("lastDonation")
-              ? { lastDonation: form.get("lastDonation") }
-              : {}),
           });
           toast.success(t(en, "প্রোফাইল সংরক্ষণ হয়েছে", "Profile saved"));
           qc.setQueryData(["profile"], saved);
@@ -80,19 +76,7 @@ export function DonorProfile() {
           }
         />
       </Field>
-      <Field
-        label={t(
-          en,
-          "সর্বশেষ রক্তদানের তারিখ (ঐচ্ছিক)",
-          "Last donation date (optional)",
-        )}
-      >
-        <DatePicker
-          name="lastDonation"
-          defaultValue={d?.lastDonation}
-          max={new Date().toLocaleDateString("en-CA")}
-        />
-      </Field>
+      <p className="notice span2">{t(en, "সর্বশেষ রক্তদানের তারিখ যাচাইকৃত রেকর্ড থেকে স্বয়ংক্রিয়ভাবে দেখানো হয়।", "Last donation date is calculated from verified donation records.")}</p>
       {[
         [
           "available",

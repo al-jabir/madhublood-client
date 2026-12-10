@@ -90,11 +90,13 @@ export function DonorEligibilityCard({
         </div>
         <div>
           <h4>
-            {isEligible
+            {!lastDonation
+              ? t(en, "যাচাইকৃত রক্তদানের ইতিহাস নেই", "No verified donation history")
+              : isEligible
               ? t(
                   en,
-                  "রক্তদানের বর্তমান অবস্থা: প্রস্তুত",
-                  "Blood Donation Status: Eligible",
+                  "আনুমানিক বিরতির সময় শেষ",
+                  "Estimated recovery interval complete",
                 )
               : t(
                   en,
@@ -103,16 +105,18 @@ export function DonorEligibilityCard({
                 )}
           </h4>
           <p>
-            {isEligible
+            {!lastDonation
+              ? t(en, "রেকর্ড যোগ করলে আনুমানিক তারিখ দেখানো হবে। চিকিৎসাগত যোগ্যতা চিকিৎসক নির্ধারণ করবেন।", "An estimate will appear after a verified record. A clinician determines medical eligibility.")
+              : isEligible
               ? t(
                   en,
-                  "আপনি সুস্থ থাকলে যে কোনো সময় জরুরি প্রয়োজনে রক্তদান করতে পারেন।",
-                  "You have completed the required recovery interval and can donate.",
+                  "এটি শুধু আনুমানিক হিসাব; রক্তদানের আগে চিকিৎসকের মূল্যায়ন জরুরি।",
+                  "This is an estimate only; clinical assessment is required before donation.",
                 )
               : t(
                   en,
                   `শেষ রক্তদানের পর ৯০ দিনের বিশ্রামের সময়কাল চলছে।`,
-                  `Required 90-day recovery interval is currently in progress.`,
+                  `Estimated 90-day recovery interval is in progress; this is not medical clearance.`,
                 )}
           </p>
         </div>
@@ -199,6 +203,7 @@ export function DonorEligibilityCard({
           )}
         </div>
       )}
+      <p className="notice">{t(en, "পরবর্তী তারিখটি আনুমানিক, চিকিৎসাগত অনুমোদন নয়।", "The next date is an estimate, not medical clearance.")}</p>
     </div>
   );
 }

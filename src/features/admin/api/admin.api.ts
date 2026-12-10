@@ -31,4 +31,6 @@ export const adminApi = {
   moderate: (path: string, data: unknown) => api.post(path, data),
   resolve: (tab: "reports" | "tickets", id: string) =>
     api.post(`/admin/${tab}/${id}/resolve`, {}),
+  donationQueue: async (after?: string) => (await api.get<Items<import("@/types/api").DonationRecord>>("/donors/donations/pending", { params: { after } })).data,
+  reviewDonation: (id: string, status: "verified" | "rejected") => api.post(`/donors/donations/${id}/review`, { status }),
 };

@@ -14,6 +14,8 @@ import { Field } from "@/components/ui/Field";
 import { errorText } from "@/utils/error-text";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { LocationSelector } from "@/features/locations/components/LocationSelector";
+import { Award, Trash2 } from "lucide-react";
 
 export function Donations() {
   const { en } = usePrefs();
@@ -23,6 +25,7 @@ export function Donations() {
     queryKey: ["donations", pagination.after],
     queryFn: async () => donationsApi.list(pagination.after),
   });
+  const summary = useQuery({ queryKey: ["donations", "summary"], queryFn: donationsApi.summary });
   return (
     <div className="panel">
       <h2>{t(en, "আমার রক্তদানের ইতিহাস", "My donation history")}</h2>
@@ -42,7 +45,9 @@ export function Donations() {
             return;
           }
           try {
-            await donationsApi.record(Object.fromEntries(new FormData(form)));
+            const values = Object.fromEntries(new FormData(form));
+            if (!values.request) delete values.request;
+            await donationsApi.record(values);
             qc.invalidateQueries({ queryKey: ["donations"] });
             toast.success(
               t(en, "রক্তদান নথিভুক্ত হয়েছে", "Donation recorded"),
@@ -50,6 +55,8 @@ export function Donations() {
             form.reset();
             setDate("");
             qc.invalidateQueries({ queryKey: ["community-stats"] });
+            qc.invalidateQueries({ queryKey: ["donations", "summary"] });
+            qc.invalidateQueries({ queryKey: ["profile"] });
           } catch (e) {
             toast.error(errorText(e));
           }
@@ -67,10 +74,14 @@ export function Donations() {
         <Field label={t(en, "হাসপাতাল", "Hospital")}>
           <input name="hospital" required minLength={2} maxLength={150} />
         </Field>
+        <Field label={t(en, "রক্তদানের এলাকা (মধুপুর) / Donation location (Madhupur)", "Donation location (Madhupur)")}>
+          <LocationSelector />
+        </Field>
         <button className="button">
           {t(en, "রক্তদান নথিভুক্ত করুন", "Record donation")}
         </button>
       </form>
+      {summary.data && <div className="list-row"><Award className="red" />{t(en, "যাচাইকৃত মোট রক্তদান", "Verified donations")}: {summary.data.totalDonations}{summary.data.nextEligibleDate ? ` · ${t(en, "পরবর্তী আনুমানিক যোগ্যতার তারিখ", "Estimated next eligible date")}: ${summary.data.nextEligibleDate}` : ""}{summary.data.milestone ? ` · ${t(en, "মাইলফলক", "Milestone")}: ${summary.data.milestone}` : ""}</div>}
       {q.isError ? (
         <Failure error={q.error} />
       ) : q.isPending ? (
@@ -79,7 +90,8 @@ export function Donations() {
         q.data.items.map((d) => (
           <div className="list-row" key={d._id}>
             <Heart className="red" />
-            {d.date} · {d.hospital}
+            {d.date} · {d.hospital} · {d.locationLabel ?? d.area ?? t(en, "মধুপুর", "Madhupur")} · {d.status === "verified" ? t(en, "যাচাইকৃত", "Verified") : d.status === "rejected" ? t(en, "প্রত্যাখ্যাত", "Rejected") : t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
+            {d.status === "pending" && <button type="button" className="button small secondary" aria-label={t(en, "রেকর্ড মুছুন", "Delete record")} onClick={async () => { try { await donationsApi.remove(d._id); await qc.invalidateQueries({ queryKey: ["donations"] }); toast.success(t(en, "রেকর্ড মুছে ফেলা হয়েছে", "Record deleted")); } catch (e) { toast.error(errorText(e)); } }}><Trash2 size={14} /></button>}
           </div>
         ))
       ) : (
