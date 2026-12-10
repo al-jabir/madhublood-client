@@ -4,6 +4,7 @@ import { locationsApi } from "../api/locations.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import type { LocationRecord } from "@/types/api";
+import { locationName } from "@/utils/location-label";
 interface LocationSelectorProps {
   id?: string;
   name?: string;
@@ -68,7 +69,7 @@ export function LocationSelector({
         (item) =>
           item.kind !== "municipality" || effective?.kind === "municipality",
       )
-      .map((item) => item.name)
+      .map((item) => locationName(item.name, en))
       .join(", ") || (effectiveId ? defaultArea : "");
   const options = items.filter(
     (item) =>
@@ -85,7 +86,7 @@ export function LocationSelector({
     onChange?.(
       item ?? null,
       ancestry(item)
-        .map((row) => row.name)
+        .map((row) => locationName(row.name, en))
         .join(", "),
     );
   }
@@ -114,7 +115,7 @@ export function LocationSelector({
             </option>
             {upazilas.map((item) => (
               <option key={item._id} value={item._id}>
-                {item.name}
+                {locationName(item.name, en)}
               </option>
             ))}
           </select>
@@ -161,7 +162,7 @@ export function LocationSelector({
             </option>
             {options.map((item) => (
               <option key={item._id} value={item._id}>
-                {item.name}
+                {locationName(item.name, en)}
               </option>
             ))}
           </select>

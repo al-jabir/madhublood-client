@@ -13,6 +13,8 @@ export interface VolunteerRequest {
   bloodGroup: string;
   units: number;
   area: string;
+  locationLabel?: string;
+  locationLabelEn?: string;
   status: string;
   requiredAt: string;
   urgency?: string;

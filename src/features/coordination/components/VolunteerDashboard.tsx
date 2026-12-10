@@ -25,6 +25,7 @@ import { useMe } from "@/features/auth/hooks/useMe";
 import { RequireUser } from "@/features/auth/components/RequireUser";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { canVolunteer } from "@/utils/volunteer-permissions";
 import { Loading } from "@/components/feedback/Loading";
 import { Failure } from "@/components/feedback/Failure";
@@ -178,7 +179,7 @@ export function VolunteerDashboard({
       { dateStyle: "medium", timeStyle: "short" },
     );
     const url = `${window.location.origin}/requests/${r._id}`;
-    const text = `${header}\n${t(en, "রক্তের গ্রুপ", "Blood group")}: ${r.bloodGroup}\n${t(en, "প্রয়োজন", "Units needed")}: ${r.units}\n${t(en, "হাসপাতাল", "Hospital")}: ${r.hospital}\n${t(en, "এলাকা", "Area")}: ${r.area}\n${t(en, "প্রয়োজনের সময়", "Required by")}: ${reqDate}\n${t(en, "বিস্তারিত ও সাড়া দিন", "View details and respond")}: ${url}`;
+    const text = `${header}\n${t(en, "রক্তের গ্রুপ", "Blood group")}: ${r.bloodGroup}\n${t(en, "প্রয়োজন", "Units needed")}: ${r.units}\n${t(en, "হাসপাতাল", "Hospital")}: ${r.hospital}\n${t(en, "এলাকা", "Area")}: ${locationLabel(r, en)}\n${t(en, "প্রয়োজনের সময়", "Required by")}: ${reqDate}\n${t(en, "বিস্তারিত ও সাড়া দিন", "View details and respond")}: ${url}`;
 
     const copyWithFallback = () => {
       const textarea = document.createElement("textarea");
@@ -791,7 +792,7 @@ export function VolunteerDashboard({
                               </div>
                             </div>
                             <h3>{r.hospital}</h3>
-                            <p>{r.area}</p>
+                            <p>{locationLabel(r, en)}</p>
                             {r.representative && (
                               <div className="volunteer-requester-info">
                                 <span>

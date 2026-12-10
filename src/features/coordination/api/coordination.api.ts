@@ -14,6 +14,8 @@ export interface DeskRequest {
   hospital: string;
   bloodGroup: string;
   area: string;
+  locationLabel?: string;
+  locationLabelEn?: string;
   requiredAt: string;
   status: string;
   coordinator: Assignment | null;

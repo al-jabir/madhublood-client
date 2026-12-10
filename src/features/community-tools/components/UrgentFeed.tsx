@@ -5,6 +5,7 @@ import { Clock3, MapPin, Droplets } from "lucide-react";
 import { communityToolsApi } from "../api/community-tools.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { groups } from "@/features/donors/constants/blood-groups";
 import { requestLabel } from "@/features/blood-requests/request-labels";
 import { Field } from "@/components/ui/Field";
@@ -113,7 +114,7 @@ export function UrgentFeed() {
                   <h3>{r.hospital}</h3>
                   <p>
                     <MapPin size={14} />
-                    {r.area}
+                    {locationLabel(r, en)}
                   </p>
                   <p>
                     <Clock3 size={14} />

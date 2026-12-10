@@ -8,6 +8,7 @@ import {
 } from "../api/community-tools.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { qc } from "@/lib/query-client";
 import { errorText } from "@/utils/error-text";
 import { Failure } from "@/components/feedback/Failure";
@@ -273,7 +274,7 @@ export function CommunityOperations() {
                       {r.units} {t(en, "ইউনিট", "units")}
                     </span>
                   </div>
-                  <p>{r.area}</p>
+                  <p>{locationLabel(r, en)}</p>
                   <ul>
                     {r.reasons.map((reason) => (
                       <li key={reason}>{labels[reason] ?? reason}</li>

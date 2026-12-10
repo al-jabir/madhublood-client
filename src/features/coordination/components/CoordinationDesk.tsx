@@ -28,6 +28,7 @@ import {
 import { qc } from "@/lib/query-client";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { requestLabel } from "@/features/blood-requests/request-labels";
 import { Failure } from "@/components/feedback/Failure";
 import { Loading } from "@/components/feedback/Loading";
@@ -258,7 +259,7 @@ export function RequestDesk({ id }: { id: string }) {
             {t(en, "অনুরোধের সমন্বয়", "REQUEST WORKSPACE")}
           </span>
           <h2>{d.request.hospital}</h2>
-          <p>{d.request.area}</p>
+          <p>{locationLabel(d.request, en)}</p>
         </div>
         <span className="coord-blood">{d.request.bloodGroup}</span>
       </div>

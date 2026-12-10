@@ -9,6 +9,7 @@ export interface ApiUser {
   locationId?: string;
   area?: string;
   locationLabel?: string;
+  locationLabelEn?: string;
   gender?: "undisclosed" | "male" | "female" | "other";
   roles: string[];
   volunteerPermissions?: string[];
@@ -37,6 +38,7 @@ export interface DonorCard {
   bloodGroup: string;
   area: string;
   locationLabel?: string;
+  locationLabelEn?: string;
   available: boolean;
   verified: boolean;
 }
@@ -47,6 +49,7 @@ export interface DonorProfile {
   bloodGroup: string;
   area: string;
   locationLabel?: string;
+  locationLabelEn?: string;
   locationId?: string;
   available: boolean;
   verified: boolean;
@@ -79,6 +82,7 @@ export interface BloodRequest {
   hospital: string;
   area: string;
   locationLabel?: string;
+  locationLabelEn?: string;
   locationId?: string;
   requiredAt: string;
   urgency: string;
@@ -101,6 +105,7 @@ export interface DonationRecord {
   locationId: string;
   area?: string;
   locationLabel?: string;
+  locationLabelEn?: string;
   request?: string;
   status: "pending" | "verified" | "rejected";
 }

@@ -10,6 +10,7 @@ import { t } from "@/i18n/translate";
 import { Failure } from "@/components/feedback/Failure";
 import { Empty } from "@/components/feedback/Empty";
 import { Pager } from "@/components/ui/Pager";
+import { locationLabel } from "@/utils/location-label";
 
 export function RequestList({ compact = false }: { compact?: boolean }) {
   const { en } = usePrefs();
@@ -43,7 +44,7 @@ export function RequestList({ compact = false }: { compact?: boolean }) {
               <h3>{r.hospital}</h3>
               <p>
                 <MapPin size={15} />
-                {r.area}
+                {locationLabel(r, en)}
               </p>
               <p>
                 <Droplets size={15} />

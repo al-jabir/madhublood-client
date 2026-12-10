@@ -15,6 +15,7 @@ import {
 import { usePrefs } from "@/store/preferences.store";
 import { groups } from "@/features/donors/constants/blood-groups";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { Loading } from "@/components/feedback/Loading";
 import { Failure } from "@/components/feedback/Failure";
 import { Empty } from "@/components/feedback/Empty";
@@ -395,7 +396,9 @@ export function Donors() {
                 <h3>{d.name}</h3>
                 <p>
                   <MapPin size={15} />
-                  {d.locationLabel || d.area}
+                  <span className="donor-location-label">
+                    {locationLabel(d, en)}
+                  </span>
                 </p>
                 <span className={"badge " + (d.available ? "available" : "")}>
                   {d.available

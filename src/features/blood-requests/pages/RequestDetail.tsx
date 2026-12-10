@@ -9,6 +9,7 @@ import { requestLabel } from "../request-labels";
 import { donorsApi } from "@/features/donors/api/donors.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { requestsApi } from "@/features/blood-requests/api/blood-requests.api";
 import { Link, useParams } from "react-router-dom";
 import { useQuery, useMutation } from "@tanstack/react-query";
@@ -181,7 +182,7 @@ export function RequestDetail() {
           {item.units} {t(en, "ইউনিট", "units")} ·{" "}
           {requestLabel(en, item.component)}
         </h2>
-        <p>{item.area}</p>
+        <p>{locationLabel(item, en)}</p>
         <p>
           {new Date(item.requiredAt).toLocaleString(en ? "en-BD" : "bn-BD")}
         </p>
@@ -203,7 +204,7 @@ export function RequestDetail() {
           id={item.id}
           bloodGroup={item.bloodGroup}
           hospital={item.hospital}
-          area={item.area}
+          area={locationLabel(item, en)}
           units={item.units}
           component={item.component}
           requiredAt={item.requiredAt}

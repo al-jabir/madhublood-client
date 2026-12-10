@@ -14,6 +14,7 @@ import { Field } from "@/components/ui/Field";
 import { errorText } from "@/utils/error-text";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { LocationSelector } from "@/features/locations/components/LocationSelector";
 import { Award, Trash2 } from "lucide-react";
 
@@ -90,7 +91,7 @@ export function Donations() {
         q.data.items.map((d) => (
           <div className="list-row" key={d._id}>
             <Heart className="red" />
-            {d.date} · {d.hospital} · {d.locationLabel ?? d.area ?? t(en, "মধুপুর", "Madhupur")} · {d.status === "verified" ? t(en, "যাচাইকৃত", "Verified") : d.status === "rejected" ? t(en, "প্রত্যাখ্যাত", "Rejected") : t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
+            {d.date} · {d.hospital} · {locationLabel(d, en) || t(en, "মধুপুর", "Madhupur")} · {d.status === "verified" ? t(en, "যাচাইকৃত", "Verified") : d.status === "rejected" ? t(en, "প্রত্যাখ্যাত", "Rejected") : t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
             {d.status === "pending" && <button type="button" className="button small secondary" aria-label={t(en, "রেকর্ড মুছুন", "Delete record")} onClick={async () => { try { await donationsApi.remove(d._id); await qc.invalidateQueries({ queryKey: ["donations"] }); toast.success(t(en, "রেকর্ড মুছে ফেলা হয়েছে", "Record deleted")); } catch (e) { toast.error(errorText(e)); } }}><Trash2 size={14} /></button>}
           </div>
         ))

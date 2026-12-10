@@ -5,6 +5,7 @@ import { BellRing, Megaphone, CheckCircle2 } from "lucide-react";
 import { communityToolsApi } from "../api/community-tools.api";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { qc } from "@/lib/query-client";
 import { errorText } from "@/utils/error-text";
 import { Failure } from "@/components/feedback/Failure";
@@ -189,7 +190,7 @@ export function DonorSuggestions({ id }: { id: string }) {
               <span className="tool-blood">{d.bloodGroup}</span>
               <div>
                 <strong>{d.name}</strong>
-                <small>{d.locationLabel || d.area}</small>
+                <small>{locationLabel(d, en)}</small>
               </div>
               <Link
                 className="text-link"

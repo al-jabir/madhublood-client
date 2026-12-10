@@ -43,6 +43,7 @@ import { Operations, type Tab } from "../components/Operations";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { errorText } from "@/utils/error-text";
+import { locationLabel } from "@/utils/location-label";
 export function Admin() {
   const { data: me } = useMe();
   const { en, dark, toggleLang, toggleTheme } = usePrefs();
@@ -350,7 +351,7 @@ export function Admin() {
                 </>
               ) : selected.key === "donations" ? (
                 <section className="panel admin-queue">
-                  {donationQueue.isPending ? <Loading /> : donationQueue.isError ? <Failure error={donationQueue.error} /> : donationQueue.data.items.length ? donationQueue.data.items.map((record) => <div className="list-row" key={record._id}><span><strong>{record.date} · {record.hospital}</strong><small>{t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}</small></span><div className="button-row"><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "verified")}>{t(en, "যাচাই করে অনুমোদন", "Verify & approve")}</button><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "rejected")}>{t(en, "প্রত্যাখ্যান", "Reject")}</button></div></div>) : <Empty text={t(en, "যাচাইয়ের জন্য কোনো রেকর্ড নেই।", "No donation records awaiting review.")} />}
+                  {donationQueue.isPending ? <Loading /> : donationQueue.isError ? <Failure error={donationQueue.error} /> : donationQueue.data.items.length ? donationQueue.data.items.map((record) => <div className="list-row" key={record._id}><span><strong>{record.date} · {record.hospital}</strong><small>{locationLabel(record, en)} · {t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}</small></span><div className="button-row"><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "verified")}>{t(en, "যাচাই করে অনুমোদন", "Verify & approve")}</button><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "rejected")}>{t(en, "প্রত্যাখ্যান", "Reject")}</button></div></div>) : <Empty text={t(en, "যাচাইয়ের জন্য কোনো রেকর্ড নেই।", "No donation records awaiting review.")} />}
                   <CursorPager navigation={pagination} busy={donationQueue.isFetching || busy} nextCursor={donationQueue.data?.nextCursor} />
                 </section>
               ) : ["requests", "donors"].includes(selected.key) ? (
@@ -405,7 +406,7 @@ export function Admin() {
                                       )}
                                     </p>
                                   )}
-                                  <small>{r.area}</small>
+                                  <small>{locationLabel(r, en)}</small>
                                 </td>
                                 <td>
                                   <span className="badge">
@@ -455,7 +456,7 @@ export function Admin() {
                       <div className="list-row" key={d._id}>
                         <span>
                           <strong>{d.displayName}</strong>
-                          <small>{d.area}</small>
+                          <small>{locationLabel(d, en)}</small>
                         </span>
                         <button
                           className="button secondary"

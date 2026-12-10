@@ -1513,6 +1513,57 @@ html.dark .donation-visual,
   text-decoration: underline;
   cursor: pointer;
 }
+/* Keep donor details comfortably inside each result card. */
+.page.donor-results-page .card-grid {
+  gap: 22px;
+  margin-top: 16px;
+}
+.page.donor-results-page .donor-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 28px 26px;
+}
+.page.donor-results-page .donor-card .card-top {
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.page.donor-results-page .donor-card h3 {
+  min-width: 0;
+  margin: 0 0 10px;
+  overflow-wrap: anywhere;
+}
+.page.donor-results-page .donor-card p {
+  min-width: 0;
+  align-items: flex-start;
+  margin: 0 0 17px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.page.donor-results-page .donor-card p svg {
+  margin-top: 3px;
+}
+.page.donor-results-page .donor-card .donor-location-label {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.page.donor-results-page .donor-card > .badge {
+  margin-bottom: 18px;
+}
+.page.donor-results-page .donor-card .card-link {
+  min-width: 0;
+  gap: 10px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.page.donor-results-page .donor-card .card-link span {
+  min-width: 0;
+  flex: 1;
+}
 @media (max-width: 640px) {
   .page.donor-results-page {
     padding: 28px 16px 40px;
@@ -1530,6 +1581,12 @@ html.dark .donation-visual,
   }
   .donor-reset {
     padding-left: 0;
+  }
+  .page.donor-results-page .card-grid {
+    gap: 16px;
+  }
+  .page.donor-results-page .donor-card {
+    padding: 23px 20px;
   }
 }
 /* Shared spacing for profile, donor and request forms. */

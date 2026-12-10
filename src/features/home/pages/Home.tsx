@@ -27,6 +27,7 @@ import {
 import { usePrefs } from "@/store/preferences.store";
 import { groups } from "@/features/donors/constants/blood-groups";
 import { t } from "@/i18n/translate";
+import { locationLabel } from "@/utils/location-label";
 import { locationsApi } from "@/features/locations/api/locations.api";
 import { communityToolsApi } from "@/features/community-tools/api/community-tools.api";
 import { Failure } from "@/components/feedback/Failure";
@@ -634,7 +635,7 @@ export function Home() {
               <div className="urgent-card-info">
                 <span>
                   <MapPin size={14} />
-                  {req.area}
+                  {locationLabel(req, en)}
                 </span>
                 <span>
                   <Droplets size={14} />
@@ -655,8 +656,8 @@ export function Home() {
                   <a
                     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
                       en
-                        ? `🚨 URGENT BLOOD NEEDED (${req.bloodGroup}) in Madhupur!\n🏥 Hospital: ${req.hospital}\n📍 Area: ${req.area}\n📦 Units: ${req.units}\n🔗 Details: ${window.location.origin}/requests/${req.id}`
-                        : `🚨 জরুরি রক্তের প্রয়োজন (${req.bloodGroup}) - মধুপুর!\n🏥 হাসপাতাল: ${req.hospital}\n📍 এলাকা: ${req.area}\n📦 পরিমাণ: ${req.units} ব্যাগ\n🔗 বিস্তারিত: ${window.location.origin}/requests/${req.id}`,
+                        ? `🚨 URGENT BLOOD NEEDED (${req.bloodGroup}) in Madhupur!\n🏥 Hospital: ${req.hospital}\n📍 Area: ${locationLabel(req, en)}\n📦 Units: ${req.units}\n🔗 Details: ${window.location.origin}/requests/${req.id}`
+                        : `🚨 জরুরি রক্তের প্রয়োজন (${req.bloodGroup}) - মধুপুর!\n🏥 হাসপাতাল: ${req.hospital}\n📍 এলাকা: ${locationLabel(req, en)}\n📦 পরিমাণ: ${req.units} ব্যাগ\n🔗 বিস্তারিত: ${window.location.origin}/requests/${req.id}`,
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -749,7 +750,7 @@ export function Home() {
 
               <div className="donor-meta-row">
                 <span>{t(en, "এলাকা", "Area")}</span>
-                <span className="donor-meta-val">{donor.area}</span>
+                <span className="donor-meta-val">{locationLabel(donor, en)}</span>
               </div>
 
               <Link
