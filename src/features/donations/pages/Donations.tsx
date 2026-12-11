@@ -26,7 +26,14 @@ export function Donations() {
     queryKey: ["donations", pagination.after],
     queryFn: async () => donationsApi.list(pagination.after),
   });
-  const summary = useQuery({ queryKey: ["donations", "summary"], queryFn: donationsApi.summary });
+  const summary = useQuery({
+    queryKey: ["donations", "summary"],
+    queryFn: donationsApi.summary,
+  });
+  const linkableRequests = useQuery({
+    queryKey: ["donations", "linkable-requests"],
+    queryFn: donationsApi.linkableRequests,
+  });
   return (
     <div className="panel">
       <h2>{t(en, "আমার রক্তদানের ইতিহাস", "My donation history")}</h2>
@@ -72,17 +79,67 @@ export function Donations() {
             max={new Date().toLocaleDateString("en-CA")}
           />
         </Field>
-        <Field label={t(en, "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র", "Hospital or care center in Madhupur")}>
+        <Field
+          label={t(
+            en,
+            "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র",
+            "Hospital or care center in Madhupur",
+          )}
+        >
           <input name="hospital" required minLength={2} maxLength={150} />
         </Field>
-        <Field label={t(en, "রক্তদানের এলাকা (মধুপুর) / Donation location (Madhupur)", "Donation location (Madhupur)")}>
+        <Field
+          label={t(
+            en,
+            "রক্তদানের এলাকা (মধুপুর) / Donation location (Madhupur)",
+            "Donation location (Madhupur)",
+          )}
+        >
           <LocationSelector />
         </Field>
+        {!!linkableRequests.data?.items.length && (
+          <Field
+            label={t(
+              en,
+              "সম্পন্ন রক্তের অনুরোধের সঙ্গে যুক্ত করুন (ঐচ্ছিক)",
+              "Link to a completed blood request (optional)",
+            )}
+          >
+            <select name="request" defaultValue="">
+              <option value="">
+                {t(en, "কোনো অনুরোধ নয়", "No linked request")}
+              </option>
+              {linkableRequests.data.items.map((request) => (
+                <option key={request.id} value={request.id}>
+                  {request.bloodGroup} · {request.hospital} ·{" "}
+                  {new Date(request.requiredAt).toLocaleDateString(
+                    en ? "en-BD" : "bn-BD",
+                  )}
+                </option>
+              ))}
+            </select>
+          </Field>
+        )}
         <button className="button">
           {t(en, "রক্তদান নথিভুক্ত করুন", "Record donation")}
         </button>
       </form>
-      {summary.data && <div className="list-row"><Award className="red" />{t(en, "যাচাইকৃত মোট রক্তদান", "Verified donations")}: {summary.data.totalDonations}{summary.data.lastDonation ? ` · ${t(en, "সর্বশেষ রক্তদান", "Last donation")}: ${summary.data.lastDonation}` : ""}{summary.data.nextEligibleDate ? ` · ${t(en, "পরবর্তী আনুমানিক তারিখ", "Estimated next date")}: ${summary.data.nextEligibleDate}` : ""}{summary.data.milestone ? ` · ${t(en, "মাইলফলক", "Milestone")}: ${summary.data.milestone}` : ""}</div>}
+      {summary.data && (
+        <div className="list-row">
+          <Award className="red" />
+          {t(en, "যাচাইকৃত মোট রক্তদান", "Verified donations")}:{" "}
+          {summary.data.totalDonations}
+          {summary.data.lastDonation
+            ? ` · ${t(en, "সর্বশেষ রক্তদান", "Last donation")}: ${summary.data.lastDonation}`
+            : ""}
+          {summary.data.nextEligibleDate
+            ? ` · ${t(en, "পরবর্তী আনুমানিক তারিখ", "Estimated next date")}: ${summary.data.nextEligibleDate}`
+            : ""}
+          {summary.data.milestone
+            ? ` · ${t(en, "মাইলফলক", "Milestone")}: ${summary.data.milestone}`
+            : ""}
+        </div>
+      )}
       {q.isError ? (
         <Failure error={q.error} />
       ) : q.isPending ? (
@@ -91,8 +148,33 @@ export function Donations() {
         q.data.items.map((d) => (
           <div className="list-row" key={d._id}>
             <Heart className="red" />
-            {d.date} · {d.hospital} · {locationLabel(d, en) || t(en, "মধুপুর", "Madhupur")} · {d.status === "verified" ? t(en, "যাচাইকৃত", "Verified") : d.status === "rejected" ? t(en, "প্রত্যাখ্যাত", "Rejected") : t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
-            {d.status === "pending" && <button type="button" className="button small secondary" aria-label={t(en, "রেকর্ড মুছুন", "Delete record")} onClick={async () => { try { await donationsApi.remove(d._id); await qc.invalidateQueries({ queryKey: ["donations"] }); toast.success(t(en, "রেকর্ড মুছে ফেলা হয়েছে", "Record deleted")); } catch (e) { toast.error(errorText(e)); } }}><Trash2 size={14} /></button>}
+            {d.date} · {d.hospital} ·{" "}
+            {locationLabel(d, en) || t(en, "মধুপুর", "Madhupur")} ·{" "}
+            {d.status === "verified"
+              ? t(en, "যাচাইকৃত", "Verified")
+              : d.status === "rejected"
+                ? t(en, "প্রত্যাখ্যাত", "Rejected")
+                : t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
+            {d.status === "pending" && (
+              <button
+                type="button"
+                className="button small secondary"
+                aria-label={t(en, "রেকর্ড মুছুন", "Delete record")}
+                onClick={async () => {
+                  try {
+                    await donationsApi.remove(d._id);
+                    await qc.invalidateQueries({ queryKey: ["donations"] });
+                    toast.success(
+                      t(en, "রেকর্ড মুছে ফেলা হয়েছে", "Record deleted"),
+                    );
+                  } catch (e) {
+                    toast.error(errorText(e));
+                  }
+                }}
+              >
+                <Trash2 size={14} />
+              </button>
+            )}
           </div>
         ))
       ) : (

@@ -124,11 +124,6 @@ export function MaintenanceView({
                 : t(en, "আবার পরীক্ষা করুন", "Check again")}
             </button>
           )}
-          {!isAdmin && (
-            <Link to="/admin/login" className="maintenance-staff-link">
-              {t(en, "অ্যাডমিন লগইন", "Admin sign in")}
-            </Link>
-          )}
         </div>
         {/* Admin / Staff Controls (only if admin previews view) */}
         {isAdmin && (

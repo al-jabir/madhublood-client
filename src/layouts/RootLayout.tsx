@@ -255,13 +255,8 @@ export function RootLayout() {
             </Link>
           )}
           {!me && !accountPending && (
-            <Link
-              to={isMaintenance ? "/admin/login" : "/login"}
-              className="header-signin"
-            >
-              {isMaintenance
-                ? t(en, "অ্যাডমিন লগইন", "Admin Login")
-                : t(en, "লগ ইন", "Sign In")}
+            <Link to="/login" className="header-signin">
+              {t(en, "লগ ইন", "Sign In")}
             </Link>
           )}
           {me && <AccountMenu />}
