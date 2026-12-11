@@ -101,7 +101,10 @@ export function Verify({ reset = false }: { reset?: boolean }) {
         nav(
           identity.user.profileCompleted && destination
             ? destination.pathname
-            : personalLoginPath(identity.user.profileCompleted),
+            : personalLoginPath(
+                identity.user.profileCompleted,
+                identity.user.roles,
+              ),
           {
             replace: true,
             state:

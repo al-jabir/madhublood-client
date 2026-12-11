@@ -67,6 +67,7 @@ const Article = lazy(() =>
     default: module.Article,
   })),
 );
+
 export function AppRouter() {
   const { en } = usePrefs();
   return (

@@ -46,6 +46,10 @@ export function authorizedReturnTo(
     return;
   return target;
 }
-export function personalLoginPath(profileCompleted: boolean) {
+export function personalLoginPath(
+  profileCompleted: boolean,
+  roles: readonly string[] = [],
+) {
+  if (roles.includes("super-admin")) return "/admin";
   return profileCompleted ? "/dashboard" : "/dashboard?tab=profile";
 }

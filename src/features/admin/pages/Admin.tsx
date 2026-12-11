@@ -1,6 +1,6 @@
 import { useCursorNavigation } from "@/hooks/useCursorNavigation";
 import { CursorPager } from "@/components/common/CursorPager";
-import { VolunteerDashboard } from "@/features/coordination/components/VolunteerDashboard";
+import { SuperAdminControlHub } from "../components/SuperAdminControlHub";
 import { AdminDashboardHub } from "../components/AdminDashboardHub";
 import "../admin-workspace.css";
 import { requestLabel } from "@/features/blood-requests/request-labels";
@@ -8,7 +8,7 @@ import { moderationLabel } from "../admin-labels";
 import { CommunityOperations } from "@/features/community-tools/components/StaffTools";
 import { CoordinationDesk } from "@/features/coordination/components/CoordinationDesk";
 import { useState, useEffect, useRef } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import {
   LayoutDashboard,
@@ -91,86 +91,98 @@ export function Admin() {
     };
   }, [open]);
   const [busy, setBusy] = useState(false);
-  const allowed = me?.roles.some((r) =>
-    ["admin", "super-admin", "volunteer"].includes(r),
-  );
+  const allowed = me?.roles.some((r) => ["admin", "super-admin"].includes(r));
   const superAdmin = me?.roles.includes("super-admin");
   const administrator = me?.roles.some((r) =>
     ["admin", "super-admin"].includes(r),
   );
-  const entries = [
-    {
-      key: "community",
-      label: t(en, "ঘোষণা ও পর্যালোচনা", "Announcements & Review"),
-      icon: Flag,
-    },
-    {
-      key: "coordination",
-      label: administrator
-        ? t(en, "রক্তের সমন্বয়", "Coordination Desk")
-        : t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer Desk"),
-      icon: HeartHandshake,
-    },
-    {
-      key: "overview",
-      label: t(en, "সারসংক্ষেপ", "Overview"),
-      icon: LayoutDashboard,
-    },
-    {
-      key: "requests",
-      label: t(en, "রক্তের অনুরোধ", "Blood Requests"),
-      icon: Droplets,
-    },
-    {
-      key: "donors",
-      label: t(en, "রক্তদাতা যাচাই", "Donor Verification"),
-      icon: ShieldCheck,
-    },
-    ...(administrator
-      ? [
-          {
-            key: "donations",
-            label: t(en, "রক্তদানের ইতিহাস যাচাই", "Donation Record Review"),
-            icon: Heart,
-          },
-        ]
-      : []),
-    { key: "reports", label: t(en, "অভিযোগ", "Reports"), icon: Flag },
-    ...(administrator
-      ? [
-          {
-            key: "demo-data",
-            label: t(en, "ডেমো তথ্য", "Demo Data"),
-            icon: FlaskConical,
-          },
-        ]
-      : []),
-    ...(superAdmin
-      ? [
-          { key: "users", label: t(en, "ব্যবহারকারী", "Users"), icon: Users },
-          {
-            key: "tickets",
-            label: t(en, "সহায়তা", "Support Tickets"),
-            icon: ClipboardList,
-          },
-          {
-            key: "locations",
-            label: t(en, "এলাকা", "Locations"),
-            icon: MapPin,
-          },
-          {
-            key: "audit-logs",
-            label: t(en, "কার্যক্রমের রেকর্ড", "Audit Logs"),
-            icon: ClipboardList,
-          },
-          {
-            key: "settings",
-            label: t(en, "সেটিংস", "Settings"),
-            icon: Settings,
-          },
-        ]
-      : []),
-  ].filter((entry) => administrator || entry.key === "coordination");
+  const entries = superAdmin
+    ? [
+        {
+          key: "overview",
+          label: t(en, "সাইট নিয়ন্ত্রণ", "Site Control"),
+          icon: LayoutDashboard,
+        },
+        {
+          key: "community",
+          label: t(en, "ঘোষণা ও পর্যালোচনা", "Announcements & Review"),
+          icon: Flag,
+        },
+        { key: "reports", label: t(en, "অভিযোগ", "Reports"), icon: Flag },
+        {
+          key: "tickets",
+          label: t(en, "সহায়তা", "Support Tickets"),
+          icon: ClipboardList,
+        },
+        {
+          key: "users",
+          label: t(en, "ব্যবহারকারী", "Users & Roles"),
+          icon: Users,
+        },
+        { key: "locations", label: t(en, "এলাকা", "Locations"), icon: MapPin },
+        {
+          key: "audit-logs",
+          label: t(en, "কার্যক্রমের রেকর্ড", "Audit Logs"),
+          icon: ClipboardList,
+        },
+        {
+          key: "settings",
+          label: t(en, "সাইট সেটিংস", "Site Settings"),
+          icon: Settings,
+        },
+      ]
+    : [
+        {
+          key: "community",
+          label: t(en, "ঘোষণা ও পর্যালোচনা", "Announcements & Review"),
+          icon: Flag,
+        },
+        {
+          key: "coordination",
+          label: administrator
+            ? t(en, "রক্তের সমন্বয়", "Coordination Desk")
+            : t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer Desk"),
+          icon: HeartHandshake,
+        },
+        {
+          key: "overview",
+          label: t(en, "সারসংক্ষেপ", "Overview"),
+          icon: LayoutDashboard,
+        },
+        {
+          key: "requests",
+          label: t(en, "রক্তের অনুরোধ", "Blood Requests"),
+          icon: Droplets,
+        },
+        {
+          key: "donors",
+          label: t(en, "রক্তদাতা যাচাই", "Donor Verification"),
+          icon: ShieldCheck,
+        },
+        ...(administrator
+          ? [
+              {
+                key: "donations",
+                label: t(
+                  en,
+                  "রক্তদানের ইতিহাস যাচাই",
+                  "Donation Record Review",
+                ),
+                icon: Heart,
+              },
+            ]
+          : []),
+        { key: "reports", label: t(en, "অভিযোগ", "Reports"), icon: Flag },
+        ...(administrator
+          ? [
+              {
+                key: "demo-data",
+                label: t(en, "ডেমো তথ্য", "Demo Data"),
+                icon: FlaskConical,
+              },
+            ]
+          : []),
+      ];
   const selected =
     entries.find((entry) => entry.key === params.get("section")) ??
     entries.find(
@@ -220,7 +232,9 @@ export function Admin() {
   }
   return (
     <RequireUser adminOnly>
-      {!allowed ? (
+      {!allowed && me?.roles.includes("volunteer") ? (
+        <Navigate to="/volunteer" replace />
+      ) : !allowed ? (
         <section className="page">
           <Info
             title="403"
@@ -346,30 +360,34 @@ export function Admin() {
               {selected.key === "community" ? (
                 <CommunityOperations />
               ) : selected.key === "coordination" ? (
-                administrator ? (
-                  <CoordinationDesk />
-                ) : (
-                  <VolunteerDashboard embedded />
-                )
+                <CoordinationDesk />
               ) : selected.key === "overview" ? (
-                <>
-                  <AdminDashboardHub />
-                  <Operations selected="analytics" />
-                  <div className="admin-quick-actions">
-                    <Link to="/admin?section=coordination">
-                      {t(en, "রক্তের সমন্বয় করুন", "Open coordination desk")}
-                      <ArrowUpRight size={18} />
-                    </Link>
-                    <Link to="/admin?section=requests">
-                      {t(en, "অনুরোধ পর্যালোচনা করুন", "Review blood requests")}
-                      <ArrowUpRight size={18} />
-                    </Link>
-                    <Link to="/admin?section=donors">
-                      {t(en, "রক্তদাতা যাচাই করুন", "Verify donor profiles")}
-                      <ArrowUpRight size={18} />
-                    </Link>
-                  </div>
-                </>
+                superAdmin ? (
+                  <SuperAdminControlHub en={en} />
+                ) : (
+                  <>
+                    <AdminDashboardHub />
+                    <Operations selected="analytics" />
+                    <div className="admin-quick-actions">
+                      <Link to="/admin?section=coordination">
+                        {t(en, "রক্তের সমন্বয় করুন", "Open coordination desk")}
+                        <ArrowUpRight size={18} />
+                      </Link>
+                      <Link to="/admin?section=requests">
+                        {t(
+                          en,
+                          "অনুরোধ পর্যালোচনা করুন",
+                          "Review blood requests",
+                        )}
+                        <ArrowUpRight size={18} />
+                      </Link>
+                      <Link to="/admin?section=donors">
+                        {t(en, "রক্তদাতা যাচাই করুন", "Verify donor profiles")}
+                        <ArrowUpRight size={18} />
+                      </Link>
+                    </div>
+                  </>
+                )
               ) : selected.key === "donations" ? (
                 <section className="panel admin-queue">
                   {donationQueue.isPending ? (

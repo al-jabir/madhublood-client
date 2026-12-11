@@ -70,7 +70,7 @@ export function AuthPage({ mode }: { mode: "register" | "login" }) {
         nav(
           data.user.profileCompleted && destination
             ? destination.pathname
-            : personalLoginPath(data.user.profileCompleted),
+            : personalLoginPath(data.user.profileCompleted, data.user.roles),
           {
             replace: true,
             state:

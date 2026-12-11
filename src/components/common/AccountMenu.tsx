@@ -59,6 +59,7 @@ export function AccountMenu() {
   }, [open]);
   if (!me) return null;
   const admin = me.roles.some((r) => ["admin", "super-admin"].includes(r));
+  const superAdmin = me.roles.includes("super-admin");
   const inAdmin = location.pathname === "/admin";
   return (
     <div className="account-menu" ref={root}>
@@ -114,9 +115,11 @@ export function AccountMenu() {
                 {me.name || t(en, "আমার অ্যাকাউন্ট", "My account")}
               </strong>
               <small>
-                {admin
-                  ? t(en, "অ্যাডমিন অ্যাকাউন্ট", "Administrator")
-                  : t(en, "কমিউনিটি সদস্য", "Community member")}
+                {superAdmin
+                  ? t(en, "সুপার অ্যাডমিন", "Super Admin")
+                  : admin
+                    ? t(en, "অ্যাডমিন অ্যাকাউন্ট", "Administrator")
+                    : t(en, "কমিউনিটি সদস্য", "Community member")}
               </small>
             </div>
           </div>
@@ -133,15 +136,17 @@ export function AccountMenu() {
               </span>
             </Link>
           )}
-          <Link
-            to="/dashboard"
-            aria-current={
-              location.pathname === "/dashboard" ? "page" : undefined
-            }
-          >
-            <LayoutDashboard size={18} />
-            <span>{t(en, "আমার ড্যাশবোর্ড", "My dashboard")}</span>
-          </Link>
+          {!superAdmin && (
+            <Link
+              to="/dashboard"
+              aria-current={
+                location.pathname === "/dashboard" ? "page" : undefined
+              }
+            >
+              <LayoutDashboard size={18} />
+              <span>{t(en, "আমার ড্যাশবোর্ড", "My dashboard")}</span>
+            </Link>
+          )}
           {!admin &&
             (canVolunteer(me, "submit-referrals") ||
               canVolunteer(me, "coordinate-requests")) && (

@@ -43,6 +43,8 @@ export function AdminLogin() {
         (location.state as { returnTo?: { pathname?: string } })?.returnTo
           ?.pathname || "/admin";
       nav(returnTo, { replace: true });
+    } else if (me?.roles.includes("volunteer")) {
+      nav("/volunteer", { replace: true });
     }
   }, [me, nav, location.state]);
 
@@ -60,11 +62,13 @@ export function AdminLogin() {
       await qc.invalidateQueries({ queryKey: ["me"] });
 
       const roles = session.user?.roles || [];
-      const isStaff = roles.some((r) =>
-        ["admin", "super-admin", "volunteer"].includes(r),
-      );
+      const isStaff = roles.some((r) => ["admin", "super-admin"].includes(r));
 
       if (!isStaff) {
+        if (roles.includes("volunteer")) {
+          nav("/volunteer", { replace: true });
+          return;
+        }
         // Authenticated as a non-admin user; log out and block access
         await authApi.logout();
         await qc.invalidateQueries({ queryKey: ["me"] });

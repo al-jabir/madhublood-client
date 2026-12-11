@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, Navigate, useSearchParams } from "react-router-dom";
 import {
   Plus,
   ClipboardList,
@@ -82,6 +82,9 @@ export function VolunteerDashboard({
   }, [selected]);
   const submit = canVolunteer(me.data, "submit-referrals"),
     manage = canVolunteer(me.data, "coordinate-requests");
+  const administrator = me.data?.roles.some((role) =>
+    ["admin", "super-admin"].includes(role),
+  );
   const q = useQuery({
     queryKey: [
       "volunteer-dashboard",
@@ -94,7 +97,7 @@ export function VolunteerDashboard({
       groupFilter,
       sortBy,
     ],
-    enabled: !!me.data && (submit || manage),
+    enabled: !!me.data && !administrator && (submit || manage),
     queryFn: () =>
       volunteerApi.dashboard(
         tab === "requests" && assigned ? "assignments" : tab,
@@ -114,6 +117,7 @@ export function VolunteerDashboard({
           tab === "overview" ? 6 : 12,
         )
       : [];
+  if (administrator) return <Navigate to="/admin" replace />;
   function resetPage() {
     setSelected(undefined);
     setParams((current) => {

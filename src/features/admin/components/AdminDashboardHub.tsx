@@ -4,12 +4,10 @@ import {
   ShieldAlert,
   Droplets,
   Users,
-  MapPin,
   ClipboardList,
   Plus,
   ArrowUpRight,
   Activity,
-  Wrench,
   Radio,
   FileText,
   RefreshCw,
@@ -18,11 +16,8 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { superAdminApi } from "@/features/super-admin/api/super-admin.api";
 import { adminApi } from "../api/admin.api";
-import { useMe } from "@/features/auth/hooks/useMe";
 export function AdminDashboardHub() {
   const { en } = usePrefs();
-  const { data: me } = useMe();
-  const isSuperAdmin = me?.roles.includes("super-admin");
   const platform = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
@@ -99,30 +94,6 @@ export function AdminDashboardHub() {
         "Manage the home page announcement",
       ),
     },
-    ...(isSuperAdmin
-      ? [
-          {
-            to: "/admin?section=users",
-            Icon: Users,
-            label: t(en, "ব্যবহারকারী ও অনুমতি", "Users & Role Access"),
-            hint: t(
-              en,
-              "ভূমিকা ও কাজের অনুমতি নিয়ন্ত্রণ করুন",
-              "Manage roles and work permissions",
-            ),
-          },
-          {
-            to: "/admin?section=locations",
-            Icon: MapPin,
-            label: t(en, "এলাকা ও ইউনিয়ন", "Locations & Unions"),
-            hint: t(
-              en,
-              "যাচাইকৃত উপজেলা, ইউনিয়ন ও ওয়ার্ড",
-              "Verified upazilas, unions and wards",
-            ),
-          },
-        ]
-      : []),
     {
       to: "/admin?section=reports",
       Icon: FileText,
@@ -133,20 +104,6 @@ export function AdminDashboardHub() {
         "Review concerns about blood requests",
       ),
     },
-    ...(isSuperAdmin
-      ? [
-          {
-            to: "/admin?section=settings",
-            Icon: Wrench,
-            label: t(en, "সাইট সেটিংস", "Platform Settings"),
-            hint: t(
-              en,
-              "রক্ষণাবেক্ষণ ও সহায়তার বার্তা",
-              "Maintenance and support notice",
-            ),
-          },
-        ]
-      : []),
   ];
   return (
     <div className="admin-dashboard-hub">
@@ -202,15 +159,6 @@ export function AdminDashboardHub() {
                   : t(en, "যাচাই করা যায়নি", "Could not verify")}
           </span>
         </div>
-        {isSuperAdmin && (
-          <Link
-            to="/admin?section=settings"
-            className="button secondary small status-manage-btn"
-          >
-            <Wrench size={13} />
-            {t(en, "সেটিংস পরিবর্তন", "Manage Settings")}
-          </Link>
-        )}
       </div>
       <div className="admin-queue-summary-grid">
         {counts.map(

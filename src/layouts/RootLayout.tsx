@@ -256,7 +256,7 @@ export function RootLayout() {
           >
             {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          {me && (
+          {me && !me.roles.includes("super-admin") && (
             <Link
               to="/dashboard?tab=notifications"
               className="icon"

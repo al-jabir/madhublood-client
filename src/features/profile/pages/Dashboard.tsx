@@ -10,7 +10,7 @@ import { ProfileOverview } from "@/features/profile/components/ProfileOverview";
 import { useCursorNavigation } from "@/hooks/useCursorNavigation";
 import { CursorPager } from "@/components/common/CursorPager";
 import { requestsApi } from "@/features/blood-requests/api/blood-requests.api";
-import { Link, useSearchParams, useLocation } from "react-router-dom";
+import { Link, Navigate, useSearchParams, useLocation } from "react-router-dom";
 import { authorizedReturnTo } from "@/features/auth/return-to";
 import { useQuery } from "@tanstack/react-query";
 import {
@@ -57,20 +57,23 @@ export function Dashboard() {
 
   const q = useQuery({
     queryKey: ["my-requests", pagination.after],
-    enabled: !!me,
+    enabled: !!me && !me.roles.includes("super-admin"),
     queryFn: async () => requestsApi.mine(pagination.after),
   });
 
   const donorProfile = useQuery({
     queryKey: ["profile"],
-    enabled: !!me && !me.verificationRequired,
+    enabled:
+      !!me && !me.verificationRequired && !me.roles.includes("super-admin"),
     queryFn: donorsApi.me,
   });
   const donationSummary = useQuery({
     queryKey: ["donations", "summary"],
-    enabled: !!me,
+    enabled: !!me && !me.roles.includes("super-admin"),
     queryFn: donationsApi.summary,
   });
+  if (me?.roles.includes("super-admin"))
+    return <Navigate to="/admin" replace />;
   return (
     <RequireUser>
       <section className="page dashboard-page">
