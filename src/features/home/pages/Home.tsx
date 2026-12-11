@@ -33,6 +33,7 @@ import { Failure } from "@/components/feedback/Failure";
 import { Empty } from "@/components/feedback/Empty";
 import { donorsApi } from "@/features/donors/api/donors.api";
 import { superAdminApi } from "@/features/super-admin/api/super-admin.api";
+import { EmergencyContacts } from "../components/EmergencyContacts";
 import { MaintenanceView } from "../components/MaintenanceView";
 
 export function Home() {
@@ -667,6 +668,8 @@ export function Home() {
           ))}
         </div>
       </section>
+
+      <EmergencyContacts />
 
       {/* ======================================================================
           4. ACTIVE READY DONORS SHOWCASE (আমাদের নিবেদিত রক্তযোদ্ধাগণ)
