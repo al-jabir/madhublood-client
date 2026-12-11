@@ -1,5 +1,4 @@
 import { useMe } from "@/features/auth/hooks/useMe";
-import { canVolunteer } from "@/utils/volunteer-permissions";
 import { AnnouncementBanner } from "@/features/community-tools/components/MemberTools";
 import { CommunityStats } from "../components/CommunityStats";
 import { DemoExamples } from "@/features/demo/DemoExamples";
@@ -39,13 +38,10 @@ import { MaintenanceView } from "../components/MaintenanceView";
 
 export function Home() {
   const { en } = usePrefs();
-  const { data: me, isPending: mePending } = useMe();
+  const { data: me } = useMe();
   const nav = useNavigate();
-  // Only authorized volunteers/admins can submit blood requests.
-  const canCreateRequest = canVolunteer(me, "submit-referrals");
-  // Keep the form for signed-out visitors (they may sign in as a volunteer and
-  // continue), but replace it with guidance for members who cannot submit.
-  const showQuickForm = mePending || !me || canCreateRequest;
+  // Self-service requests are available to any signed-in account.
+  const showQuickForm = true;
 
   // Quick Request Form State (Hero Section)
   const [quickBlood, setQuickBlood] = useState("O+");
@@ -108,10 +104,6 @@ export function Home() {
     e.preventDefault();
     // Signed-out visitors are sent through sign-in first. Signed-in members who
     // cannot submit are never sent to the restricted form.
-    if (me && !canCreateRequest) {
-      nav("/requests");
-      return;
-    }
     nav("/requests/new", {
       state: {
         prefill: {
@@ -272,7 +264,7 @@ export function Home() {
                 </span>
               </div>
 
-              {showQuickForm ? (
+              {showQuickForm && (
                 <form
                   onSubmit={handleQuickRequestSubmit}
                   className="quick-form-grid"
@@ -346,7 +338,7 @@ export function Home() {
                       htmlFor="quick-hospital"
                       className="quick-field-label"
                     >
-                      {t(en, "হাসপাতালের নাম ও এলাকা", "Hospital & Area")}
+                      {t(en, "মধুপুরের হাসপাতাল", "Hospital in Madhupur")}
                     </label>
                     <input
                       id="quick-hospital"
@@ -368,37 +360,12 @@ export function Home() {
                     <span>
                       {t(
                         en,
-                        "জরুরি রক্তের অনুরোধ পোস্ট করুন",
-                        "Post Emergency Blood Request",
+                        "অনুরোধের পরের ধাপে যান",
+                        "Continue to request details",
                       )}
                     </span>
                   </button>
                 </form>
-              ) : (
-                <div className="quick-request-guidance">
-                  <p className="quick-field-label">
-                    {t(
-                      en,
-                      "রক্তের অনুরোধ শুধু অনুমোদিত স্বেচ্ছাসেবক ও অ্যাডমিন যোগ করেন।",
-                      "Only authorized volunteers and administrators can add blood requests.",
-                    )}
-                  </p>
-                  <p className="muted">
-                    {t(
-                      en,
-                      "প্রয়োজনে আপনার তথ্য একজন স্বেচ্ছাসেবককে জানান। তাঁরা পরিবারের অনুমতি নিয়ে অনুরোধ যোগ করবেন। আপনি প্রকাশিত অনুরোধ দেখতে ও সাড়া দিতে পারবেন।",
-                      "Share your need with a volunteer. They will add it with the family’s permission. You can browse and respond to published requests.",
-                    )}
-                  </p>
-                  <div className="button-row">
-                    <Link className="button" to="/requests">
-                      {t(en, "প্রকাশিত অনুরোধ দেখুন", "Browse requests")}
-                    </Link>
-                    <Link className="button secondary" to="/how-it-works">
-                      {t(en, "যেভাবে কাজ করে", "How it works")}
-                    </Link>
-                  </div>
-                </div>
               )}
             </div>
           </div>

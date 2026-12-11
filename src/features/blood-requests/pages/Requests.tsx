@@ -1,4 +1,3 @@
-import { canVolunteer } from "@/utils/volunteer-permissions";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { useState } from "react";
 import { UrgentFeed } from "@/features/community-tools/components/UrgentFeed";
@@ -23,7 +22,7 @@ export function Requests() {
           "Respond to reviewed requests. Every connection begins with consent.",
         )}
       />
-      {canVolunteer(me, "submit-referrals") && (
+      {me && (
         <Link className="button" to="/requests/new">
           <Plus size={18} /> {t(en, "নতুন অনুরোধ", "Create a request")}
         </Link>

@@ -1554,6 +1554,13 @@ html.dark .donation-visual,
 .page.donor-results-page .donor-card > .badge {
   margin-bottom: 18px;
 }
+.page.donor-results-page .donor-availability-confirmed {
+  display: block;
+  margin-top: -0.35rem;
+  color: var(--muted, #64748b);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
 .page.donor-results-page .donor-card .card-link {
   min-width: 0;
   gap: 10px;

@@ -35,6 +35,14 @@ export function DonorEligibilityCard({
   if (lastDonation) {
     const lastDate = new Date(lastDonation);
     if (!isNaN(lastDate.getTime())) {
+      const nextDate = new Date(
+        lastDate.getTime() + REQUIRED_INTERVAL_DAYS * 24 * 60 * 60 * 1000,
+      );
+      nextDateStr = nextDate.toLocaleDateString(en ? "en-BD" : "bn-BD", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
       const now = new Date();
       const diffMs = now.getTime() - lastDate.getTime();
       daysPassed = Math.floor(diffMs / (1000 * 60 * 60 * 24));
@@ -42,14 +50,6 @@ export function DonorEligibilityCard({
       if (daysPassed < REQUIRED_INTERVAL_DAYS) {
         isEligible = false;
         daysRemaining = REQUIRED_INTERVAL_DAYS - daysPassed;
-        const nextDate = new Date(
-          lastDate.getTime() + REQUIRED_INTERVAL_DAYS * 24 * 60 * 60 * 1000,
-        );
-        nextDateStr = nextDate.toLocaleDateString(en ? "en-BD" : "bn-BD", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        });
         progressPercent = Math.min(
           99,
           Math.max(5, Math.round((daysPassed / REQUIRED_INTERVAL_DAYS) * 100)),
@@ -155,6 +155,12 @@ export function DonorEligibilityCard({
         </div>
       ) : (
         <div className="eligibility-ready-box">
+          {lastDonation && (
+            <p className="notice">
+              {t(en, "আনুমানিক পরবর্তী তারিখ: ", "Estimated next date: ")}
+              <strong>{nextDateStr}</strong>
+            </p>
+          )}
           <div className="ready-badge-row">
             <span className={`status-pill ${available ? "ready" : "paused"}`}>
               {available

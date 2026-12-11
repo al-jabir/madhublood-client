@@ -244,7 +244,9 @@ export function RequestDetail() {
         )}
         {item.owner === me?.id ? (
           <>
-            <RequestCoordination id={id!} status={item.status} />
+            {canVolunteer(me, "coordinate-requests") && (
+              <RequestCoordination id={id!} status={item.status} />
+            )}
             {canVolunteer(me, "submit-referrals") &&
               !["cancelled", "rejected", "expired"].includes(item.status) && (
                 <FamilyFeedback
@@ -258,8 +260,7 @@ export function RequestDetail() {
               <RequestTimeline id={id!} />
               <DonorSuggestions id={id!} />
             </div>
-            {canVolunteer(me, "submit-referrals") &&
-              ["submitted", "verification", "active"].includes(item.status) && (
+            {["submitted", "verification", "active"].includes(item.status) && (
                 <Link className="text-link" to={`/requests/${id}/edit`}>
                   {t(
                     en,

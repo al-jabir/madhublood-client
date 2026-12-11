@@ -165,28 +165,6 @@ export function CreateRequest() {
       setBusy(false);
     }
   }
-  if (!staff)
-    return (
-      <RequireUser>
-        <section className="page narrow">
-          <PageHeading
-            title={t(
-              en,
-              "অনুরোধ যোগ করার অনুমতি প্রয়োজন",
-              "Request submission is restricted",
-            )}
-            desc={t(
-              en,
-              "শুধু অনুমোদিত স্বেচ্ছাসেবক ও অ্যাডমিন রক্তের অনুরোধ যোগ করতে পারবেন। প্রয়োজনের তথ্য তাঁদের জানান। আপনি প্রকাশিত অনুরোধ দেখতে ও সাড়া দিতে পারবেন।",
-              "Only authorized volunteers and administrators can add blood requests. Share your need with them. You can browse and respond to published requests.",
-            )}
-          />
-          <a className="button" href="/requests">
-            {t(en, "রক্তের অনুরোধ দেখুন", "View blood requests")}
-          </a>
-        </section>
-      </RequireUser>
-    );
   return (
     <RequireUser>
       <section className="page narrow">
@@ -194,11 +172,14 @@ export function CreateRequest() {
           title={t(en, "রক্তের অনুরোধ তৈরি করুন", "Create a blood request")}
           desc={t(
             en,
-            "প্রকাশের আগে অনুরোধ যাচাই করা হয়। আগে আপনার ব্যক্তিগত প্রোফাইল পূরণ করুন।",
-            "Requests are reviewed before they become public. Complete your personal profile first.",
+            "আপনার অনুরোধটি যাচাইয়ের জন্য জমা হবে। হাসপাতাল ও রোগীর মধুপুরের এলাকার তথ্য দিন; যাচাইয়ের পর অনুরোধটি প্রকাশ করা হবে।",
+            "Your request is submitted for review. Provide the hospital and patient area in Madhupur; it will be published after review.",
           )}
         />
-        <PostDraftImport
+        <p className="notice">
+          {t(en, "জরুরি অবস্থায় এই অনুরোধের পাশাপাশি সরাসরি হাসপাতালের ব্লাড ব্যাংক/চিকিৎসা দলের সঙ্গে যোগাযোগ করুন। MadhuBlood দাতার সাড়া বা চিকিৎসাগত উপযুক্ততার নিশ্চয়তা দেয় না।", "In an emergency, contact the hospital blood bank or care team directly as well. MadhuBlood cannot guarantee a donor response or medical eligibility.")}
+        </p>
+        {staff && <PostDraftImport
           onApply={(values) => {
             const form = formRef.current;
             if (!form) return;
@@ -223,9 +204,9 @@ export function CreateRequest() {
             }
             form.scrollIntoView({ behavior: "smooth", block: "start" });
           }}
-        />
-        <DraftsPanel onLoad={loadDraft} />
-        {draftId && (
+        />}
+        {staff && <DraftsPanel onLoad={loadDraft} />}
+        {staff && draftId && (
           <p role="status">
             {t(en, "সংরক্ষিত খসড়া সম্পাদনা করছেন", "Editing a saved draft")}
           </p>
@@ -318,12 +299,13 @@ export function CreateRequest() {
               </label>
             </section>
           )}
-          <Field label={t(en, "প্রতিনিধির নাম", "Representative")}>
+          <Field label={t(en, "রোগীর পক্ষ থেকে যোগাযোগকারীর নাম", "Patient representative")}>
             <input
               name="representative"
               required
               minLength={2}
               maxLength={80}
+              defaultValue={onBehalf ? "" : me?.name ?? ""}
             />
           </Field>
           <RequestContextFields />
@@ -332,9 +314,9 @@ export function CreateRequest() {
               name="contact"
               type="tel"
               placeholder="01XXXXXXXXX"
-              defaultValue={urlContact.replace(/^\+88/, "")}
               required
               pattern="01[3-9][0-9]{8}"
+              defaultValue={urlContact.replace(/^\+88/, "") || me?.phone || ""}
             />
           </Field>
           <Field label={t(en, "রক্তের গ্রুপ", "Blood group")}>
@@ -370,7 +352,7 @@ export function CreateRequest() {
               <option value="routine">{t(en, "সাধারণ", "Routine")}</option>
             </select>
           </Field>
-          <Field label={t(en, "হাসপাতাল", "Hospital")}>
+          <Field label={t(en, "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র", "Hospital or care center in Madhupur")}>
             <input
               name="hospital"
               minLength={3}
@@ -379,7 +361,7 @@ export function CreateRequest() {
               required
             />
           </Field>
-          <Field label={t(en, "এলাকা", "Area")}>
+          <Field label={t(en, "রোগী ও হাসপাতালের মধুপুরের এলাকা", "Madhupur area for the patient and hospital")}>
             <LocationSelector
               key={draftId ?? urlArea ?? "new"}
               defaultLocationId={draftLocation.id}
@@ -432,15 +414,15 @@ export function CreateRequest() {
               ? t(en, "জমা হচ্ছে…", "Submitting…")
               : t(en, "যাচাইয়ের জন্য জমা দিন", "Submit for review")}
           </button>
-          <button
+          {staff && <button
             type="button"
             className="button secondary"
             disabled={busy || onBehalf}
             onClick={saveDraft}
           >
             {t(en, "খসড়া সংরক্ষণ করুন", "Save draft")}
-          </button>
-          {draftId && (
+          </button>}
+          {staff && draftId && (
             <button
               type="button"
               disabled={busy}

@@ -40,6 +40,7 @@ export interface DonorCard {
   locationLabel?: string;
   locationLabelEn?: string;
   available: boolean;
+  availabilityConfirmedAt?: string;
   verified: boolean;
 }
 export interface DonorProfile {
@@ -52,6 +53,7 @@ export interface DonorProfile {
   locationLabelEn?: string;
   locationId?: string;
   available: boolean;
+  availabilityConfirmedAt?: string;
   verified: boolean;
   directoryConsent: boolean;
   contactConsent: boolean;

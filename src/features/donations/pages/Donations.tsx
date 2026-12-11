@@ -72,7 +72,7 @@ export function Donations() {
             max={new Date().toLocaleDateString("en-CA")}
           />
         </Field>
-        <Field label={t(en, "হাসপাতাল", "Hospital")}>
+        <Field label={t(en, "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র", "Hospital or care center in Madhupur")}>
           <input name="hospital" required minLength={2} maxLength={150} />
         </Field>
         <Field label={t(en, "রক্তদানের এলাকা (মধুপুর) / Donation location (Madhupur)", "Donation location (Madhupur)")}>
@@ -82,7 +82,7 @@ export function Donations() {
           {t(en, "রক্তদান নথিভুক্ত করুন", "Record donation")}
         </button>
       </form>
-      {summary.data && <div className="list-row"><Award className="red" />{t(en, "যাচাইকৃত মোট রক্তদান", "Verified donations")}: {summary.data.totalDonations}{summary.data.nextEligibleDate ? ` · ${t(en, "পরবর্তী আনুমানিক যোগ্যতার তারিখ", "Estimated next eligible date")}: ${summary.data.nextEligibleDate}` : ""}{summary.data.milestone ? ` · ${t(en, "মাইলফলক", "Milestone")}: ${summary.data.milestone}` : ""}</div>}
+      {summary.data && <div className="list-row"><Award className="red" />{t(en, "যাচাইকৃত মোট রক্তদান", "Verified donations")}: {summary.data.totalDonations}{summary.data.lastDonation ? ` · ${t(en, "সর্বশেষ রক্তদান", "Last donation")}: ${summary.data.lastDonation}` : ""}{summary.data.nextEligibleDate ? ` · ${t(en, "পরবর্তী আনুমানিক তারিখ", "Estimated next date")}: ${summary.data.nextEligibleDate}` : ""}{summary.data.milestone ? ` · ${t(en, "মাইলফলক", "Milestone")}: ${summary.data.milestone}` : ""}</div>}
       {q.isError ? (
         <Failure error={q.error} />
       ) : q.isPending ? (
