@@ -200,7 +200,6 @@ export function Home() {
       <AnnouncementBanner enabled={canLoadLive} />
       {initialLiveLoading && (
         <div className="page-data-status" role="status" aria-live="polite">
-          <span className="page-data-status-dot" />
           {t(
             en,
             "মধুপুরের হালনাগাদ তথ্য আনা হচ্ছে…",

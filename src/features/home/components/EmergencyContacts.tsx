@@ -102,12 +102,17 @@ export function EmergencyContacts() {
           const Icon = TYPE_ICONS[type];
           const label = TYPE_LABELS[type];
           return (
-            <div key={typeKey} className="emergency-type-group">
+            <div
+              key={typeKey}
+              className={`emergency-type-group emergency-type-group-${type}`}
+            >
               <div className="emergency-type-header">
                 <Icon size={18} />
                 <span>{en ? label.en : label.bn}</span>
               </div>
-              <div className="emergency-contact-cards">
+              <div
+                className={`emergency-contact-cards emergency-contact-cards-${type}`}
+              >
                 {items.map((c) => (
                   <a
                     key={c.id}
@@ -129,13 +134,13 @@ export function EmergencyContacts() {
                         <Phone size={12} />
                         <span>{c.phone}</span>
                       </div>
+                      {c.emergency24h && (
+                        <span className="emergency-badge-24h">
+                          <Clock size={11} />
+                          {t(en, "২৪ ঘণ্টা", "24 Hours")}
+                        </span>
+                      )}
                     </div>
-                    {c.emergency24h && (
-                      <span className="emergency-badge-24h">
-                        <Clock size={11} />
-                        {t(en, "২৪ ঘণ্টা", "24 Hours")}
-                      </span>
-                    )}
                   </a>
                 ))}
               </div>

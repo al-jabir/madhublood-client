@@ -3603,7 +3603,9 @@ html[data-theme="light"] .auth-story .text-link {
    ========================================================================== */
 .emergency-contacts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+  grid-template-rows: repeat(2, minmax(0, auto));
+  align-items: stretch;
   gap: 20px;
   margin-top: 24px;
 }
@@ -3612,6 +3614,16 @@ html[data-theme="light"] .auth-story .text-link {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+
+.emergency-type-group-hospital {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.emergency-type-group-blood-bank,
+.emergency-type-group-donor-association {
+  grid-column: 2;
 }
 
 .emergency-type-header {
@@ -3634,23 +3646,33 @@ html[data-theme="light"] .auth-story .text-link {
   gap: 12px;
 }
 
+.emergency-contact-cards-hospital {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+
 .emergency-contact-card {
   display: flex;
   align-items: flex-start;
   gap: 12px;
   padding: 14px 16px;
   border-radius: 12px;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.035);
   text-decoration: none;
   color: inherit;
-  transition: all 0.2s;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
 }
 
 .emergency-contact-card:hover {
   border-color: var(--red);
   box-shadow: 0 4px 14px rgba(220, 38, 38, 0.08);
-  background: var(--surface);
+  transform: translateY(-1px);
 }
 
 .emergency-card-icon {
@@ -3689,6 +3711,16 @@ html[data-theme="light"] .auth-story .text-link {
   line-height: 1.4;
 }
 
+.emergency-card-address svg,
+.emergency-card-phone svg {
+  flex: 0 0 auto;
+}
+
+.emergency-card-address span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .emergency-card-phone {
   display: flex;
   align-items: center;
@@ -3709,8 +3741,8 @@ html[data-theme="light"] .auth-story .text-link {
   background: #dcfce7;
   padding: 3px 8px;
   border-radius: 999px;
-  margin-left: auto;
-  align-self: flex-start;
+  width: fit-content;
+  margin-top: 5px;
 }
 
 .emergency-disclaimer {
@@ -3743,6 +3775,25 @@ html.dark,
 @media (max-width: 768px) {
   .emergency-contacts-grid {
     grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+
+  .emergency-type-group-hospital,
+  .emergency-type-group-blood-bank,
+  .emergency-type-group-donor-association {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 540px) {
+  .emergency-contact-cards-hospital {
+    grid-template-columns: 1fr;
+  }
+
+  .emergency-contact-card {
+    padding: 13px;
+    gap: 10px;
   }
 }
 
