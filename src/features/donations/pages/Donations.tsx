@@ -3,7 +3,7 @@ import { DatePicker } from "@/components/ui/DatePicker";
 import { useCursorNavigation } from "@/hooks/useCursorNavigation";
 import { CursorPager } from "@/components/common/CursorPager";
 import { donationsApi } from "@/features/donations/api/donations.api";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { qc } from "@/lib/query-client";
@@ -24,7 +24,8 @@ export function Donations() {
   const pagination = useCursorNavigation("");
   const q = useQuery({
     queryKey: ["donations", pagination.after],
-    queryFn: async () => donationsApi.list(pagination.after),
+    queryFn: ({ signal }) => donationsApi.list(pagination.after, signal),
+    placeholderData: keepPreviousData,
   });
   const summary = useQuery({
     queryKey: ["donations", "summary"],
@@ -140,7 +141,16 @@ export function Donations() {
             : ""}
         </div>
       )}
-      {q.isError ? (
+      {q.isError && q.data && (
+        <p className="notice" role="status">
+          {t(
+            en,
+            "সংরক্ষিত ইতিহাস দেখানো হচ্ছে; refresh ব্যর্থ হয়েছে।",
+            "Showing cached history; refresh failed.",
+          )}
+        </p>
+      )}
+      {q.isError && !q.data ? (
         <Failure error={q.error} />
       ) : q.isPending ? (
         <Loading />

@@ -19,7 +19,6 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { useMe } from "@/features/auth/hooks/useMe";
 import { notificationsApi } from "@/features/notifications/api/notifications.api";
-import { ConnectionUnavailable } from "@/components/feedback/ConnectionUnavailable";
 import { Loading } from "@/components/feedback/Loading";
 import { content } from "@/i18n/content";
 import { PlatformNotice } from "@/features/super-admin/components/PlatformNotice";
@@ -44,8 +43,8 @@ export function RootLayout() {
   const platformQuery = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 30000,
-    refetchInterval: 30000,
+    staleTime: 120000,
+    refetchInterval: 60000,
   });
 
   const isMaintenance = Boolean(platformQuery.data?.maintenance);
@@ -54,10 +53,10 @@ export function RootLayout() {
   );
 
   const { data: notificationsData } = useQuery({
-    queryKey: ["notifications", "badge"],
+    queryKey: ["notifications", "list", null],
     enabled: !!me && !me.verificationRequired && (!isMaintenance || isAdmin),
-    queryFn: () => notificationsApi.list(),
-    refetchInterval: 30000,
+    queryFn: ({ signal }) => notificationsApi.list(undefined, signal),
+    refetchInterval: 60000,
   });
 
   const unreadCount =
@@ -76,20 +75,6 @@ export function RootLayout() {
         </main>
         <Toaster richColors position="top-center" />
       </>
-    );
-
-  const isHomeRoute = pathname === "/";
-  if (
-    !isAuthRoute &&
-    (platformQuery.isError || (platformQuery.isPending && !isHomeRoute))
-  )
-    return platformQuery.isPending ? (
-      <Loading fullscreen />
-    ) : (
-      <ConnectionUnavailable
-        busy={platformQuery.isFetching}
-        onRetry={() => void platformQuery.refetch()}
-      />
     );
 
   return (
@@ -264,6 +249,23 @@ export function RootLayout() {
       </header>
       {(!isMaintenance || isAdmin) && <PlatformNotice />}
       <main id="main">
+        {platformQuery.isError && !isAuthRoute && (
+          <aside className="notice" role="status" aria-live="polite">
+            {t(
+              en,
+              "সাইটের সাধারণ অংশ দেখা যাচ্ছে; সার্ভার-নির্ভর কিছু তথ্য এখন লোড হয়নি।",
+              "The site is available, but some live server data did not load.",
+            )}{" "}
+            <button
+              type="button"
+              className="text-link"
+              disabled={platformQuery.isFetching}
+              onClick={() => void platformQuery.refetch()}
+            >
+              {t(en, "আবার চেষ্টা করুন", "Retry")}
+            </button>
+          </aside>
+        )}
         {isMaintenance && !isAdmin ? (
           isAuthRoute ? (
             <Suspense fallback={<Loading />}>

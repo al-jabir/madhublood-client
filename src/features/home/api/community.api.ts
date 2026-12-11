@@ -6,5 +6,6 @@ export interface Stats {
   contributingDonors: number;
 }
 export const communityApi = {
-  stats: async () => (await api.get<Stats>("/community-stats")).data,
+  stats: async (signal?: AbortSignal) =>
+    (await api.get<Stats>("/community-stats", { signal })).data,
 };

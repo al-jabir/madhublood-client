@@ -12,10 +12,11 @@ export const donationsApi = {
         }>
       >("/donors/donations/linkable-requests")
     ).data,
-  list: async (after?: string) =>
+  list: async (after?: string, signal?: AbortSignal) =>
     (
       await api.get<Items<DonationRecord>>("/donors/donations", {
         params: { after },
+        signal,
       })
     ).data,
   record: (data: unknown) => api.post("/donors/donations", data),

@@ -21,10 +21,11 @@ export const requestsApi = {
   deleteDraft: (id: string) => api.delete(`/blood-requests/drafts/${id}`),
   submitDraft: async (id: string) =>
     (await api.post<BloodRequest>(`/blood-requests/drafts/${id}/submit`)).data,
-  list: async (page: number) =>
+  list: async (page: number, signal?: AbortSignal) =>
     (
       await api.get<PageResult<BloodRequest>>("/blood-requests", {
         params: { page },
+        signal,
       })
     ).data,
   mine: async (after?: string) =>

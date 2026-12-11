@@ -1,8 +1,12 @@
 import { api } from "@/services/http";
 import type { LocationRecord, Items } from "@/types/api";
 export const locationsApi = {
-  list: async (limit = 50) =>
-    (await api.get<Items<LocationRecord>>(`/locations?limit=${limit}`)).data,
+  list: async (limit = 50, signal?: AbortSignal) =>
+    (
+      await api.get<Items<LocationRecord>>(`/locations?limit=${limit}`, {
+        signal,
+      })
+    ).data,
   scopeOptions: async () => {
     async function all(kind: string) {
       const rows: LocationRecord[] = [];

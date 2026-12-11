@@ -3,7 +3,7 @@ import { Loading } from "@/components/feedback/Loading";
 import { requestsApi } from "@/features/blood-requests/api/blood-requests.api";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Droplets, ArrowUpRight, MapPin, Clock } from "lucide-react";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
@@ -17,12 +17,22 @@ export function RequestList({ compact = false }: { compact?: boolean }) {
   const [page, setPage] = useState(1);
   const q = useQuery({
     queryKey: ["requests", page],
-    queryFn: async () => requestsApi.list(page),
+    queryFn: ({ signal }) => requestsApi.list(page, signal),
+    placeholderData: keepPreviousData,
   });
   if (q.isPending) return <Loading />;
-  if (q.isError) return <Failure error={q.error} />;
+  if (q.isError && !q.data) return <Failure error={q.error} />;
   return (
     <>
+      {q.isError && q.data && (
+        <p className="notice" role="status">
+          {t(
+            en,
+            "দেখানো তথ্য সংরক্ষিত। নতুন তথ্য আনা যায়নি।",
+            "Showing cached requests; refresh failed.",
+          )}
+        </p>
+      )}
       {!q.data.items.length ? (
         <Empty
           text={t(

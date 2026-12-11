@@ -48,6 +48,38 @@
 }
 
 /* --- Hero Section --- */
+.page-data-status {
+  width: min(1180px, calc(100% - 32px));
+  min-height: 38px;
+  margin: 14px auto 0;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(220, 38, 38, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  color: #6b3940;
+  font-size: 0.9rem;
+}
+
+.page-data-status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: #dc2626;
+  box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1);
+  animation: data-status-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes data-status-pulse {
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 0 7px rgba(220, 38, 38, 0.04);
+  }
+}
+
 .home-hero-section {
   position: relative;
   padding: 48px 0 64px;

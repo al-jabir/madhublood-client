@@ -2,7 +2,7 @@ import { useState, useMemo } from "react";
 import { useCursorNavigation } from "@/hooks/useCursorNavigation";
 import { CursorPager } from "@/components/common/CursorPager";
 import { notificationsApi } from "@/features/notifications/api/notifications.api";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   Inbox,
   Bell,
@@ -109,8 +109,9 @@ export function Notifications() {
   const [isMarkingAll, setIsMarkingAll] = useState(false);
 
   const q = useQuery({
-    queryKey: ["notifications", pagination.after],
-    queryFn: async () => notificationsApi.list(pagination.after),
+    queryKey: ["notifications", "list", pagination.after ?? null],
+    queryFn: ({ signal }) => notificationsApi.list(pagination.after, signal),
+    placeholderData: keepPreviousData,
   });
 
   const allItems = q.data?.items ?? [];
@@ -120,10 +121,7 @@ export function Notifications() {
     [allItems],
   );
 
-  const readItems = useMemo(
-    () => allItems.filter((n) => n.read),
-    [allItems],
-  );
+  const readItems = useMemo(() => allItems.filter((n) => n.read), [allItems]);
 
   const displayedItems = useMemo(() => {
     if (filter === "unread") return unreadItems;
@@ -177,12 +175,13 @@ export function Notifications() {
           </div>
           <div className="inbox-header-text">
             <h2>
-              <span>{t(en, "ইনবক্স ও নোটিফিকেশন", "Inbox & Notifications")}</span>
+              <span>
+                {t(en, "ইনবক্স ও নোটিফিকেশন", "Inbox & Notifications")}
+              </span>
               {unreadItems.length > 0 && (
                 <span className="inbox-unread-pill">
                   <span className="inbox-unread-dot" />
-                  {unreadItems.length}{" "}
-                  {t(en, "নতুন", "new")}
+                  {unreadItems.length} {t(en, "নতুন", "new")}
                 </span>
               )}
             </h2>
@@ -289,7 +288,7 @@ export function Notifications() {
             </div>
           ))}
         </div>
-      ) : q.isError ? (
+      ) : q.isError && !q.data ? (
         <div className="inbox-empty-container">
           <div
             className="inbox-empty-icon"
@@ -359,11 +358,7 @@ export function Notifications() {
                       type="button"
                       className="inbox-mark-read-btn"
                       onClick={() => handleMarkRead(n._id)}
-                      title={t(
-                        en,
-                        "পঠিত হিসেবে চিহ্নিত করুন",
-                        "Mark as read",
-                      )}
+                      title={t(en, "পঠিত হিসেবে চিহ্নিত করুন", "Mark as read")}
                     >
                       <Check size={14} />
                       <span>{t(en, "পঠিত", "Mark read")}</span>

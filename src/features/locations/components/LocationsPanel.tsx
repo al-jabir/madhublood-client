@@ -17,11 +17,11 @@ export function LocationsPanel() {
     [parent, setParent] = useState(""),
     [busy, setBusy] = useState(false);
   const q = useQuery({
-    queryKey: ["operations", "locations"],
-    queryFn: () => locationsApi.list(50),
+    queryKey: ["locations", 50],
+    queryFn: ({ signal }) => locationsApi.list(50, signal),
   });
   if (q.isPending) return <Loading compact />;
-  if (q.isError) return <Failure error={q.error} />;
+  if (q.isError && !q.data) return <Failure error={q.error} />;
   const allowed: Record<string, string[]> = {
     upazila: ["district"],
     union: ["upazila"],
@@ -34,6 +34,15 @@ export function LocationsPanel() {
   return (
     <div className="admin-locations">
       <section className="panel">
+        {q.isError && (
+          <p className="notice" role="status">
+            {t(
+              en,
+              "সংরক্ষিত এলাকার তালিকা দেখানো হচ্ছে; refresh ব্যর্থ হয়েছে।",
+              "Showing cached locations; refresh failed.",
+            )}
+          </p>
+        )}
         <div className="admin-section-heading">
           <h2>{t(en, "যাচাইকৃত এলাকা যোগ করুন", "Add a reviewed location")}</h2>
           <p>
@@ -62,9 +71,6 @@ export function LocationsPanel() {
               setKind("district");
               setParent("");
               await Promise.all([
-                client.invalidateQueries({
-                  queryKey: ["operations", "locations"],
-                }),
                 client.invalidateQueries({ queryKey: ["locations"] }),
               ]);
             } catch (error) {

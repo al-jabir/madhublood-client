@@ -23,16 +23,19 @@ export interface Review extends BloodRequest {
   similar: number;
 }
 export const communityToolsApi = {
-  urgent: async (params: {
-    page: number;
-    bloodGroup?: string;
-    urgency?: string;
-    area?: string;
-  }) =>
+  urgent: async (
+    params: {
+      page: number;
+      bloodGroup?: string;
+      urgency?: string;
+      area?: string;
+    },
+    signal?: AbortSignal,
+  ) =>
     (
       await api.get<{ items: BloodRequest[]; total: number; page: number }>(
         "/blood-requests/urgent",
-        { params },
+        { params, signal },
       )
     ).data,
   announcement: async () =>

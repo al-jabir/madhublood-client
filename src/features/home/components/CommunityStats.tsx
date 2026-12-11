@@ -7,7 +7,7 @@ export function CommunityStats({ enabled = true }: { enabled?: boolean }) {
   const { en } = usePrefs();
   const q = useQuery({
     queryKey: ["community-stats"],
-    queryFn: communityApi.stats,
+    queryFn: ({ signal }) => communityApi.stats(signal),
     refetchInterval: 60000,
     enabled,
   });
@@ -43,7 +43,7 @@ export function CommunityStats({ enabled = true }: { enabled?: boolean }) {
           "Donation counts are user-recorded, not hospital-verified. Demo examples are excluded.",
         )}
       </p>
-      {q.isError ? (
+      {q.isError && !q.data ? (
         <p role="status">
           {t(
             en,
@@ -55,22 +55,33 @@ export function CommunityStats({ enabled = true }: { enabled?: boolean }) {
           </button>
         </p>
       ) : (
-        <div className="community-live-grid">
-          {metrics.map(([key, label, to]) => (
-            <Link to={to} key={key}>
-              <strong>
-                {q.isPending
-                  ? "—"
-                  : typeof q.data?.[key as keyof Stats] === "number"
-                    ? q.data[key as keyof Stats].toLocaleString(
-                        en ? "en-BD" : "bn-BD",
-                      )
-                    : "—"}
-              </strong>
-              <span>{label}</span>
-            </Link>
-          ))}
-        </div>
+        <>
+          {q.isError && (
+            <p className="notice" role="status">
+              {t(
+                en,
+                "সংরক্ষিত হিসাব দেখানো হচ্ছে; refresh ব্যর্থ হয়েছে।",
+                "Showing cached counts; refresh failed.",
+              )}
+            </p>
+          )}
+          <div className="community-live-grid">
+            {metrics.map(([key, label, to]) => (
+              <Link to={to} key={key}>
+                <strong>
+                  {q.isPending
+                    ? "—"
+                    : typeof q.data?.[key as keyof Stats] === "number"
+                      ? q.data[key as keyof Stats].toLocaleString(
+                          en ? "en-BD" : "bn-BD",
+                        )
+                      : "—"}
+                </strong>
+                <span>{label}</span>
+              </Link>
+            ))}
+          </div>
+        </>
       )}
     </section>
   );

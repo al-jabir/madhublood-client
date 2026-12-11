@@ -1,7 +1,7 @@
 import { donorsApi } from "../api/donors.api";
 import { useState, useMemo, useEffect } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import {
   ArrowUpRight,
   MapPin,
@@ -56,7 +56,7 @@ export function Donors() {
 
   const locQ = useQuery({
     queryKey: ["locations", 50],
-    queryFn: () => locationsApi.list(50),
+    queryFn: ({ signal }) => locationsApi.list(50, signal),
     staleTime: 1000 * 60 * 10,
   });
 
@@ -153,6 +153,8 @@ export function Donors() {
         },
         signal,
       ),
+    placeholderData: keepPreviousData,
+    enabled: !effectiveArea || locQ.isSuccess || locQ.isError,
   });
 
   return (
@@ -334,7 +336,7 @@ export function Donors() {
         <span>
           {q.isFetching
             ? t(en, "খোঁজা হচ্ছে…", "Searching…")
-            : q.isError
+            : q.isError && !q.data
               ? t(en, "ফলাফল লোড হয়নি", "Results unavailable")
               : `${q.data?.total ?? q.data?.items.length ?? 0} ${t(en, "জন রক্তদাতা", "donors found")}`}
         </span>
@@ -351,7 +353,7 @@ export function Donors() {
 
       {q.isPending ? (
         <Loading />
-      ) : q.isError ? (
+      ) : q.isError && !q.data ? (
         <Failure error={q.error} />
       ) : !q.data.items.length ? (
         <Empty
@@ -371,6 +373,15 @@ export function Donors() {
         />
       ) : (
         <>
+          {q.isError && (
+            <p className="notice" role="status">
+              {t(
+                en,
+                "দেখানো তথ্য সংরক্ষিত। নতুন তথ্য আনা যায়নি।",
+                "Showing cached donors; refresh failed.",
+              )}
+            </p>
+          )}
           <div className="card-grid">
             {q.data.items.map((d) => (
               <article className="donor-card" key={d.id}>
@@ -410,7 +421,11 @@ export function Donors() {
                           en ? "en-BD" : "bn-BD",
                           { day: "numeric", month: "short", year: "numeric" },
                         )
-                      : t(en, "উপলব্ধতা পুনরায় নিশ্চিত করা হয়নি", "Availability has not been reconfirmed")}
+                      : t(
+                          en,
+                          "উপলব্ধতা পুনরায় নিশ্চিত করা হয়নি",
+                          "Availability has not been reconfirmed",
+                        )}
                   </small>
                 )}
                 <Link
@@ -418,7 +433,13 @@ export function Donors() {
                   className="card-link"
                 >
                   <Droplets size={15} />
-                  <span>{t(en, "এই গ্রুপের রক্তের অনুরোধ করুন", "Request this blood group")}</span>
+                  <span>
+                    {t(
+                      en,
+                      "এই গ্রুপের রক্তের অনুরোধ করুন",
+                      "Request this blood group",
+                    )}
+                  </span>
                   <ArrowUpRight size={16} />
                 </Link>
               </article>

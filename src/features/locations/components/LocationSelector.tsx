@@ -24,7 +24,7 @@ export function LocationSelector({
   const uid = useId();
   const q = useQuery({
     queryKey: ["locations", 50],
-    queryFn: () => locationsApi.list(50),
+    queryFn: ({ signal }) => locationsApi.list(50, signal),
     staleTime: 600000,
   });
   const items = q.data?.items ?? [];
@@ -90,7 +90,7 @@ export function LocationSelector({
         .join(", "),
     );
   }
-  const unavailable = q.isPending || q.isError;
+  const unavailable = q.isPending || (q.isError && !q.data);
   return (
     <div className="location-selector-wrap">
       <input type="hidden" name="locationId" value={effectiveId} />
@@ -168,7 +168,7 @@ export function LocationSelector({
           </select>
         </div>
       </div>
-      {q.isError && (
+      {q.isError && !q.data && (
         <p role="status" className="error-text">
           {t(en, "এলাকা লোড হয়নি।", "Could not load areas.")}{" "}
           <button

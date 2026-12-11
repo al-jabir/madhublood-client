@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Clock3, MapPin, Droplets } from "lucide-react";
 import { communityToolsApi } from "../api/community-tools.api";
@@ -21,13 +21,17 @@ export function UrgentFeed() {
   const [area, setArea] = useState("");
   const q = useQuery({
     queryKey: ["urgent-feed", page, bloodGroup, urgency, area],
-    queryFn: () =>
-      communityToolsApi.urgent({
-        page,
-        bloodGroup: bloodGroup || undefined,
-        urgency: urgency || undefined,
-        area: area || undefined,
-      }),
+    queryFn: ({ signal }) =>
+      communityToolsApi.urgent(
+        {
+          page,
+          bloodGroup: bloodGroup || undefined,
+          urgency: urgency || undefined,
+          area: area || undefined,
+        },
+        signal,
+      ),
+    placeholderData: keepPreviousData,
     refetchInterval: 60000,
   });
   return (
@@ -95,10 +99,28 @@ export function UrgentFeed() {
       </div>
       {q.isPending ? (
         <Loading compact />
-      ) : q.isError ? (
+      ) : q.isError && !q.data ? (
         <Failure error={q.error} />
       ) : (
         <>
+          {q.isPlaceholderData && (
+            <p className="notice" role="status">
+              {t(
+                en,
+                "নতুন ফিল্টারের ফলাফল আনা হচ্ছে…",
+                "Updating results for these filters…",
+              )}
+            </p>
+          )}
+          {q.isError && q.data && (
+            <p className="notice" role="status">
+              {t(
+                en,
+                "সংরক্ষিত অনুরোধ দেখানো হচ্ছে; refresh ব্যর্থ হয়েছে।",
+                "Showing cached requests; refresh failed.",
+              )}
+            </p>
+          )}
           {q.data.items.length ? (
             <div className="tool-card-grid">
               {q.data.items.map((r) => (

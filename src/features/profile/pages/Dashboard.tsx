@@ -66,7 +66,11 @@ export function Dashboard() {
     enabled: !!me && !me.verificationRequired,
     queryFn: donorsApi.me,
   });
-  const donationSummary = useQuery({ queryKey: ["donations", "summary"], enabled: !!me, queryFn: donationsApi.summary });
+  const donationSummary = useQuery({
+    queryKey: ["donations", "summary"],
+    enabled: !!me,
+    queryFn: donationsApi.summary,
+  });
   return (
     <RequireUser>
       <section className="page dashboard-page">
@@ -207,14 +211,32 @@ export function Dashboard() {
 
             {donorProfile.data ? (
               <>
-              <DonorEligibilityCard
-                lastDonation={donorProfile.data.lastDonation}
-                available={donorProfile.data.available}
-                bloodGroup={donorProfile.data.bloodGroup}
-                en={en}
-                onNavigateToDonorTab={() => setTab("donor")}
-              />
-              {donationSummary.data?.nextEligibleDate && (() => { const remaining = Math.ceil((new Date(`${donationSummary.data.nextEligibleDate}T00:00:00`).getTime() - new Date().setHours(0, 0, 0, 0)) / 86400000); return remaining >= 0 && remaining <= 14 ? <div className="notice">{t(en, `স্মরণ করিয়ে দিচ্ছি: আনুমানিক বিরতির সময় ${remaining} দিনের মধ্যে শেষ হবে (${donationSummary.data.nextEligibleDate})।`, `Reminder: your estimated recovery interval ends in ${remaining} day(s), on ${donationSummary.data.nextEligibleDate}. This is not medical clearance.`)}</div> : null; })()}
+                <DonorEligibilityCard
+                  lastDonation={donorProfile.data.lastDonation}
+                  available={donorProfile.data.available}
+                  bloodGroup={donorProfile.data.bloodGroup}
+                  en={en}
+                  onNavigateToDonorTab={() => setTab("donor")}
+                />
+                {donationSummary.data?.nextEligibleDate &&
+                  (() => {
+                    const remaining = Math.ceil(
+                      (new Date(
+                        `${donationSummary.data.nextEligibleDate}T00:00:00`,
+                      ).getTime() -
+                        new Date().setHours(0, 0, 0, 0)) /
+                        86400000,
+                    );
+                    return remaining >= 0 && remaining <= 14 ? (
+                      <div className="notice">
+                        {t(
+                          en,
+                          `স্মরণ করিয়ে দিচ্ছি: আনুমানিক বিরতির সময় ${remaining} দিনের মধ্যে শেষ হবে (${donationSummary.data.nextEligibleDate})।`,
+                          `Reminder: your estimated recovery interval ends in ${remaining} day(s), on ${donationSummary.data.nextEligibleDate}. This is not medical clearance.`,
+                        )}
+                      </div>
+                    ) : null;
+                  })()}
               </>
             ) : me?.profileCompleted ? (
               <div className="panel donor-invitation-tile">
@@ -251,7 +273,7 @@ export function Dashboard() {
               nextCursor={q.data?.nextCursor}
               busy={q.isFetching}
             />
-            {q.isError ? (
+            {q.isError && !q.data ? (
               <Failure error={q.error} />
             ) : q.isPending ? (
               <Loading />

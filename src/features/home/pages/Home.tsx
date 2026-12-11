@@ -31,7 +31,6 @@ import { locationsApi } from "@/features/locations/api/locations.api";
 import { communityToolsApi } from "@/features/community-tools/api/community-tools.api";
 import { Failure } from "@/components/feedback/Failure";
 import { Empty } from "@/components/feedback/Empty";
-import { Loading } from "@/components/feedback/Loading";
 import { donorsApi } from "@/features/donors/api/donors.api";
 import { superAdminApi } from "@/features/super-admin/api/super-admin.api";
 import { MaintenanceView } from "../components/MaintenanceView";
@@ -63,38 +62,43 @@ export function Home() {
   const platform = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 30000,
+    staleTime: 120000,
   });
 
   const isMaintenance = Boolean(platform.data?.maintenance);
   const isAdmin = Boolean(
     me && (me.roles.includes("admin") || me.roles.includes("super-admin")),
   );
-  const canLoadLive = platform.isSuccess && (!isMaintenance || isAdmin);
+  // Start public data requests in parallel with the platform check; only
+  // confirmed maintenance mode pauses them. Static UI never waits for either.
+  const canLoadLive = !isMaintenance || isAdmin;
 
-  // Live Queries from Server (paused until platform check succeeds and not in maintenance unless admin)
+  // Public live queries share cached results with their matching feature pages.
   const locations = useQuery({
     queryKey: ["locations", 50],
-    queryFn: () => locationsApi.list(50),
+    queryFn: ({ signal }) => locationsApi.list(50, signal),
     staleTime: 600000,
     enabled: canLoadLive,
   });
 
   const urgentRequests = useQuery({
-    queryKey: ["requests", "home"],
-    queryFn: () => communityToolsApi.urgent({ page: 1 }),
+    queryKey: ["urgent-feed", 1, "", "", ""],
+    queryFn: ({ signal }) => communityToolsApi.urgent({ page: 1 }, signal),
     staleTime: 60000,
     enabled: canLoadLive,
   });
 
   const activeDonors = useQuery({
-    queryKey: ["donors", "home"],
-    queryFn: () =>
-      donorsApi.search({
-        available: "true",
-        verified: "true",
-        page: 1,
-      }),
+    queryKey: ["donors", "", "", undefined, true, true, 1],
+    queryFn: ({ signal }) =>
+      donorsApi.search(
+        {
+          available: "true",
+          verified: "true",
+          page: 1,
+        },
+        signal,
+      ),
     staleTime: 60000,
     enabled: canLoadLive,
   });
@@ -170,6 +174,9 @@ export function Home() {
       ),
     }));
   const displayedDonors = (activeDonors.data?.items ?? []).slice(0, 4);
+  const initialLiveLoading =
+    canLoadLive &&
+    [locations, urgentRequests, activeDonors].some((query) => query.isPending);
 
   if (isMaintenance && !isAdmin) {
     return (
@@ -185,6 +192,16 @@ export function Home() {
   return (
     <>
       <AnnouncementBanner enabled={canLoadLive} />
+      {initialLiveLoading && (
+        <div className="page-data-status" role="status" aria-live="polite">
+          <span className="page-data-status-dot" />
+          {t(
+            en,
+            "মধুপুরের হালনাগাদ তথ্য আনা হচ্ছে…",
+            "Loading the latest Madhupur updates…",
+          )}
+        </div>
+      )}
       {/* ======================================================================
           1. HERO SECTION (রক্তের বন্ধনে বাঁচুক একটি জীবন + Quick Request Form)
           ====================================================================== */}
@@ -459,8 +476,13 @@ export function Home() {
                 id="search-locality"
                 className="dark-select"
                 value={searchArea}
-                required={Boolean(locationType) && !locations.isError}
-                disabled={locations.isPending || locations.isError}
+                required={
+                  Boolean(locationType) &&
+                  (!locations.isError || !!locations.data)
+                }
+                disabled={
+                  locations.isPending || (locations.isError && !locations.data)
+                }
                 onChange={(e) => setSearchArea(e.target.value)}
               >
                 <option value="">
@@ -490,7 +512,7 @@ export function Home() {
             </button>
           </form>
 
-          {locations.isError && (
+          {locations.isError && !locations.data && (
             <span className="search-location-error" role="status">
               {t(en, "এলাকা লোড হয়নি।", "Could not load areas.")}{" "}
               <button type="button" onClick={() => void locations.refetch()}>
@@ -576,9 +598,8 @@ export function Home() {
           </Link>
         </div>
 
-        {urgentRequests.isPending ? (
-          <Loading compact />
-        ) : urgentRequests.isError ? (
+        {urgentRequests.isPending ? null : urgentRequests.isError &&
+          !urgentRequests.data ? (
           <Failure error={urgentRequests.error} />
         ) : displayedRequests.length === 0 ? (
           <Empty
@@ -673,15 +694,17 @@ export function Home() {
               )}
             </p>
           </div>
-          <Link to="/donors" className="view-all-link">
+          <Link
+            to="/donors?available=true&verified=true"
+            className="view-all-link"
+          >
             <span>{t(en, "সব রক্তদাতা দেখুন", "View All Donors")}</span>
             <ArrowRight size={16} />
           </Link>
         </div>
 
-        {activeDonors.isPending ? (
-          <Loading compact />
-        ) : activeDonors.isError ? (
+        {activeDonors.isPending ? null : activeDonors.isError &&
+          !activeDonors.data ? (
           <Failure error={activeDonors.error} />
         ) : displayedDonors.length === 0 ? (
           <Empty
@@ -717,7 +740,9 @@ export function Home() {
 
               <div className="donor-meta-row">
                 <span>{t(en, "এলাকা", "Area")}</span>
-                <span className="donor-meta-val">{locationLabel(donor, en)}</span>
+                <span className="donor-meta-val">
+                  {locationLabel(donor, en)}
+                </span>
               </div>
 
               <Link
