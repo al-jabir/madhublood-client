@@ -17,6 +17,7 @@ export interface DeskRequest {
   locationLabel?: string;
   locationLabelEn?: string;
   requiredAt: string;
+  timing?: "asap" | "scheduled";
   status: string;
   coordinator: Assignment | null;
   confirmed: boolean;

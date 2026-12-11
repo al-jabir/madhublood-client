@@ -101,7 +101,9 @@ export function RequestDetail() {
         )
       : "",
     !["active", "donors-contacted"].includes(item.status) ||
-    Date.parse(item.requiredAt) <= Date.now()
+    (item.timing === "asap"
+      ? Date.parse(item.expiresAt ?? item.requiredAt) <= Date.now()
+      : Date.parse(item.requiredAt) <= Date.now())
       ? t(
           en,
           "এই অনুরোধে এখন নতুন সাড়া নেওয়া হচ্ছে না।",
@@ -121,13 +123,16 @@ export function RequestDetail() {
           )}
         </p>
       )}
-      {(item.patientReason || item.representativeRelationship) && (
+      {(item.patientReason ||
+        item.patientAge !== undefined ||
+        item.hemoglobin !== undefined ||
+        item.representativeRelationship) && (
         <div className="notice">
           <strong>
             {t(
               en,
-              "পরিবারের দেওয়া তথ্য (private)",
-              "Family-provided information (private)",
+              "রোগী ও আবেদনকারীর তথ্য",
+              "Patient and representative details",
             )}
           </strong>
           {item.patientReason && (
@@ -136,6 +141,13 @@ export function RequestDetail() {
               {item.patientReason}
             </p>
           )}
+          {item.patientAge !== undefined && (
+            <p>
+              {t(en, "বয়স: ", "Age: ")}
+              {item.patientAge}
+            </p>
+          )}
+          {item.hemoglobin !== undefined && <p>Hb: {item.hemoglobin} g/dL</p>}
           {item.representativeRelationship && (
             <p>
               {t(en, "সম্পর্ক: ", "Relationship: ")}
@@ -184,7 +196,11 @@ export function RequestDetail() {
         </h2>
         <p>{locationLabel(item, en)}</p>
         <p>
-          {new Date(item.requiredAt).toLocaleString(en ? "en-BD" : "bn-BD")}
+          {item.timing === "asap"
+            ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as a donor is available")
+            : item.requiredAt
+              ? new Date(item.requiredAt).toLocaleString(en ? "en-BD" : "bn-BD")
+              : ""}
         </p>
         {item.contact && (
           <div className="request-contact-card">
@@ -207,7 +223,13 @@ export function RequestDetail() {
           area={locationLabel(item, en)}
           units={item.units}
           component={item.component}
-          requiredAt={item.requiredAt}
+          requiredAt={item.requiredAt ?? item.expiresAt ?? ""}
+          timing={item.timing}
+          patientReason={
+            item.publicDetailsConsent ? item.patientReason : undefined
+          }
+          patientAge={item.publicDetailsConsent ? item.patientAge : undefined}
+          hemoglobin={item.publicDetailsConsent ? item.hemoglobin : undefined}
           en={en}
           contact={item.contact}
         />

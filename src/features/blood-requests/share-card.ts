@@ -5,6 +5,7 @@ export async function downloadRequestCard(data: {
   area: string;
   units: number;
   requiredAt: string;
+  timing?: "asap" | "scheduled";
   en: boolean;
 }) {
   await document.fonts.ready;
@@ -84,7 +85,11 @@ export async function downloadRequestCard(data: {
   wrap(data.area, last + 120, 32, 2);
   text(data.en ? "Needed By" : "প্রয়োজনের সময়", 940, 24, "#94a3b8");
   text(
-    new Date(data.requiredAt).toLocaleString(data.en ? "en-GB" : "bn-BD"),
+    data.timing === "asap"
+      ? data.en
+        ? "As soon as a donor is available"
+        : "ডোনার পাওয়া মাত্রই"
+      : new Date(data.requiredAt).toLocaleString(data.en ? "en-GB" : "bn-BD"),
     995,
     34,
     "#ffffff",

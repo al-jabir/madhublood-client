@@ -113,9 +113,11 @@ export function Donations() {
               {linkableRequests.data.items.map((request) => (
                 <option key={request.id} value={request.id}>
                   {request.bloodGroup} · {request.hospital} ·{" "}
-                  {new Date(request.requiredAt).toLocaleDateString(
-                    en ? "en-BD" : "bn-BD",
-                  )}
+                  {request.timing === "asap"
+                    ? t(en, "যত দ্রুত সম্ভব", "ASAP")
+                    : new Date(request.requiredAt).toLocaleDateString(
+                        en ? "en-BD" : "bn-BD",
+                      )}
                 </option>
               ))}
             </select>

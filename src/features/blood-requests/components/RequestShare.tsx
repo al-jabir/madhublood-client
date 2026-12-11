@@ -13,6 +13,10 @@ interface RequestShareProps {
   units: number;
   component?: string;
   requiredAt: string;
+  timing?: "asap" | "scheduled";
+  patientReason?: string;
+  patientAge?: number;
+  hemoglobin?: number;
   en: boolean;
   contact?: string;
 }
@@ -25,23 +29,35 @@ export function RequestShare({
   units,
   component = "whole",
   requiredAt,
+  timing,
+  patientReason,
+  patientAge,
+  hemoglobin,
   en,
 }: RequestShareProps) {
   const [copied, setCopied] = useState(false);
 
   const requestUrl = `${window.location.origin}/requests/${id}`;
-  const formattedDate = new Date(requiredAt).toLocaleString(
-    en ? "en-BD" : "bn-BD",
-    {
-      dateStyle: "medium",
-      timeStyle: "short",
-    },
-  );
+  const formattedDate =
+    timing === "asap"
+      ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as a donor is available")
+      : new Date(requiredAt).toLocaleString(en ? "en-BD" : "bn-BD", {
+          dateStyle: "medium",
+          timeStyle: "short",
+        });
+  const patientDetails = [
+    patientReason ? `${t(en, "সমস্যা", "Condition")}: ${patientReason}` : "",
+    patientAge !== undefined ? `${t(en, "বয়স", "Age")}: ${patientAge}` : "",
+    hemoglobin !== undefined ? `Hb: ${hemoglobin} g/dL` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const shareText = en
     ? `🚨 Urgent blood needed (${bloodGroup}) in Madhupur!\n` +
       `🩸 Blood Group: ${bloodGroup}\n` +
       `🏥 Hospital: ${hospital}\n` +
+      (patientDetails ? `${patientDetails}\n` : "") +
       `📍 Area: ${area}\n` +
       `📦 Required: ${units} unit(s) (${requestLabel(en, component)})\n` +
       `🕒 Needed by: ${formattedDate}\n` +
@@ -49,6 +65,7 @@ export function RequestShare({
     : `🚨 জরুরি রক্তের প্রয়োজন (মধুপুর)!\n` +
       `🩸 রক্তের গ্রুপ: ${bloodGroup}\n` +
       `🏥 হাসপাতাল: ${hospital}\n` +
+      (patientDetails ? `${patientDetails}\n` : "") +
       `📍 এলাকা: ${area}\n` +
       `📦 পরিমাণ: ${units} ইউনিট (${requestLabel(en, component)})\n` +
       `🕒 প্রয়োজনের সময়: ${formattedDate}\n` +
@@ -129,6 +146,7 @@ export function RequestShare({
               area,
               units,
               requiredAt,
+              timing,
               en,
             }).catch(() =>
               toast.error(

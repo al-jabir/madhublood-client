@@ -17,6 +17,7 @@ export interface VolunteerRequest {
   locationLabelEn?: string;
   status: string;
   requiredAt: string;
+  timing?: "asap" | "scheduled";
   urgency?: string;
   representative?: string;
   contact?: string;

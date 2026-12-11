@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Clock, CheckCircle2, Calendar } from "lucide-react";
+import { Clock, Calendar } from "lucide-react";
 import { t } from "@/i18n/translate";
 import { donorsApi } from "../api/donors.api";
 import { toast } from "sonner";
@@ -23,10 +23,9 @@ export function DonorEligibilityCard({
 }: DonorEligibilityProps) {
   const [busy, setBusy] = useState(false);
 
-  // Interval in days for whole blood donation (WHO standard: ~90 days)
+  // Display-only reminder; this never gates availability or confirms eligibility.
   const REQUIRED_INTERVAL_DAYS = 90;
 
-  let isEligible = true;
   let daysRemaining = 0;
   let daysPassed = 0;
   let nextDateStr = "";
@@ -47,16 +46,12 @@ export function DonorEligibilityCard({
       nextDateIso = nextDate.toISOString().slice(0, 10).replaceAll("-", "");
       const now = new Date();
       const diffMs = now.getTime() - lastDate.getTime();
-      daysPassed = Math.floor(diffMs / (1000 * 60 * 60 * 24));
-
-      if (daysPassed < REQUIRED_INTERVAL_DAYS) {
-        isEligible = false;
-        daysRemaining = REQUIRED_INTERVAL_DAYS - daysPassed;
-        progressPercent = Math.min(
-          99,
-          Math.max(5, Math.round((daysPassed / REQUIRED_INTERVAL_DAYS) * 100)),
-        );
-      }
+      daysPassed = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+      daysRemaining = Math.max(0, REQUIRED_INTERVAL_DAYS - daysPassed);
+      progressPercent = Math.min(
+        100,
+        Math.max(5, Math.round((daysPassed / REQUIRED_INTERVAL_DAYS) * 100)),
+      );
     }
   }
 
@@ -128,64 +123,32 @@ export function DonorEligibilityCard({
   }
 
   return (
-    <div className={`eligibility-card ${isEligible ? "eligible" : "resting"}`}>
+    <div className={`eligibility-card ${available ? "eligible" : "resting"}`}>
       <div className="eligibility-card-header">
         <div className="eligibility-icon-wrap">
-          {isEligible ? (
-            <CheckCircle2 size={24} className="green" />
-          ) : (
-            <Clock size={24} className="amber" />
-          )}
+          <Clock size={24} className="amber" />
         </div>
         <div>
           <h4>
-            {!lastDonation
-              ? t(
-                  en,
-                  "যাচাইকৃত রক্তদানের ইতিহাস নেই",
-                  "No verified donation history",
-                )
-              : isEligible
-                ? t(
-                    en,
-                    "আনুমানিক বিরতির সময় শেষ",
-                    "Estimated recovery interval complete",
-                  )
-                : t(
-                    en,
-                    "রক্তদানের বর্তমান অবস্থা: বিশ্রামে আছেন",
-                    "Blood Donation Status: Resting Period",
-                  )}
+            {t(en, "আনুমানিক রক্তদান বিরতি", "Estimated donation interval")}
           </h4>
           <p>
-            {!lastDonation
-              ? t(
-                  en,
-                  "রেকর্ড যোগ করলে আনুমানিক তারিখ দেখানো হবে। চিকিৎসাগত যোগ্যতা চিকিৎসক নির্ধারণ করবেন।",
-                  "An estimate will appear after a verified record. A clinician determines medical eligibility.",
-                )
-              : isEligible
-                ? t(
-                    en,
-                    "এটি শুধু আনুমানিক হিসাব; রক্তদানের আগে চিকিৎসকের মূল্যায়ন জরুরি।",
-                    "This is an estimate only; clinical assessment is required before donation.",
-                  )
-                : t(
-                    en,
-                    `শেষ রক্তদানের পর ৯০ দিনের বিশ্রামের সময়কাল চলছে।`,
-                    `Estimated 90-day recovery interval is in progress; this is not medical clearance.`,
-                  )}
+            {t(
+              en,
+              "এটি শেষ যাচাইকৃত রক্তদানের পর ৯০ দিনের একটি সাধারণ স্মরণিকা মাত্র; রক্তদানের যোগ্যতা বা নিরাপত্তা চিকিৎসক/হাসপাতাল নির্ধারণ করবেন।",
+              "This is only a general 90-day reminder from the last verified donation. A clinician or hospital decides eligibility and safety.",
+            )}
           </p>
         </div>
         {bloodGroup && <span className="blood-type-pill">{bloodGroup}</span>}
       </div>
 
-      {!isEligible ? (
+      {lastDonation && (
         <div className="eligibility-countdown-box">
           <div className="countdown-stat">
             <span className="countdown-number">{daysRemaining}</span>
             <span className="countdown-label">
-              {t(en, "দিন বাকি", "days remaining")}
+              {t(en, "আনুমানিক দিন বাকি", "estimated days to reference date")}
             </span>
           </div>
 
@@ -198,7 +161,7 @@ export function DonorEligibilityCard({
                 </strong>
               </span>
               <span>
-                {t(en, "পরবর্তী রক্তদান: ", "Next eligible: ")}
+                {t(en, "আনুমানিক তারিখ: ", "Estimated reference date: ")}
                 <strong>{nextDateStr}</strong>
               </span>
             </div>
@@ -210,41 +173,36 @@ export function DonorEligibilityCard({
             </div>
           </div>
         </div>
-      ) : (
-        <div className="eligibility-ready-box">
-          {lastDonation && (
-            <p className="notice">
-              {t(en, "আনুমানিক পরবর্তী তারিখ: ", "Estimated next date: ")}
-              <strong>{nextDateStr}</strong>
-            </p>
-          )}
-          <div className="ready-badge-row">
-            <span className={`status-pill ${available ? "ready" : "paused"}`}>
-              {available
-                ? t(
-                    en,
-                    "সক্রিয় · অনুরোধ গ্রহণের জন্য প্রস্তুত",
-                    "Active · Ready for requests",
-                  )
-                : t(
-                    en,
-                    "নিষ্ক্রিয় · সাময়িক বন্ধ",
-                    "Paused · Currently inactive",
-                  )}
-            </span>
-            <button
-              type="button"
-              className="button small secondary"
-              disabled={busy}
-              onClick={handleToggleAvailability}
-            >
-              {available
-                ? t(en, "বিরতি নিন", "Pause availability")
-                : t(en, "এখন প্রস্তুত হিসেবে চিহ্নিত করুন", "Mark as Ready")}
-            </button>
-          </div>
-        </div>
       )}
+      <div className="eligibility-ready-box">
+        {lastDonation && (
+          <p className="notice">
+            {t(en, "আনুমানিক পরবর্তী তারিখ: ", "Estimated next date: ")}
+            <strong>{nextDateStr}</strong>
+          </p>
+        )}
+        <div className="ready-badge-row">
+          <span className={`status-pill ${available ? "ready" : "paused"}`}>
+            {available
+              ? t(
+                  en,
+                  "সক্রিয় · অনুরোধ পেতে সম্মত",
+                  "Available · Agreed to receive requests",
+                )
+              : t(en, "অনুপলব্ধ", "Unavailable")}
+          </span>
+          <button
+            type="button"
+            className="button small secondary"
+            disabled={busy}
+            onClick={handleToggleAvailability}
+          >
+            {available
+              ? t(en, "বিরতি নিন", "Pause availability")
+              : t(en, "অনুরোধ পেতে উপলব্ধ হোন", "Make available for requests")}
+          </button>
+        </div>
+      </div>
 
       {lastDonation && (
         <div className="eligibility-footer-meta">

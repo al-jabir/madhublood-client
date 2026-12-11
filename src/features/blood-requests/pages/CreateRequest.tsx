@@ -53,6 +53,7 @@ export function CreateRequest() {
 
   const [busy, setBusy] = useState(false);
   const [requiredAt, setRequiredAt] = useState("");
+  const [timing, setTiming] = useState("asap");
   const formRef = useRef<HTMLFormElement>(null);
   const [draftId, setDraftId] = useState<string>();
   const [draftLocation, setDraftLocation] = useState({ id: "", area: "" });
@@ -61,8 +62,12 @@ export function CreateRequest() {
     const data: Record<string, unknown> = {
       ...values,
       units: Number(values.units),
+      patientAge: values.patientAge ? Number(values.patientAge) : undefined,
+      hemoglobin: values.hemoglobin ? Number(values.hemoglobin) : undefined,
+      timing: String(values.timing || timing),
       contactConsent: values.contactConsent === "on",
       shareContactWithMembers: values.shareContactWithMembers === "on",
+      publicDetailsConsent: values.publicDetailsConsent === "on",
     };
     if (onBehalf && staff)
       data.referral = {
@@ -71,7 +76,7 @@ export function CreateRequest() {
         verifiedByPhone: values.verifiedByPhone === "on",
         representativeConsent: values.representativeConsent === "on",
       };
-    if (values.requiredAt)
+    if (values.requiredAt && data.timing === "scheduled")
       data.requiredAt = new Date(String(values.requiredAt)).toISOString();
     else delete data.requiredAt;
     return data;
@@ -81,6 +86,7 @@ export function CreateRequest() {
     if (!form) return;
     form.reset();
     setOnBehalf(!!draft.data.referral);
+    setTiming(String(draft.data.timing ?? "scheduled"));
     const referral = draft.data.referral as
       { source?: string; sourceUrl?: string } | undefined;
     setSourceDefaults({
@@ -135,8 +141,9 @@ export function CreateRequest() {
     e.preventDefault();
     const values = valuesFrom(e.currentTarget);
     if (
-      !values.requiredAt ||
-      Date.parse(String(values.requiredAt)) <= Date.now()
+      values.timing === "scheduled" &&
+      (!values.requiredAt ||
+        Date.parse(String(values.requiredAt)) <= Date.now())
     ) {
       toast.error(
         t(
@@ -392,16 +399,46 @@ export function CreateRequest() {
               defaultArea={draftLocation.area || urlArea || "মধুপুর, টাঙ্গাইল"}
             />
           </Field>
-          <Field label={t(en, "প্রয়োজনের সময়", "Required by")}>
-            <DateTimePicker
-              name="requiredAt"
-              value={requiredAt}
-              onChange={setRequiredAt}
-            />
+          <Field label={t(en, "রক্তদানের সময়", "Donation timing")}>
+            <select
+              name="timing"
+              value={timing}
+              onChange={(event) => setTiming(event.target.value)}
+            >
+              <option value="asap">
+                {t(
+                  en,
+                  "ডোনার পাওয়া মাত্রই",
+                  "As soon as a donor is available",
+                )}
+              </option>
+              <option value="scheduled">
+                {t(en, "নির্দিষ্ট তারিখ ও সময়", "Choose a date and time")}
+              </option>
+            </select>
           </Field>
+          {timing === "scheduled" && (
+            <Field
+              label={t(en, "রক্তদানের তারিখ ও সময়", "Donation date and time")}
+            >
+              <DateTimePicker
+                name="requiredAt"
+                value={requiredAt}
+                onChange={setRequiredAt}
+              />
+            </Field>
+          )}
           <Field label={t(en, "নির্দেশনা", "Instructions (private)")}>
             <textarea name="instructions" maxLength={500} />
           </Field>
+          <label className="checkbox span2">
+            <input type="checkbox" name="publicDetailsConsent" />
+            {t(
+              en,
+              "রোগীর সমস্যা, বয়স ও হিমোগ্লোবিন আবেদন কার্ডে প্রকাশে সম্মতি আছে।",
+              "I have permission to show the patient's condition, age and hemoglobin on the request.",
+            )}
+          </label>
           <label className="checkbox span2">
             <input type="checkbox" name="shareContactWithMembers" />
             {t(

@@ -546,12 +546,17 @@ export function CoordinationDesk() {
               </span>
               <strong>{r.hospital}</strong>
               <small>
-                {new Date(r.requiredAt).toLocaleString(en ? "en-GB" : "bn-BD", {
-                  day: "numeric",
-                  month: "short",
-                  hour: "numeric",
-                  minute: "2-digit",
-                })}
+                {r.timing === "asap"
+                  ? t(en, "যত দ্রুত সম্ভব", "ASAP")
+                  : new Date(r.requiredAt).toLocaleString(
+                      en ? "en-GB" : "bn-BD",
+                      {
+                        day: "numeric",
+                        month: "short",
+                        hour: "numeric",
+                        minute: "2-digit",
+                      },
+                    )}
               </small>
               <span className="coord-progress">
                 <span

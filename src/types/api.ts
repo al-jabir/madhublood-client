@@ -62,6 +62,9 @@ export interface DonorProfile {
 }
 export interface BloodRequest {
   patientReason?: string;
+  patientAge?: number;
+  hemoglobin?: number;
+  publicDetailsConsent?: boolean;
   representativeRelationship?: string;
   familyFeedback?: import("@/features/coordination/api/volunteer.api").FamilyFeedback;
   coordinatorManaged?: boolean;
@@ -87,6 +90,8 @@ export interface BloodRequest {
   locationLabelEn?: string;
   locationId?: string;
   requiredAt: string;
+  timing?: "asap" | "scheduled";
+  expiresAt?: string;
   urgency: string;
   status: string;
   createdAt: string;

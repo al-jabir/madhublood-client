@@ -71,9 +71,11 @@ export function EditRequest() {
           e.preventDefault();
           setBusy(true);
           const data = Object.fromEntries(new FormData(e.currentTarget));
+          const selectedTiming = String(data.timing ?? d.timing ?? "scheduled");
           if (
-            !data.requiredAt ||
-            Date.parse(String(data.requiredAt)) <= Date.now()
+            selectedTiming === "scheduled" &&
+            (!data.requiredAt ||
+              Date.parse(String(data.requiredAt)) <= Date.now())
           ) {
             toast.error(
               t(
@@ -90,9 +92,16 @@ export function EditRequest() {
               ...data,
               ...(d.referral ? { referral: d.referral } : {}),
               units: Number(data.units),
-              requiredAt: new Date(String(data.requiredAt)).toISOString(),
+              patientAge: data.patientAge ? Number(data.patientAge) : undefined,
+              hemoglobin: data.hemoglobin ? Number(data.hemoglobin) : undefined,
+              timing: selectedTiming,
+              requiredAt:
+                selectedTiming === "scheduled"
+                  ? new Date(String(data.requiredAt)).toISOString()
+                  : undefined,
               contactConsent: data.contactConsent === "on",
               shareContactWithMembers: data.shareContactWithMembers === "on",
+              publicDetailsConsent: data.publicDetailsConsent === "on",
             });
             toast.success(
               t(
@@ -125,44 +134,50 @@ export function EditRequest() {
           ["contact", t(en, "মোবাইল নম্বর", "Mobile number"), "tel"],
           ["hospital", t(en, "হাসপাতাল", "Hospital"), "text"],
           ["units", t(en, "ইউনিট", "Units"), "number"],
-          [
-            "requiredAt",
-            t(en, "প্রয়োজনের সময়", "Required by"),
-            "datetime-local",
-          ],
         ].map(([name, label, type]) => (
           <Field label={label} key={name}>
-            {name === "requiredAt" ? (
-              <DateTimePicker
-                name="requiredAt"
-                defaultValue={new Date(
-                  new Date(d.requiredAt).getTime() -
-                    new Date(d.requiredAt).getTimezoneOffset() * 60000,
-                )
-                  .toISOString()
-                  .slice(0, 16)}
-              />
-            ) : (
-              <input
-                name={name}
-                type={type}
-                defaultValue={
-                  name === "requiredAt"
-                    ? new Date(
-                        new Date(d[name]).getTime() -
-                          new Date(d[name]).getTimezoneOffset() * 60000,
-                      )
-                        .toISOString()
-                        .slice(0, 16)
-                    : String(d[name as keyof typeof d] ?? "")
-                }
-                required
-                min={name === "units" ? 1 : undefined}
-                max={name === "units" ? 20 : undefined}
-              />
-            )}
+            <input
+              name={name}
+              type={type}
+              defaultValue={String(d[name as keyof typeof d] ?? "")}
+              required
+              min={name === "units" ? 1 : undefined}
+              max={name === "units" ? 20 : undefined}
+            />
           </Field>
         ))}
+        <Field label={t(en, "রক্তদানের সময়", "Donation timing")}>
+          <select name="timing" defaultValue={d.timing ?? "scheduled"}>
+            <option value="asap">
+              {t(en, "ডোনার পাওয়া মাত্রই", "As soon as a donor is available")}
+            </option>
+            <option value="scheduled">
+              {t(en, "নির্দিষ্ট তারিখ ও সময়", "Choose a date and time")}
+            </option>
+          </select>
+        </Field>
+        <Field
+          label={t(
+            en,
+            "রক্তদানের তারিখ ও সময় (নির্দিষ্ট সময় হলে)",
+            "Donation date and time (for scheduled requests)",
+          )}
+        >
+          <DateTimePicker
+            name="requiredAt"
+            required={false}
+            defaultValue={
+              d.timing !== "asap" && d.requiredAt
+                ? new Date(
+                    new Date(d.requiredAt).getTime() -
+                      new Date(d.requiredAt).getTimezoneOffset() * 60000,
+                  )
+                    .toISOString()
+                    .slice(0, 16)
+                : ""
+            }
+          />
+        </Field>
         <label className="field">
           {t(en, "এলাকা", "Area")}
           <LocationSelector
@@ -235,6 +250,18 @@ export function EditRequest() {
             defaultValue={d.instructions}
             maxLength={500}
           />
+        </label>
+        <label className="checkbox span2">
+          <input
+            type="checkbox"
+            name="publicDetailsConsent"
+            defaultChecked={d.publicDetailsConsent}
+          />
+          {t(
+            en,
+            "রোগীর সমস্যা, বয়স ও হিমোগ্লোবিন আবেদন কার্ডে প্রকাশে সম্মতি আছে।",
+            "I have permission to show the patient's condition, age and hemoglobin on the request.",
+          )}
         </label>
         <label className="checkbox span2">
           <input

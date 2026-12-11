@@ -178,10 +178,13 @@ export function VolunteerDashboard({
       r.urgency === "critical" ? "অতি জরুরি রক্তের প্রয়োজন" : "রক্তের প্রয়োজন",
       r.urgency === "critical" ? "Critical blood request" : "Blood request",
     );
-    const reqDate = new Date(r.requiredAt).toLocaleString(
-      en ? "en-GB" : "bn-BD",
-      { dateStyle: "medium", timeStyle: "short" },
-    );
+    const reqDate =
+      r.timing === "asap"
+        ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as available")
+        : new Date(r.requiredAt).toLocaleString(en ? "en-GB" : "bn-BD", {
+            dateStyle: "medium",
+            timeStyle: "short",
+          });
     const url = `${window.location.origin}/requests/${r._id}`;
     const text = `${header}\n${t(en, "রক্তের গ্রুপ", "Blood group")}: ${r.bloodGroup}\n${t(en, "প্রয়োজন", "Units needed")}: ${r.units}\n${t(en, "হাসপাতাল", "Hospital")}: ${r.hospital}\n${t(en, "এলাকা", "Area")}: ${locationLabel(r, en)}\n${t(en, "প্রয়োজনের সময়", "Required by")}: ${reqDate}\n${t(en, "বিস্তারিত ও সাড়া দিন", "View details and respond")}: ${url}`;
 
@@ -275,7 +278,9 @@ export function VolunteerDashboard({
         r.hospital,
         r.area,
         r.units,
-        new Date(r.requiredAt).toLocaleString(en ? "en-GB" : "bn-BD"),
+        r.timing === "asap"
+          ? t(en, "যত দ্রুত সম্ভব", "ASAP")
+          : new Date(r.requiredAt).toLocaleString(en ? "en-GB" : "bn-BD"),
         requestLabel(en, r.status),
         requestLabel(en, r.urgency ?? "routine"),
         r.representative || "",
@@ -853,7 +858,9 @@ export function VolunteerDashboard({
                               </strong>
                               <span>
                                 <Clock3 size={14} />
-                                {date(r.requiredAt)}
+                                {r.timing === "asap"
+                                  ? t(en, "যত দ্রুত সম্ভব", "ASAP")
+                                  : date(r.requiredAt)}
                               </span>
                             </div>
                             {r.familyFeedback && (

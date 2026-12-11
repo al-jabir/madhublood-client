@@ -70,9 +70,7 @@ export function LocationsPanel() {
               form.reset();
               setKind("district");
               setParent("");
-              await Promise.all([
-                client.invalidateQueries({ queryKey: ["locations"] }),
-              ]);
+              await client.invalidateQueries({ queryKey: ["locations"] });
             } catch (error) {
               toast.error(errorText(error));
             } finally {

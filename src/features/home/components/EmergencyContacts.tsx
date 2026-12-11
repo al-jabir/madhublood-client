@@ -11,6 +11,7 @@ import {
   Clock,
   MapPin,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 type ContactType = "hospital" | "blood-bank" | "donor-association";
 
@@ -20,7 +21,7 @@ const TYPE_LABELS: Record<ContactType, { bn: string; en: string }> = {
   "donor-association": { bn: "রক্তদাতা সমিতি", en: "Donor Associations" },
 };
 
-const TYPE_ICONS: Record<ContactType, any> = {
+const TYPE_ICONS: Record<ContactType, LucideIcon> = {
   hospital: Building2,
   "blood-bank": Droplets,
   "donor-association": HeartHandshake,
@@ -28,27 +29,15 @@ const TYPE_ICONS: Record<ContactType, any> = {
 
 export function EmergencyContacts() {
   const { en } = usePrefs();
-  const { data: contacts, isPending, error } = useQuery({
+  const {
+    data: contacts,
+    isPending,
+    error,
+  } = useQuery({
     queryKey: ["emergency-contacts"],
     queryFn: ({ signal }) => emergencyContactsApi.list(signal),
     staleTime: 600000,
   });
-
-  if (isPending) {
-    return (
-      <section className="emergency-section section-wrapper">
-        <p>{t(en, "জরুরি কনটাক্ট লোড হচ্ছে…", "Loading emergency contacts…")}</p>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section className="emergency-section section-wrapper">
-        <p>{t(en, "কনটাক্ট লোড করতে সমস্যা হেছে।", "Could not load emergency contacts.")}</p>
-      </section>
-    );
-  }
 
   const byType = useMemo(
     () =>
@@ -57,10 +46,34 @@ export function EmergencyContacts() {
           (acc[c.type] ??= []).push(c);
           return acc;
         },
-        {} as Record<ContactType, typeof contacts>,
+        {} as Record<ContactType, NonNullable<typeof contacts>>,
       ),
     [contacts],
   );
+
+  if (isPending) {
+    return (
+      <section className="emergency-section section-wrapper">
+        <p>
+          {t(en, "জরুরি কনটাক্ট লোড হচ্ছে…", "Loading emergency contacts…")}
+        </p>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="emergency-section section-wrapper">
+        <p>
+          {t(
+            en,
+            "কনটাক্ট লোড করতে সমস্যা হেছে।",
+            "Could not load emergency contacts.",
+          )}
+        </p>
+      </section>
+    );
+  }
 
   return (
     <section className="emergency-section section-wrapper">
@@ -68,9 +81,7 @@ export function EmergencyContacts() {
         <div>
           <div className="section-pill-tag">
             <Phone size={14} />
-            <span>
-              {t(en, "জরুরি কনটাক্ট", "Emergency Contacts")}
-            </span>
+            <span>{t(en, "জরুরি কনটাক্ট", "Emergency Contacts")}</span>
           </div>
           <h2 className="section-title">
             {t(en, "জরুরি সময়ে যোগাযোগ করুন", "Contact in an Emergency")}
@@ -112,9 +123,7 @@ export function EmergencyContacts() {
                       </div>
                       <div className="emergency-card-address">
                         <MapPin size={12} />
-                        <span>
-                          {en ? c.addressEn : c.addressBn}
-                        </span>
+                        <span>{en ? c.addressEn : c.addressBn}</span>
                       </div>
                       <div className="emergency-card-phone">
                         <Phone size={12} />

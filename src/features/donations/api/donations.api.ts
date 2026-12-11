@@ -9,6 +9,7 @@ export const donationsApi = {
           hospital: string;
           bloodGroup: string;
           requiredAt: string;
+          timing?: "asap" | "scheduled";
         }>
       >("/donors/donations/linkable-requests")
     ).data,

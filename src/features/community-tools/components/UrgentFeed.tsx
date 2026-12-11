@@ -140,9 +140,11 @@ export function UrgentFeed() {
                   </p>
                   <p>
                     <Clock3 size={14} />
-                    {new Date(r.requiredAt).toLocaleString(
-                      en ? "en-GB" : "bn-BD",
-                    )}
+                    {r.timing === "asap"
+                      ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as available")
+                      : new Date(r.requiredAt).toLocaleString(
+                          en ? "en-GB" : "bn-BD",
+                        )}
                   </p>
                   <strong>
                     {r.units} {t(en, "ইউনিট প্রয়োজন", "units needed")}

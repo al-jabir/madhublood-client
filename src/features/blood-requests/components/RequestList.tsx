@@ -15,15 +15,37 @@ import { locationLabel } from "@/utils/location-label";
 export function RequestList({ compact = false }: { compact?: boolean }) {
   const { en } = usePrefs();
   const [page, setPage] = useState(1);
+  const [status, setStatus] = useState("active");
   const q = useQuery({
-    queryKey: ["requests", page],
-    queryFn: ({ signal }) => requestsApi.list(page, signal),
+    queryKey: ["requests", status, page],
+    queryFn: ({ signal }) => requestsApi.list(page, status, signal),
     placeholderData: keepPreviousData,
   });
   if (q.isPending) return <Loading />;
   if (q.isError && !q.data) return <Failure error={q.error} />;
   return (
     <>
+      {!compact && (
+        <div
+          className="button-row"
+          role="group"
+          aria-label={t(en, "আবেদনের অবস্থা", "Request status")}
+        >
+          {(["active", "completed", "expired"] as const).map((value) => (
+            <button
+              key={value}
+              className={`button ${status === value ? "" : "secondary"}`}
+              aria-pressed={status === value}
+              onClick={() => {
+                setStatus(value);
+                setPage(1);
+              }}
+            >
+              {requestLabel(en, value)}
+            </button>
+          ))}
+        </div>
+      )}
       {q.isError && q.data && (
         <p className="notice" role="status">
           {t(
@@ -37,8 +59,16 @@ export function RequestList({ compact = false }: { compact?: boolean }) {
         <Empty
           text={t(
             en,
-            "এই মুহূর্তে কোনো যাচাইকৃত সক্রিয় অনুরোধ নেই।",
-            "There are no verified active requests right now.",
+            status === "completed"
+              ? "এখনো কোনো সম্পন্ন অনুরোধ নেই।"
+              : status === "expired"
+                ? "এখনো কোনো মেয়াদোত্তীর্ণ অনুরোধ নেই।"
+                : "এই মুহূর্তে কোনো যাচাইকৃত সক্রিয় অনুরোধ নেই।",
+            status === "completed"
+              ? "No completed requests yet."
+              : status === "expired"
+                ? "No expired requests yet."
+                : "There are no verified active requests right now.",
           )}
         />
       ) : (
@@ -50,8 +80,26 @@ export function RequestList({ compact = false }: { compact?: boolean }) {
                 <span className={"badge " + r.urgency}>
                   {requestLabel(en, r.urgency)}
                 </span>
+                {status !== "active" && (
+                  <span className="badge">{requestLabel(en, status)}</span>
+                )}
               </div>
               <h3>{r.hospital}</h3>
+              {r.patientReason && <p>{r.patientReason}</p>}
+              {(r.patientAge !== undefined || r.hemoglobin !== undefined) && (
+                <p>
+                  {[
+                    r.patientAge !== undefined
+                      ? `${t(en, "বয়স", "Age")}: ${r.patientAge}`
+                      : "",
+                    r.hemoglobin !== undefined
+                      ? `Hb: ${r.hemoglobin} g/dL`
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
               <p>
                 <MapPin size={15} />
                 {locationLabel(r, en)}
@@ -63,7 +111,13 @@ export function RequestList({ compact = false }: { compact?: boolean }) {
               </p>
               <p>
                 <Clock size={15} />
-                {new Date(r.requiredAt).toLocaleString(en ? "en-BD" : "bn-BD")}
+                {r.timing === "asap"
+                  ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as available")
+                  : r.requiredAt
+                    ? new Date(r.requiredAt).toLocaleString(
+                        en ? "en-BD" : "bn-BD",
+                      )
+                    : ""}
               </p>
               <div className="card-link">
                 {t(en, "বিস্তারিত ও সাড়া দিন", "View request")}

@@ -168,11 +168,17 @@ export function Home() {
             : t(en, "সাধারণ", "Routine"),
       units: request.units,
       hospital: request.hospital,
+      patientReason: request.patientReason,
+      patientAge: request.patientAge,
+      hemoglobin: request.hemoglobin,
       area: request.area,
-      timeText: new Date(request.requiredAt).toLocaleString(
-        en ? "en-BD" : "bn-BD",
-        { dateStyle: "medium", timeStyle: "short" },
-      ),
+      timeText:
+        request.timing === "asap"
+          ? t(en, "ডোনার পাওয়া মাত্রই", "As soon as available")
+          : new Date(request.requiredAt).toLocaleString(
+              en ? "en-BD" : "bn-BD",
+              { dateStyle: "medium", timeStyle: "short" },
+            ),
     }));
   const displayedDonors = (activeDonors.data?.items ?? []).slice(0, 4);
   const initialLiveLoading =
@@ -619,6 +625,22 @@ export function Home() {
               </div>
 
               <div className="urgent-card-hospital">{req.hospital}</div>
+              {req.patientReason && <p>{req.patientReason}</p>}
+              {(req.patientAge !== undefined ||
+                req.hemoglobin !== undefined) && (
+                <p>
+                  {[
+                    req.patientAge !== undefined
+                      ? `${t(en, "বয়স", "Age")}: ${req.patientAge}`
+                      : "",
+                    req.hemoglobin !== undefined
+                      ? `Hb: ${req.hemoglobin} g/dL`
+                      : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </p>
+              )}
 
               <div className="urgent-card-info">
                 <span>
