@@ -137,7 +137,14 @@ function DonorContact({
           </small>
         </div>
         {donor.phone && (
-          <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              gap: "8px",
+              alignItems: "center",
+              flexWrap: "wrap",
+            }}
+          >
             <a className="button secondary small" href={`tel:${donor.phone}`}>
               <Phone size={15} />
               {donor.phone}
@@ -256,7 +263,7 @@ export function RequestDesk({ id }: { id: string }) {
       <div className="coord-between">
         <div>
           <span className="coord-eyebrow">
-            {t(en, "অনুরোধের সমন্বয়", "REQUEST WORKSPACE")}
+            {t(en, "অনুরোধের সমন্বয়", "Request Workspace")}
           </span>
           <h2>{d.request.hospital}</h2>
           <p>{locationLabel(d.request, en)}</p>
@@ -335,7 +342,7 @@ export function RequestDesk({ id }: { id: string }) {
         <RequestTimeline id={id} />
       </details>
       <div className="coord-section-heading">
-        <h3>{t(en, "রক্তদাতাদের সঙ্গে যোগাযোগ", "Donor follow-up")}</h3>
+        <h3>{t(en, "রক্তদাতাদের সঙ্গে যোগাযোগ", "Donor Follow-Up")}</h3>
         <p>
           {t(
             en,
@@ -357,7 +364,7 @@ export function RequestDesk({ id }: { id: string }) {
         <div className="coord-empty">
           <UserRoundCheck size={28} />
           <h3>
-            {t(en, "এখনও রক্তদাতার সাড়া নেই", "Waiting for donor responses")}
+            {t(en, "এখনও রক্তদাতার সাড়া নেই", "Waiting for Donor Responses")}
           </h3>
           <p>
             {t(
@@ -382,8 +389,8 @@ export function RequestDesk({ id }: { id: string }) {
         <div>
           <h3>
             {d.confirmed
-              ? t(en, "অনুরোধকারী নিশ্চিত করেছেন", "Requester confirmed")
-              : t(en, "ব্যবস্থা ও নিশ্চিতকরণ", "Arrangement & confirmation")}
+              ? t(en, "অনুরোধকারী নিশ্চিত করেছেন", "Requester Confirmed")
+              : t(en, "ব্যবস্থা ও নিশ্চিতকরণ", "Arrangement & Confirmation")}
           </h3>
           <p>
             {t(
@@ -436,7 +443,7 @@ export function CoordinationDesk() {
   if (!canManage)
     return (
       <section className="panel admin-section-heading">
-        <h2>{t(en, "আপনার স্বেচ্ছাসেবক অনুমতি", "Your volunteer access")}</h2>
+        <h2>{t(en, "আপনার স্বেচ্ছাসেবক অনুমতি", "Your Volunteer Access")}</h2>
         <p>
           {canSubmit
             ? t(
@@ -476,7 +483,7 @@ export function CoordinationDesk() {
         </div>
         <div>
           <h2>
-            {t(en, "একসঙ্গে রক্তের ব্যবস্থা করি", "Coordinate care, together")}
+            {t(en, "একসঙ্গে রক্তের ব্যবস্থা করি", "Coordinate Care, Together")}
           </h2>
           <p>
             {t(
@@ -523,8 +530,8 @@ export function CoordinationDesk() {
         <aside className="coord-list">
           <h3>
             {q.data.canAssign
-              ? t(en, "এলাকার অনুরোধ", "Area requests")
-              : t(en, "আমার দায়িত্ব", "My assignments")}
+              ? t(en, "এলাকার অনুরোধ", "Area Requests")
+              : t(en, "আমার দায়িত্ব", "My Assignments")}
           </h3>
           {q.data.items.map((r) => (
             <button
@@ -592,7 +599,7 @@ export function CoordinationDesk() {
             <div className="coord-empty">
               <ClipboardList size={36} />
               <h2>
-                {t(en, "এই মুহূর্তে কোনো দায়িত্ব নেই", "No open assignments")}
+                {t(en, "এই মুহূর্তে কোনো দায়িত্ব নেই", "No Open Assignments")}
               </h2>
               <p>
                 {t(

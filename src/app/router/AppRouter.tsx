@@ -94,7 +94,7 @@ export function AppRouter() {
           path="/verify-otp"
           element={
             <Info
-              title="Email sign-in"
+              title="Email Sign-In"
               text="Phone verification is no longer required. Sign in with your email and complete your profile."
               action
             />

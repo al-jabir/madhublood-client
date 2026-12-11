@@ -58,7 +58,7 @@ export function FamilyFeedback({
         <MessageSquare size={21} />
         <div>
           <h3>
-            {t(en, "পরিবারের খোঁজ ও মতামত", "Family follow-up & feedback")}
+            {t(en, "পরিবারের খোঁজ ও মতামত", "Family Follow-Up & Feedback")}
           </h3>
           <p>
             {t(

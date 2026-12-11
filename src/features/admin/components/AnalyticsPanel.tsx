@@ -31,7 +31,7 @@ export function AnalyticsPanel() {
       key: "donors",
       value: donors,
       icon: Users,
-      label: t(en, "রক্তদাতার প্রোফাইল", "Donor profiles"),
+      label: t(en, "রক্তদাতার প্রোফাইল", "Donor Profiles"),
       hint: t(en, "আপনার সেবা এলাকার মধ্যে", "Within your service area"),
       tone: "blue",
     },
@@ -39,7 +39,7 @@ export function AnalyticsPanel() {
       key: "available",
       value: available,
       icon: HeartHandshake,
-      label: t(en, "রক্তদানে প্রস্তুত", "Available donors"),
+      label: t(en, "রক্তদানে প্রস্তুত", "Available Donors"),
       hint: t(
         en,
         "প্রোফাইলে প্রস্তুত হিসেবে চিহ্নিত",
@@ -51,7 +51,7 @@ export function AnalyticsPanel() {
       key: "active",
       value: active,
       icon: Droplets,
-      label: t(en, "চলমান অনুরোধ", "Active requests"),
+      label: t(en, "চলমান অনুরোধ", "Active Requests"),
       hint: t(en, "বর্তমানে রক্তের প্রয়োজন আছে", "Currently seeking blood"),
       tone: "red",
     },
@@ -59,7 +59,7 @@ export function AnalyticsPanel() {
       key: "completed",
       value: completed,
       icon: CheckCheck,
-      label: t(en, "সম্পন্ন অনুরোধ", "Completed requests"),
+      label: t(en, "সম্পন্ন অনুরোধ", "Completed Requests"),
       hint: t(en, "সম্পন্ন হিসেবে বন্ধ করা হয়েছে", "Closed as completed"),
       tone: "violet",
     },
@@ -69,9 +69,9 @@ export function AnalyticsPanel() {
       <div className="analytics-context">
         <span>
           <MapPin size={15} />
-          {t(en, "আপনার সেবা এলাকার হিসাব", "Your service area at a glance")}
+          {t(en, "আপনার সেবা এলাকার হিসাব", "Your Service Area at a Glance")}
         </span>
-        <span>{t(en, "বর্তমান তথ্য", "Current snapshot")}</span>
+        <span>{t(en, "বর্তমান তথ্য", "Current Snapshot")}</span>
       </div>
       <div className="admin-metrics analytics-metrics">
         {metrics.map(({ key, value, icon: Icon, label, hint, tone }) => (
@@ -95,10 +95,10 @@ export function AnalyticsPanel() {
           <div className="analytics-card-heading">
             <div>
               <span className="analytics-eyebrow">
-                {t(en, "রক্তদাতার প্রস্তুতি", "DONOR AVAILABILITY")}
+                {t(en, "রক্তদাতার প্রস্তুতি", "Donor Availability")}
               </span>
               <h2 id="donor-capacity-title">
-                {t(en, "সাড়া দেওয়ার জন্য প্রস্তুত", "Ready to respond")}
+                {t(en, "সাড়া দেওয়ার জন্য প্রস্তুত", "Ready to Respond")}
               </h2>
             </div>
             <span className="analytics-symbol analytics-green">
@@ -163,10 +163,10 @@ export function AnalyticsPanel() {
           <div className="analytics-card-heading">
             <div>
               <span className="analytics-eyebrow">
-                {t(en, "অনুরোধের কার্যক্রম", "REQUEST ACTIVITY")}
+                {t(en, "অনুরোধের কার্যক্রম", "Request Activity")}
               </span>
               <h2 id="request-activity-title">
-                {t(en, "প্রয়োজন থেকে ব্যবস্থা", "From need to coordination")}
+                {t(en, "প্রয়োজন থেকে ব্যবস্থা", "From Need to Coordination")}
               </h2>
             </div>
             <span className="analytics-symbol analytics-red">
@@ -176,7 +176,7 @@ export function AnalyticsPanel() {
           <div className="analytics-request-row">
             <span className="analytics-status-dot is-active" />
             <div>
-              <h3>{t(en, "এখন রক্ত খুঁজছেন", "Seeking blood now")}</h3>
+              <h3>{t(en, "এখন রক্ত খুঁজছেন", "Seeking Blood Now")}</h3>
               <p>
                 {t(
                   en,
@@ -190,7 +190,7 @@ export function AnalyticsPanel() {
           <div className="analytics-request-row">
             <span className="analytics-status-dot is-completed" />
             <div>
-              <h3>{t(en, "অনুরোধ সম্পন্ন হয়েছে", "Requests completed")}</h3>
+              <h3>{t(en, "অনুরোধ সম্পন্ন হয়েছে", "Requests Completed")}</h3>
               <p>
                 {t(
                   en,

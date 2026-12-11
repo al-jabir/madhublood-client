@@ -44,7 +44,7 @@ export function RequestCoordination({
   if (!q.data.managed) return null;
   return (
     <section className="coord-owner">
-      <h3>{t(en, "আপনার অনুরোধের অগ্রগতি", "Your request progress")}</h3>
+      <h3>{t(en, "আপনার অনুরোধের অগ্রগতি", "Your Request Progress")}</h3>
       <p>
         {t(en, "দায়িত্বে:", "Coordinator:")} {q.data.coordinator?.name}
       </p>

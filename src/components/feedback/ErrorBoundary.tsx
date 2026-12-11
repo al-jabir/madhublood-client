@@ -36,10 +36,10 @@ function ErrorFallback() {
         </div>
 
         <span className="app-error-eyebrow">
-          {t(en, "সাময়িক সমস্যা", "TEMPORARY ISSUE")}
+          {t(en, "সাময়িক সমস্যা", "Temporary Issue")}
         </span>
         <h1 id="app-error-title">
-          {t(en, "পৃষ্ঠাটি লোড করা যায়নি", "We couldn’t load this page")}
+          {t(en, "পৃষ্ঠাটি লোড করা যায়নি", "We Couldn’t Load This Page")}
         </h1>
         <p className="app-error-description">
           {t(

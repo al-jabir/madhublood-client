@@ -14,50 +14,66 @@ const compatibilityMap: Record<
   "O-": {
     give: ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
     receive: ["O-"],
-    descriptionBn: "সর্বজনীন দাতা (Universal Donor)। O- রক্ত যেকোনো গ্রুপের রোগীকে জরুরি অবস্থায় দেওয়া যায়।",
-    descriptionEn: "Universal Donor. O- red blood cells can be given to patients of any blood group in emergencies.",
+    descriptionBn:
+      "সর্বজনীন দাতা (Universal Donor)। O- রক্ত যেকোনো গ্রুপের রোগীকে জরুরি অবস্থায় দেওয়া যায়।",
+    descriptionEn:
+      "Universal Donor. O- red blood cells can be given to patients of any blood group in emergencies.",
   },
   "O+": {
     give: ["O+", "A+", "B+", "AB+"],
     receive: ["O+", "O-"],
-    descriptionBn: "সবচেয়ে বেশি প্রয়োজন হয় এমন গ্রুপ। সকল পজিটিভ গ্রুপের রোগীকে রক্ত দিতে পারে।",
-    descriptionEn: "Most commonly needed blood group. Can donate red blood cells to all positive blood types.",
+    descriptionBn:
+      "সবচেয়ে বেশি প্রয়োজন হয় এমন গ্রুপ। সকল পজিটিভ গ্রুপের রোগীকে রক্ত দিতে পারে।",
+    descriptionEn:
+      "Most commonly needed blood group. Can donate red blood cells to all positive blood types.",
   },
   "A-": {
     give: ["A-", "A+", "AB-", "AB+"],
     receive: ["A-", "O-"],
-    descriptionBn: "A এবং AB উভয় গ্রুপের নেগেটিভ ও পজিটিভ রোগীদের রক্ত দিতে পারে।",
-    descriptionEn: "Can donate red blood cells to both A and AB recipients (both positive and negative).",
+    descriptionBn:
+      "A এবং AB উভয় গ্রুপের নেগেটিভ ও পজিটিভ রোগীদের রক্ত দিতে পারে।",
+    descriptionEn:
+      "Can donate red blood cells to both A and AB recipients (both positive and negative).",
   },
   "A+": {
     give: ["A+", "AB+"],
     receive: ["A+", "A-", "O+", "O-"],
-    descriptionBn: "জনপ্রিয় ও সাধারণ গ্রুপ। A+ এবং AB+ রোগীদের রক্ত দিতে পারে।",
-    descriptionEn: "Very common blood group. Can donate red blood cells to A+ and AB+ patients.",
+    descriptionBn:
+      "জনপ্রিয় ও সাধারণ গ্রুপ। A+ এবং AB+ রোগীদের রক্ত দিতে পারে।",
+    descriptionEn:
+      "Very common blood group. Can donate red blood cells to A+ and AB+ patients.",
   },
   "B-": {
     give: ["B-", "B+", "AB-", "AB+"],
     receive: ["B-", "O-"],
-    descriptionBn: "তুলনামূলক বিরল নেগেটিভ গ্রুপ। B এবং AB গ্রুপের যে কাউকে রক্ত দিতে পারে।",
-    descriptionEn: "Relatively rare Rh-negative group. Can give red blood cells to B and AB patients.",
+    descriptionBn:
+      "তুলনামূলক বিরল নেগেটিভ গ্রুপ। B এবং AB গ্রুপের যে কাউকে রক্ত দিতে পারে।",
+    descriptionEn:
+      "Relatively rare Rh-negative group. Can give red blood cells to B and AB patients.",
   },
   "B+": {
     give: ["B+", "AB+"],
     receive: ["B+", "B-", "O+", "O-"],
-    descriptionBn: "বাংলাদেশে অন্যতম পরিচিত গ্রুপ। B+ এবং AB+ রোগীদের রক্ত দিতে পারে।",
-    descriptionEn: "Widely found in Bangladesh. Can donate red blood cells to B+ and AB+ recipients.",
+    descriptionBn:
+      "বাংলাদেশে অন্যতম পরিচিত গ্রুপ। B+ এবং AB+ রোগীদের রক্ত দিতে পারে।",
+    descriptionEn:
+      "Widely found in Bangladesh. Can donate red blood cells to B+ and AB+ recipients.",
   },
   "AB-": {
     give: ["AB-", "AB+"],
     receive: ["AB-", "A-", "B-", "O-"],
-    descriptionBn: "সবচেয়ে বিরল রক্তের গ্রুপগুলোর একটি। শুধু AB গ্রুপের রোগীদের রক্ত দিতে পারে।",
-    descriptionEn: "One of the rarest blood groups. Can donate red blood cells only to AB recipients.",
+    descriptionBn:
+      "সবচেয়ে বিরল রক্তের গ্রুপগুলোর একটি। শুধু AB গ্রুপের রোগীদের রক্ত দিতে পারে।",
+    descriptionEn:
+      "One of the rarest blood groups. Can donate red blood cells only to AB recipients.",
   },
   "AB+": {
     give: ["AB+"],
     receive: ["O-", "O+", "A-", "A+", "B-", "B+", "AB-", "AB+"],
-    descriptionBn: "সর্বজনীন গ্রহীতা (Universal Recipient)। যেকোনো ব্লাড গ্রুপের রক্ত গ্রহণ করতে পারে।",
-    descriptionEn: "Universal Recipient. Can safely receive red blood cells from any blood group.",
+    descriptionBn:
+      "সর্বজনীন গ্রহীতা (Universal Recipient)। যেকোনো ব্লাড গ্রুপের রক্ত গ্রহণ করতে পারে।",
+    descriptionEn:
+      "Universal Recipient. Can safely receive red blood cells from any blood group.",
   },
 };
 
@@ -76,7 +92,7 @@ export function BloodCompatibilityGuide({ en }: { en: boolean }) {
             {t(
               en,
               "ব্লাড গ্রুপ সামঞ্জস্য ক্যালকুলেটর (কার রক্ত কে নিতে পারে)",
-              "Blood Compatibility Guide (Who Can Receive/Donate)",
+              "Blood Compatibility Guide (Who Can Receive or Donate)",
             )}
           </h3>
           <p>
@@ -89,7 +105,11 @@ export function BloodCompatibilityGuide({ en }: { en: boolean }) {
         </div>
       </div>
 
-      <div className="compatibility-group-selector" role="radiogroup" aria-label="Blood Group Selector">
+      <div
+        className="compatibility-group-selector"
+        role="radiogroup"
+        aria-label="Blood Group Selector"
+      >
         {allGroups.map((group) => (
           <button
             type="button"

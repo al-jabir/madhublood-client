@@ -67,7 +67,7 @@ export function AvailabilityReminder() {
           {t(
             en,
             "এখনও কি রক্তদানে প্রস্তুত আছেন?",
-            "Is your donor availability up to date?",
+            "Is Your Donor Availability Up to Date?",
           )}
         </h3>
         <p>
@@ -103,7 +103,10 @@ export function AvailabilityReminder() {
 const timelineLabels: Record<string, [string, string]> = {
   updated: ["অনুরোধের তথ্য হালনাগাদ হয়েছে", "Request information updated"],
   "coordination.ready": ["রক্তের ব্যবস্থা সম্পন্ন", "Blood arrangement ready"],
-  "coordination.family-feedback": ["পরিবারের মতামত রাখা হয়েছে", "Family feedback recorded"],
+  "coordination.family-feedback": [
+    "পরিবারের মতামত রাখা হয়েছে",
+    "Family feedback recorded",
+  ],
   "coordination.family-confirmed": [
     "পরিবারের ফোনে নিশ্চিতকরণ রাখা হয়েছে",
     "Family confirmation recorded by volunteer",
@@ -131,7 +134,7 @@ export function RequestTimeline({ id }: { id: string }) {
   });
   return (
     <section className="community-tool">
-      <h3>{t(en, "অনুরোধের ঘটনাক্রম", "Request timeline")}</h3>
+      <h3>{t(en, "অনুরোধের ঘটনাক্রম", "Request Timeline")}</h3>
       {q.isError ? (
         <Failure error={q.error} />
       ) : q.isPending ? (
@@ -171,7 +174,7 @@ export function DonorSuggestions({ id }: { id: string }) {
   });
   return (
     <section className="community-tool">
-      <h3>{t(en, "সম্ভাব্য রক্তদাতা", "Potential donor matches")}</h3>
+      <h3>{t(en, "সম্ভাব্য রক্তদাতা", "Potential Donor Matches")}</h3>
       <p className="tool-muted">
         {t(
           en,

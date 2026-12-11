@@ -127,8 +127,8 @@ export function Verify({ reset = false }: { reset?: boolean }) {
         {reset ? <KeyRound size={30} /> : <Mail size={30} />}
         <h1>
           {reset
-            ? t(en, "পাসওয়ার্ড ফিরে পান", "A fresh start.")
-            : t(en, "ইমেইল যাচাই করুন", "Check your inbox.")}
+            ? t(en, "পাসওয়ার্ড ফিরে পান", "A Fresh Start")
+            : t(en, "ইমেইল যাচাই করুন", "Check Your Inbox")}
         </h1>
         <p>
           {reset

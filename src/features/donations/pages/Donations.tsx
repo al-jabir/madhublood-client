@@ -37,7 +37,7 @@ export function Donations() {
   });
   return (
     <div className="panel">
-      <h2>{t(en, "আমার রক্তদানের ইতিহাস", "My donation history")}</h2>
+      <h2>{t(en, "আমার রক্তদানের ইতিহাস", "My Donation History")}</h2>
       <form
         className="inline-form"
         onSubmit={async (e) => {

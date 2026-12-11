@@ -96,8 +96,8 @@ export function DatePicker({
       >
         <div className="date-dialog-heading">
           <div>
-            <span>{t(en, "তারিখ নির্বাচন", "SELECT DATE")}</span>
-            <h3>{title ?? t(en, "রক্তদানের তারিখ", "Donation date")}</h3>
+            <span>{t(en, "তারিখ নির্বাচন", "Select Date")}</span>
+            <h3>{title ?? t(en, "রক্তদানের তারিখ", "Donation Date")}</h3>
           </div>
           <button
             className="icon"

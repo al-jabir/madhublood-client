@@ -39,25 +39,25 @@ export const helpFaq = [
 export const helpSteps = [
   [
     "১. অ্যাকাউন্ট ও প্রোফাইল",
-    "1. Account & profile",
+    "1. Account & Profile",
     "ইমেইল দিয়ে নিবন্ধন বা লগইন করুন। Dashboard → Profile-এ নাম ও এলাকা পূরণ করুন।",
     "Register or sign in with email. Complete your name and area in Dashboard → Profile.",
   ],
   [
     "২. রক্ত খুঁজুন বা রক্তদাতা হোন",
-    "2. Find blood or become a donor",
+    "2. Find Blood or Become a Donor",
     "গ্রুপ ও এলাকা দিয়ে খুঁজুন। নতুন অনুরোধ যোগ করতে অনুমোদিত স্বেচ্ছাসেবক বা অ্যাডমিনকে জানান। রক্তদাতা হতে রক্তদাতার ফর্ম পূরণ করুন।",
     "Search by group and area. Ask an authorized volunteer or administrator to add a request. To become a donor, complete Dashboard → Donor form.",
   ],
   [
     "৩. পর্যালোচনা ও সম্মতি",
-    "3. Review & consent",
+    "3. Review & Consent",
     "অনুরোধ staff পর্যালোচনা করে। রক্তদাতা গ্রহণ করলে এবং প্রয়োজনীয় সম্মতি থাকলে যোগাযোগের তথ্য পাওয়া যায়।",
     "Staff review requests. Contact details become available when a donor accepts and the required consent is in place.",
   ],
   [
     "৪. হাসপাতালের সঙ্গে সমন্বয়",
-    "4. Coordinate with the hospital",
+    "4. Coordinate with the Hospital",
     "হাসপাতালের স্বাস্থ্যকর্মী রক্তদান ও সামঞ্জস্য যাচাই করবেন। পরিবার রক্তের ব্যবস্থা পাওয়ার কথা দায়িত্বপ্রাপ্ত স্বেচ্ছাসেবককে জানাবে; অ্যাডমিন অনুরোধ সম্পন্ন করবেন।",
     "Hospital staff assess donation suitability and compatibility. The family confirms arrangements with the responsible volunteer; an administrator completes the request.",
   ],

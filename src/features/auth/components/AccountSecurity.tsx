@@ -69,7 +69,7 @@ export function AccountSecurity() {
   return (
     <>
       <section className="panel settings-session">
-        <h3>{t(en, "সক্রিয় সেশন", "Active sessions")}</h3>
+        <h3>{t(en, "সক্রিয় সেশন", "Active Sessions")}</h3>
         <p>
           {t(
             en,
@@ -105,8 +105,8 @@ export function AccountSecurity() {
                 <div className="session-title">
                   <h4>
                     {session.current
-                      ? t(en, "আপনার বর্তমান সেশন", "Your current session")
-                      : t(en, "অন্য একটি সেশন", "Another session")}
+                      ? t(en, "আপনার বর্তমান সেশন", "Your Current Session")
+                      : t(en, "অন্য একটি সেশন", "Another Session")}
                   </h4>
                   {session.current && (
                     <span className="session-current-badge">
@@ -184,7 +184,7 @@ export function AccountSecurity() {
         )}
       </section>
       <section className="panel settings-security">
-        <h3>{t(en, "পাসওয়ার্ড পরিবর্তন", "Change password")}</h3>
+        <h3>{t(en, "পাসওয়ার্ড পরিবর্তন", "Change Password")}</h3>
         <p>
           {t(
             en,

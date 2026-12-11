@@ -122,7 +122,7 @@ export function LocationSelector({
         </div>
         <div>
           <label htmlFor={`${uid}-type`}>
-            {t(en, "এলাকার ধরন", "Area type")}
+            {t(en, "এলাকার ধরন", "Area Type")}
           </label>
           <select
             id={`${uid}-type`}
@@ -143,7 +143,7 @@ export function LocationSelector({
         </div>
         <div>
           <label htmlFor={id ?? `${uid}-area`}>
-            {t(en, "এলাকা নির্বাচন", "Choose area")}
+            {t(en, "এলাকা নির্বাচন", "Choose Area")}
           </label>
           <select
             id={id ?? `${uid}-area`}

@@ -43,7 +43,7 @@ export function PersonalProfile() {
   return (
     <form key={me?.id} className="panel form-grid" onSubmit={save}>
       <h2 className="span2">
-        {t(en, "ব্যক্তিগত তথ্য", "Personal information")}
+        {t(en, "ব্যক্তিগত তথ্য", "Personal Information")}
       </h2>
       <p className="notice span2">
         {t(

@@ -38,7 +38,7 @@ export function SettingsPanel() {
   return (
     <div className="panel admin-settings-panel">
       <div className="admin-section-heading">
-        <h2>{t(en, "সাইটের নিয়ন্ত্রণ", "Platform settings")}</h2>
+        <h2>{t(en, "সাইটের নিয়ন্ত্রণ", "Platform Settings")}</h2>
         <p>
           {t(
             en,
@@ -52,7 +52,7 @@ export function SettingsPanel() {
           <Wrench size={20} />
         </span>
         <span className="admin-setting-copy">
-          <strong>{t(en, "রক্ষণাবেক্ষণ মোড", "Maintenance mode")}</strong>
+          <strong>{t(en, "রক্ষণাবেক্ষণ মোড", "Maintenance Mode")}</strong>
           <small>
             {t(
               en,
@@ -62,7 +62,7 @@ export function SettingsPanel() {
           </small>
         </span>
         <input
-          aria-label={t(en, "রক্ষণাবেক্ষণ মোড", "Maintenance mode")}
+          aria-label={t(en, "রক্ষণাবেক্ষণ মোড", "Maintenance Mode")}
           type="checkbox"
           checked={
             save.isPending && save.variables?.key === "maintenance"
@@ -81,7 +81,7 @@ export function SettingsPanel() {
         </span>
         <span className="admin-setting-copy">
           <strong>
-            {t(en, "নতুন নিবন্ধন চালু", "Allow new registrations")}
+            {t(en, "নতুন নিবন্ধন চালু", "Allow New Registrations")}
           </strong>
           <small>
             {t(
@@ -92,7 +92,7 @@ export function SettingsPanel() {
           </small>
         </span>
         <input
-          aria-label={t(en, "নতুন নিবন্ধন চালু", "Allow new registrations")}
+          aria-label={t(en, "নতুন নিবন্ধন চালু", "Allow New Registrations")}
           type="checkbox"
           checked={
             save.isPending && save.variables?.key === "registrationOpen"
@@ -117,7 +117,7 @@ export function SettingsPanel() {
         }}
       >
         <Field
-          label={t(en, "সবার জন্য সহায়তার বার্তা", "Public support message")}
+          label={t(en, "সবার জন্য সহায়তার বার্তা", "Public Support Message")}
         >
           <textarea
             name="message"

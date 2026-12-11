@@ -101,14 +101,14 @@ export function Admin() {
   const entries = [
     {
       key: "community",
-      label: t(en, "ঘোষণা ও পর্যালোচনা", "Announcements & review"),
+      label: t(en, "ঘোষণা ও পর্যালোচনা", "Announcements & Review"),
       icon: Flag,
     },
     {
       key: "coordination",
       label: administrator
-        ? t(en, "রক্তের সমন্বয়", "Coordination desk")
-        : t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer desk"),
+        ? t(en, "রক্তের সমন্বয়", "Coordination Desk")
+        : t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer Desk"),
       icon: HeartHandshake,
     },
     {
@@ -118,21 +118,29 @@ export function Admin() {
     },
     {
       key: "requests",
-      label: t(en, "রক্তের অনুরোধ", "Blood requests"),
+      label: t(en, "রক্তের অনুরোধ", "Blood Requests"),
       icon: Droplets,
     },
     {
       key: "donors",
-      label: t(en, "রক্তদাতা যাচাই", "Donor verification"),
+      label: t(en, "রক্তদাতা যাচাই", "Donor Verification"),
       icon: ShieldCheck,
     },
-    ...(administrator ? [{ key: "donations", label: t(en, "রক্তদানের ইতিহাস যাচাই", "Donation record review"), icon: Heart }] : []),
+    ...(administrator
+      ? [
+          {
+            key: "donations",
+            label: t(en, "রক্তদানের ইতিহাস যাচাই", "Donation Record Review"),
+            icon: Heart,
+          },
+        ]
+      : []),
     { key: "reports", label: t(en, "অভিযোগ", "Reports"), icon: Flag },
     ...(administrator
       ? [
           {
             key: "demo-data",
-            label: t(en, "ডেমো তথ্য", "Demo data"),
+            label: t(en, "ডেমো তথ্য", "Demo Data"),
             icon: FlaskConical,
           },
         ]
@@ -142,7 +150,7 @@ export function Admin() {
           { key: "users", label: t(en, "ব্যবহারকারী", "Users"), icon: Users },
           {
             key: "tickets",
-            label: t(en, "সহায়তা", "Support tickets"),
+            label: t(en, "সহায়তা", "Support Tickets"),
             icon: ClipboardList,
           },
           {
@@ -152,7 +160,7 @@ export function Admin() {
           },
           {
             key: "audit-logs",
-            label: t(en, "কার্যক্রমের রেকর্ড", "Audit logs"),
+            label: t(en, "কার্যক্রমের রেকর্ড", "Audit Logs"),
             icon: ClipboardList,
           },
           {
@@ -179,7 +187,11 @@ export function Admin() {
           : { donorsAfter: pagination.after },
       ),
   });
-  const donationQueue = useQuery({ queryKey: ["moderation", "donations", pagination.after], enabled: !!administrator && selected.key === "donations", queryFn: () => adminApi.donationQueue(pagination.after) });
+  const donationQueue = useQuery({
+    queryKey: ["moderation", "donations", pagination.after],
+    enabled: !!administrator && selected.key === "donations",
+    queryFn: () => adminApi.donationQueue(pagination.after),
+  });
   async function moderate(path: string, data: unknown) {
     setBusy(true);
     try {
@@ -194,8 +206,17 @@ export function Admin() {
   }
   async function reviewDonation(id: string, status: "verified" | "rejected") {
     setBusy(true);
-    try { await adminApi.reviewDonation(id, status); await qc.invalidateQueries({ queryKey: ["moderation", "donations"] }); toast.success(t(en, "রক্তদানের রেকর্ড পর্যালোচনা হয়েছে", "Donation record reviewed")); }
-    catch (e) { toast.error(errorText(e)); } finally { setBusy(false); }
+    try {
+      await adminApi.reviewDonation(id, status);
+      await qc.invalidateQueries({ queryKey: ["moderation", "donations"] });
+      toast.success(
+        t(en, "রক্তদানের রেকর্ড পর্যালোচনা হয়েছে", "Donation record reviewed"),
+      );
+    } catch (e) {
+      toast.error(errorText(e));
+    } finally {
+      setBusy(false);
+    }
   }
   return (
     <RequireUser adminOnly>
@@ -235,10 +256,10 @@ export function Admin() {
               <Droplets size={28} />
               <span>
                 MadhuBlood
-                <small>{t(en, "পরিচালনা কেন্দ্র", "Management console")}</small>
+                <small>{t(en, "পরিচালনা কেন্দ্র", "Management Console")}</small>
               </span>
             </Link>
-            <p className="admin-nav-label">{t(en, "পরিচালনা", "WORKSPACE")}</p>
+            <p className="admin-nav-label">{t(en, "পরিচালনা", "Workspace")}</p>
             <div
               role="navigation"
               aria-label="Admin navigation"
@@ -274,7 +295,7 @@ export function Admin() {
               </button>
               <span className="admin-role">
                 {superAdmin
-                  ? t(en, "সুপার অ্যাডমিন", "Super admin")
+                  ? t(en, "সুপার অ্যাডমিন", "Super Admin")
                   : administrator
                     ? t(en, "অ্যাডমিন", "Admin")
                     : t(en, "সমন্বয়কারী", "Coordinator")}
@@ -351,8 +372,58 @@ export function Admin() {
                 </>
               ) : selected.key === "donations" ? (
                 <section className="panel admin-queue">
-                  {donationQueue.isPending ? <Loading /> : donationQueue.isError ? <Failure error={donationQueue.error} /> : donationQueue.data.items.length ? donationQueue.data.items.map((record) => <div className="list-row" key={record._id}><span><strong>{record.date} · {record.hospital}</strong><small>{locationLabel(record, en)} · {t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}</small></span><div className="button-row"><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "verified")}>{t(en, "যাচাই করে অনুমোদন", "Verify & approve")}</button><button className="button secondary small" disabled={busy} onClick={() => void reviewDonation(record._id, "rejected")}>{t(en, "প্রত্যাখ্যান", "Reject")}</button></div></div>) : <Empty text={t(en, "যাচাইয়ের জন্য কোনো রেকর্ড নেই।", "No donation records awaiting review.")} />}
-                  <CursorPager navigation={pagination} busy={donationQueue.isFetching || busy} nextCursor={donationQueue.data?.nextCursor} />
+                  {donationQueue.isPending ? (
+                    <Loading />
+                  ) : donationQueue.isError ? (
+                    <Failure error={donationQueue.error} />
+                  ) : donationQueue.data.items.length ? (
+                    donationQueue.data.items.map((record) => (
+                      <div className="list-row" key={record._id}>
+                        <span>
+                          <strong>
+                            {record.date} · {record.hospital}
+                          </strong>
+                          <small>
+                            {locationLabel(record, en)} ·{" "}
+                            {t(en, "যাচাই অপেক্ষমাণ", "Pending verification")}
+                          </small>
+                        </span>
+                        <div className="button-row">
+                          <button
+                            className="button secondary small"
+                            disabled={busy}
+                            onClick={() =>
+                              void reviewDonation(record._id, "verified")
+                            }
+                          >
+                            {t(en, "যাচাই করে অনুমোদন", "Verify & approve")}
+                          </button>
+                          <button
+                            className="button secondary small"
+                            disabled={busy}
+                            onClick={() =>
+                              void reviewDonation(record._id, "rejected")
+                            }
+                          >
+                            {t(en, "প্রত্যাখ্যান", "Reject")}
+                          </button>
+                        </div>
+                      </div>
+                    ))
+                  ) : (
+                    <Empty
+                      text={t(
+                        en,
+                        "যাচাইয়ের জন্য কোনো রেকর্ড নেই।",
+                        "No donation records awaiting review.",
+                      )}
+                    />
+                  )}
+                  <CursorPager
+                    navigation={pagination}
+                    busy={donationQueue.isFetching || busy}
+                    nextCursor={donationQueue.data?.nextCursor}
+                  />
                 </section>
               ) : ["requests", "donors"].includes(selected.key) ? (
                 <section className="panel admin-queue">

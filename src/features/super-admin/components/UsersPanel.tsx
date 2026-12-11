@@ -28,9 +28,9 @@ export function UsersPanel() {
         <div>
           <span className="users-section-label">
             <Users size={16} />
-            {t(en, "সদস্য ও অনুমতি", "MEMBERS & ACCESS")}
+            {t(en, "সদস্য ও অনুমতি", "Members & Access")}
           </span>
-          <h2>{t(en, "ব্যবহারকারী পরিচালনা", "Manage your community")}</h2>
+          <h2>{t(en, "ব্যবহারকারী পরিচালনা", "Manage Your Community")}</h2>
           <p>
             {t(
               en,
@@ -60,7 +60,7 @@ export function UsersPanel() {
                 </span>
                 <div>
                   <h3>
-                    {row.name || t(en, "নাম দেওয়া নেই", "Unnamed member")}
+                    {row.name || t(en, "নাম দেওয়া নেই", "Unnamed Member")}
                   </h3>
                   <p>{row.email}</p>
                 </div>
@@ -76,7 +76,7 @@ export function UsersPanel() {
                         : role === "admin"
                           ? t(en, "অ্যাডমিন", "Admin")
                           : role === "super-admin"
-                            ? t(en, "সুপার অ্যাডমিন", "Super admin")
+                            ? t(en, "সুপার অ্যাডমিন", "Super Admin")
                             : t(en, "সদস্য", "Member")}
                     </span>
                   ))}

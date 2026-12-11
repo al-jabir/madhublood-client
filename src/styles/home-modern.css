@@ -564,7 +564,6 @@
   font-weight: 800;
   color: #dc2626;
   margin-bottom: 6px;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
@@ -1131,7 +1130,6 @@
   font-size: 11px;
   font-weight: 700;
   color: #fca5a5;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 4px;
 }
@@ -2287,7 +2285,6 @@ html.dark .maintenance-admin-card,
   padding: 2px 8px;
   border-radius: 6px;
   margin-bottom: 4px;
-  text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 

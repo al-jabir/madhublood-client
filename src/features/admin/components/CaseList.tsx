@@ -26,8 +26,8 @@ export function CaseList({ tab }: { tab: "reports" | "tickets" }) {
       <div className="admin-section-heading">
         <h2>
           {tab === "reports"
-            ? t(en, "সদস্যদের অভিযোগ", "Member reports")
-            : t(en, "সহায়তার অনুরোধ", "Support requests")}
+            ? t(en, "সদস্যদের অভিযোগ", "Member Reports")
+            : t(en, "সহায়তার অনুরোধ", "Support Requests")}
         </h2>
         <p>
           {t(

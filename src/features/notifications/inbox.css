@@ -288,7 +288,6 @@ html.dark .inbox-card.is-unread,
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 6px;
-  text-transform: uppercase;
 }
 
 .inbox-type-tag.type-blood {

@@ -176,7 +176,7 @@ export function Donors() {
       <div className="donor-search-panel dark-search-box">
         <div className="donor-filter-heading">
           <div>
-            <h2>{t(en, "আপনার রক্তদাতা খুঁজুন", "Refine your search")}</h2>
+            <h2>{t(en, "আপনার রক্তদাতা খুঁজুন", "Refine Your Search")}</h2>
             <p>
               {t(
                 en,
@@ -333,7 +333,7 @@ export function Donors() {
         </div>
       </div>
       <div className="donor-results-heading" aria-live="polite">
-        <h2>{t(en, "রক্তদাতার তালিকা", "Search results")}</h2>
+        <h2>{t(en, "রক্তদাতার তালিকা", "Search Results")}</h2>
         <span>
           {q.isFetching
             ? t(en, "খোঁজা হচ্ছে…", "Searching…")

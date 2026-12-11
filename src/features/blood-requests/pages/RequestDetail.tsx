@@ -224,7 +224,7 @@ export function RequestDetail() {
           >
             <div>
               <strong>
-                {t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer workspace")}
+                {t(en, "স্বেচ্ছাসেবক ড্যাশবোর্ড", "Volunteer Workspace")}
               </strong>
               <p style={{ margin: "4px 0 0", fontSize: "12px" }}>
                 {t(
@@ -261,14 +261,14 @@ export function RequestDetail() {
               <DonorSuggestions id={id!} />
             </div>
             {["submitted", "verification", "active"].includes(item.status) && (
-                <Link className="text-link" to={`/requests/${id}/edit`}>
-                  {t(
-                    en,
-                    "সম্পাদনা করে আবার যাচাইয়ের জন্য জমা দিন",
-                    "Edit request & resubmit for review",
-                  )}
-                </Link>
-              )}
+              <Link className="text-link" to={`/requests/${id}/edit`}>
+                {t(
+                  en,
+                  "সম্পাদনা করে আবার যাচাইয়ের জন্য জমা দিন",
+                  "Edit request & resubmit for review",
+                )}
+              </Link>
+            )}
             <div className="button-row">
               {(item.status === "arranged"
                 ? ["completed", "cancelled"]
@@ -306,7 +306,7 @@ export function RequestDetail() {
                   </button>
                 ))}
             </div>
-            <h3>{t(en, "রক্তদাতাদের সাড়া", "Donor responses")}</h3>
+            <h3>{t(en, "রক্তদাতাদের সাড়া", "Donor Responses")}</h3>
             {item.canViewResponses === false ? (
               <p className="notice">
                 {t(
@@ -330,7 +330,7 @@ export function RequestDetail() {
         ) : (
           <RequireUser>
             <section className="donor-response-guide">
-              <h3>{t(en, "রক্ত দিতে চান?", "Want to donate?")}</h3>
+              <h3>{t(en, "রক্ত দিতে চান?", "Want to Donate?")}</h3>
               <p>
                 {t(
                   en,

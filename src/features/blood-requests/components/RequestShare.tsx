@@ -39,7 +39,7 @@ export function RequestShare({
   );
 
   const shareText = en
-    ? `🚨 URGENT BLOOD NEEDED (${bloodGroup}) in Madhupur!\n` +
+    ? `🚨 Urgent blood needed (${bloodGroup}) in Madhupur!\n` +
       `🩸 Blood Group: ${bloodGroup}\n` +
       `🏥 Hospital: ${hospital}\n` +
       `📍 Area: ${area}\n` +
@@ -104,7 +104,7 @@ export function RequestShare({
             {t(
               en,
               "অনুরোধটি শেয়ার করুন (রক্তদাতা পেতে)",
-              "Share this request to find donors",
+              "Share This Request to Find Donors",
             )}
           </h4>
           <p>

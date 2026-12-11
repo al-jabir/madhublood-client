@@ -43,7 +43,7 @@ export function AccessConfirmation({
       user: t(en, "সদস্য", "Member"),
       volunteer: t(en, "সমন্বয়কারী", "Coordinator"),
       admin: t(en, "অ্যাডমিন", "Admin"),
-      "super-admin": t(en, "সুপার অ্যাডমিন", "Super admin"),
+      "super-admin": t(en, "সুপার অ্যাডমিন", "Super Admin"),
     } as Record<string, string>
   )[role];
   async function confirm() {
@@ -88,7 +88,7 @@ export function AccessConfirmation({
           </button>
         </div>
         <h2 id={`${uid}-title`}>
-          {t(en, "অনুমতির পরিবর্তন নিশ্চিত করুন", "Confirm access changes")}
+          {t(en, "অনুমতির পরিবর্তন নিশ্চিত করুন", "Confirm Access Changes")}
         </h2>
         <p id={`${uid}-description`}>
           {t(
@@ -102,7 +102,7 @@ export function AccessConfirmation({
             {name.trim().slice(0, 1).toUpperCase()}
           </span>
           <div>
-            <small>{t(en, "ব্যবহারকারী", "MEMBER")}</small>
+            <small>{t(en, "ব্যবহারকারী", "Member")}</small>
             <strong>{name}</strong>
           </div>
         </div>

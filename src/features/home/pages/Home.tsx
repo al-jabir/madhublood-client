@@ -449,7 +449,7 @@ export function Home() {
                 htmlFor="search-location-type"
                 className="dark-field-label"
               >
-                {t(en, "এলাকার ধরন", "Area type")}
+                {t(en, "এলাকার ধরন", "Area Type")}
               </label>
               <select
                 id="search-location-type"
@@ -460,16 +460,16 @@ export function Home() {
                   setSearchArea("");
                 }}
               >
-                <option value="">{t(en, "সব এলাকা", "All areas")}</option>
+                <option value="">{t(en, "সব এলাকা", "All Areas")}</option>
                 <option value="municipality">
-                  {t(en, "পৌরসভা / ওয়ার্ড", "Municipality / wards")}
+                  {t(en, "পৌরসভা / ওয়ার্ড", "Municipality / Wards")}
                 </option>
                 <option value="union">{t(en, "ইউনিয়ন", "Union")}</option>
               </select>
             </div>
             <div>
               <label htmlFor="search-locality" className="dark-field-label">
-                {t(en, "এলাকা নির্বাচন", "Choose area")}
+                {t(en, "এলাকা নির্বাচন", "Choose Area")}
               </label>
               <select
                 id="search-locality"
@@ -643,7 +643,7 @@ export function Home() {
                   <a
                     href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
                       en
-                        ? `🚨 URGENT BLOOD NEEDED (${req.bloodGroup}) in Madhupur!\n🏥 Hospital: ${req.hospital}\n📍 Area: ${locationLabel(req, en)}\n📦 Units: ${req.units}\n🔗 Details: ${window.location.origin}/requests/${req.id}`
+                        ? `🚨 Urgent blood needed (${req.bloodGroup}) in Madhupur!\n🏥 Hospital: ${req.hospital}\n📍 Area: ${locationLabel(req, en)}\n📦 Units: ${req.units}\n🔗 Details: ${window.location.origin}/requests/${req.id}`
                         : `🚨 জরুরি রক্তের প্রয়োজন (${req.bloodGroup}) - মধুপুর!\n🏥 হাসপাতাল: ${req.hospital}\n📍 এলাকা: ${locationLabel(req, en)}\n📦 পরিমাণ: ${req.units} ব্যাগ\n🔗 বিস্তারিত: ${window.location.origin}/requests/${req.id}`,
                     )}`}
                     target="_blank"
@@ -771,7 +771,7 @@ export function Home() {
           <span>{t(en, "কার্যপদ্ধতি", "How It Works")}</span>
         </div>
         <h2 className="section-title">
-          {t(en, "সহজ ৪টি ধাপে শুরু করুন", "Get started in 4 clear steps")}
+          {t(en, "সহজ ৪টি ধাপে শুরু করুন", "Get Started in 4 Clear Steps")}
         </h2>
         <p className="section-subtitle">
           {t(

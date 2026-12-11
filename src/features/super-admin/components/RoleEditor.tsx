@@ -69,7 +69,7 @@ export function RoleEditor({
                     ? t(en, "সদস্য", "Member")
                     : value === "admin"
                       ? t(en, "অ্যাডমিন", "Admin")
-                      : t(en, "সুপার অ্যাডমিন", "Super admin")}
+                      : t(en, "সুপার অ্যাডমিন", "Super Admin")}
               </option>
             ))}
           </select>

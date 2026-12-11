@@ -146,13 +146,7 @@ export function AdminLogin() {
             <div className="admin-login-badge-icon">
               <ShieldCheck size={28} />
             </div>
-            <h2>
-              {t(
-                en,
-                "অ্যাডমিন পোর্টাল লগইন",
-                "Sign In to Admin Portal",
-              )}
-            </h2>
+            <h2>{t(en, "অ্যাডমিন পোর্টাল লগইন", "Sign In to Admin Portal")}</h2>
             <p>
               {t(
                 en,
@@ -248,7 +242,11 @@ export function AdminLogin() {
                 <>
                   <ShieldCheck size={17} />
                   <span>
-                    {t(en, "কন্ট্রোল প্যানেলে প্রবেশ করুন", "Sign In to Console")}
+                    {t(
+                      en,
+                      "কন্ট্রোল প্যানেলে প্রবেশ করুন",
+                      "Sign In to Console",
+                    )}
                   </span>
                   <ArrowRight size={16} />
                 </>
@@ -257,25 +255,27 @@ export function AdminLogin() {
           </form>
 
           <div className="admin-login-footer-links">
-            <Link to="/login" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <Link
+              to="/login"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+              }}
+            >
               <ArrowLeft size={13} />
               <span>
-                {t(
-                  en,
-                  "সাধারণ ব্যবহারকারী লগইন",
-                  "Public Member Sign In",
-                )}
+                {t(en, "সাধারণ ব্যবহারকারী লগইন", "Public Member Sign In")}
               </span>
             </Link>
-            <Link to="/">
-              {t(en, "মূল হোমপেজে ফিরুন", "Back to Home")}
-            </Link>
+            <Link to="/">{t(en, "মূল হোমপেজে ফিরুন", "Back to Home")}</Link>
           </div>
         </div>
       </main>
 
       <footer className="admin-page-footer">
-        © {new Date().getFullYear()} MadhuBlood · {t(en, "নিরাপদ প্রশাসনিক কনসোল", "Secure Administrative Console")}
+        © {new Date().getFullYear()} MadhuBlood ·{" "}
+        {t(en, "নিরাপদ প্রশাসনিক কনসোল", "Secure Administrative Console")}
       </footer>
     </div>
   );

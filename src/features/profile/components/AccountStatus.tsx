@@ -13,7 +13,7 @@ export function AccountStatus() {
     canVolunteer(user, "coordinate-requests");
   return (
     <section className="panel account-status-panel">
-      <h3>{t(en, "অ্যাকাউন্টের অবস্থা", "Account status")}</h3>
+      <h3>{t(en, "অ্যাকাউন্টের অবস্থা", "Account Status")}</h3>
       <dl className="account-status-grid">
         <div>
           <dt>{t(en, "ইমেইল", "Email")}</dt>

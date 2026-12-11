@@ -169,7 +169,7 @@ export function CreateRequest() {
     <RequireUser>
       <section className="page narrow">
         <PageHeading
-          title={t(en, "রক্তের অনুরোধ তৈরি করুন", "Create a blood request")}
+          title={t(en, "রক্তের অনুরোধ তৈরি করুন", "Create a Blood Request")}
           desc={t(
             en,
             "আপনার অনুরোধটি যাচাইয়ের জন্য জমা হবে। হাসপাতাল ও রোগীর মধুপুরের এলাকার তথ্য দিন; যাচাইয়ের পর অনুরোধটি প্রকাশ করা হবে।",
@@ -177,34 +177,40 @@ export function CreateRequest() {
           )}
         />
         <p className="notice">
-          {t(en, "জরুরি অবস্থায় এই অনুরোধের পাশাপাশি সরাসরি হাসপাতালের ব্লাড ব্যাংক/চিকিৎসা দলের সঙ্গে যোগাযোগ করুন। MadhuBlood দাতার সাড়া বা চিকিৎসাগত উপযুক্ততার নিশ্চয়তা দেয় না।", "In an emergency, contact the hospital blood bank or care team directly as well. MadhuBlood cannot guarantee a donor response or medical eligibility.")}
+          {t(
+            en,
+            "জরুরি অবস্থায় এই অনুরোধের পাশাপাশি সরাসরি হাসপাতালের ব্লাড ব্যাংক/চিকিৎসা দলের সঙ্গে যোগাযোগ করুন। MadhuBlood দাতার সাড়া বা চিকিৎসাগত উপযুক্ততার নিশ্চয়তা দেয় না।",
+            "In an emergency, contact the hospital blood bank or care team directly as well. MadhuBlood cannot guarantee a donor response or medical eligibility.",
+          )}
         </p>
-        {staff && <PostDraftImport
-          onApply={(values) => {
-            const form = formRef.current;
-            if (!form) return;
-            for (const [key, value] of Object.entries(values)) {
-              const input = form.elements.namedItem(key);
-              if (
-                input instanceof HTMLInputElement ||
-                input instanceof HTMLSelectElement
-              )
-                input.value = value;
-            }
-            setOnBehalf(true);
-            setRequiredAt("");
-            for (const key of [
-              "contactConsent",
-              "shareContactWithMembers",
-              "verifiedByPhone",
-              "representativeConsent",
-            ]) {
-              const input = form.elements.namedItem(key);
-              if (input instanceof HTMLInputElement) input.checked = false;
-            }
-            form.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}
-        />}
+        {staff && (
+          <PostDraftImport
+            onApply={(values) => {
+              const form = formRef.current;
+              if (!form) return;
+              for (const [key, value] of Object.entries(values)) {
+                const input = form.elements.namedItem(key);
+                if (
+                  input instanceof HTMLInputElement ||
+                  input instanceof HTMLSelectElement
+                )
+                  input.value = value;
+              }
+              setOnBehalf(true);
+              setRequiredAt("");
+              for (const key of [
+                "contactConsent",
+                "shareContactWithMembers",
+                "verifiedByPhone",
+                "representativeConsent",
+              ]) {
+                const input = form.elements.namedItem(key);
+                if (input instanceof HTMLInputElement) input.checked = false;
+              }
+              form.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          />
+        )}
         {staff && <DraftsPanel onLoad={loadDraft} />}
         {staff && draftId && (
           <p role="status">
@@ -243,7 +249,7 @@ export function CreateRequest() {
                 {t(
                   en,
                   "পরিবারের অ্যাকাউন্ট প্রয়োজন নেই",
-                  "No family account needed",
+                  "No Family Account Needed",
                 )}
               </h3>
               <p>
@@ -299,13 +305,19 @@ export function CreateRequest() {
               </label>
             </section>
           )}
-          <Field label={t(en, "রোগীর পক্ষ থেকে যোগাযোগকারীর নাম", "Patient representative")}>
+          <Field
+            label={t(
+              en,
+              "রোগীর পক্ষ থেকে যোগাযোগকারীর নাম",
+              "Patient representative",
+            )}
+          >
             <input
               name="representative"
               required
               minLength={2}
               maxLength={80}
-              defaultValue={onBehalf ? "" : me?.name ?? ""}
+              defaultValue={onBehalf ? "" : (me?.name ?? "")}
             />
           </Field>
           <RequestContextFields />
@@ -352,7 +364,13 @@ export function CreateRequest() {
               <option value="routine">{t(en, "সাধারণ", "Routine")}</option>
             </select>
           </Field>
-          <Field label={t(en, "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র", "Hospital or care center in Madhupur")}>
+          <Field
+            label={t(
+              en,
+              "মধুপুরের হাসপাতাল / চিকিৎসাকেন্দ্র",
+              "Hospital or care center in Madhupur",
+            )}
+          >
             <input
               name="hospital"
               minLength={3}
@@ -361,7 +379,13 @@ export function CreateRequest() {
               required
             />
           </Field>
-          <Field label={t(en, "রোগী ও হাসপাতালের মধুপুরের এলাকা", "Madhupur area for the patient and hospital")}>
+          <Field
+            label={t(
+              en,
+              "রোগী ও হাসপাতালের মধুপুরের এলাকা",
+              "Madhupur area for the patient and hospital",
+            )}
+          >
             <LocationSelector
               key={draftId ?? urlArea ?? "new"}
               defaultLocationId={draftLocation.id}
@@ -414,14 +438,16 @@ export function CreateRequest() {
               ? t(en, "জমা হচ্ছে…", "Submitting…")
               : t(en, "যাচাইয়ের জন্য জমা দিন", "Submit for review")}
           </button>
-          {staff && <button
-            type="button"
-            className="button secondary"
-            disabled={busy || onBehalf}
-            onClick={saveDraft}
-          >
-            {t(en, "খসড়া সংরক্ষণ করুন", "Save draft")}
-          </button>}
+          {staff && (
+            <button
+              type="button"
+              className="button secondary"
+              disabled={busy || onBehalf}
+              onClick={saveDraft}
+            >
+              {t(en, "খসড়া সংরক্ষণ করুন", "Save draft")}
+            </button>
+          )}
           {staff && draftId && (
             <button
               type="button"

@@ -98,8 +98,8 @@ export function AuthPage({ mode }: { mode: "register" | "login" }) {
         <Droplets size={36} />
         <h1>
           {register
-            ? t(en, "জীবনের পাশে থাকার শুরু", "Make a difference. Join us.")
-            : t(en, "আবার স্বাগতম", "Welcome back")}
+            ? t(en, "জীবনের পাশে থাকার শুরু", "Make a Difference. Join Us.")
+            : t(en, "আবার স্বাগতম", "Welcome Back")}
         </h1>
         <p>
           {t(

@@ -53,7 +53,7 @@ export function MaintenanceView({
               {t(
                 en,
                 "কাজ সম্পন্ন হলে সাইটটি আবার চালু হবে",
-                "The site will be shown once work is completed",
+                "The Site Will Be Shown Once Work Is Completed",
               )}
             </h2>
           </div>

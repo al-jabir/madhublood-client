@@ -9,7 +9,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <section className="auth-shell">
       <aside className="auth-story">
-        <span className="eyebrow-label">MADHUPUR · TOGETHER FOR LIFE</span>
+        <span className="eyebrow-label">Madhupur · Together for Life</span>
         <div className="auth-symbol" aria-hidden="true">
           <Droplet size={76} strokeWidth={1.2} />
           <Heart size={24} />
@@ -18,7 +18,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           {t(
             en,
             "একটু ভালোবাসা।\nএকটি নতুন জীবন।",
-            "A little kindness.\nA whole new beginning.",
+            "A Little Kindness.\nA Whole New Beginning.",
           )}
         </h2>
         <p>

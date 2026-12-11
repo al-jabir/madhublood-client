@@ -20,7 +20,7 @@ export function AuditPanel() {
   return (
     <section className="panel admin-record-panel">
       <div className="admin-section-heading">
-        <h2>{t(en, "সাম্প্রতিক কার্যক্রম", "Recent activity")}</h2>
+        <h2>{t(en, "সাম্প্রতিক কার্যক্রম", "Recent Activity")}</h2>
         <p>
           {t(
             en,

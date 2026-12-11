@@ -75,7 +75,7 @@ export function DemoExamples({
   return (
     <section className="panel demo-examples">
       <span className="badge">
-        {t(en, "ডেমো · কাল্পনিক উদাহরণ", "DEMO · Fictional examples")}
+        {t(en, "ডেমো · কাল্পনিক উদাহরণ", "Demo · Fictional Examples")}
       </span>
       <h2>
         {kind === "donor"

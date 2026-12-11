@@ -64,7 +64,7 @@ export async function downloadRequestCard(data: {
   }
 
   text("MadhuBlood", 100, 42, "#ef4444", true);
-  text(data.en ? "BLOOD REQUEST" : "রক্তের প্রয়োজন", 178, 34, "#94a3b8", true);
+  text(data.en ? "Blood Request" : "রক্তের প্রয়োজন", 178, 34, "#94a3b8", true);
   text(data.bloodGroup, 370, 170, "#ef4444", true);
   text(
     `${data.units} ${data.en ? "units needed" : "ইউনিট প্রয়োজন"}`,
@@ -78,11 +78,11 @@ export async function downloadRequestCard(data: {
   c.moveTo(72, 490);
   c.lineTo(1008, 490);
   c.stroke();
-  text(data.en ? "HOSPITAL" : "হাসপাতাল", 550, 24, "#94a3b8");
+  text(data.en ? "Hospital" : "হাসপাতাল", 550, 24, "#94a3b8");
   const last = wrap(data.hospital, 610, 44, 3);
-  text(data.en ? "AREA" : "এলাকা", last + 70, 24, "#94a3b8");
+  text(data.en ? "Area" : "এলাকা", last + 70, 24, "#94a3b8");
   wrap(data.area, last + 120, 32, 2);
-  text(data.en ? "NEEDED BY" : "প্রয়োজনের সময়", 940, 24, "#94a3b8");
+  text(data.en ? "Needed By" : "প্রয়োজনের সময়", 940, 24, "#94a3b8");
   text(
     new Date(data.requiredAt).toLocaleString(data.en ? "en-GB" : "bn-BD"),
     995,

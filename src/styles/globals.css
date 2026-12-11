@@ -38,6 +38,9 @@ select,
 textarea {
   font: inherit;
 }
+label {
+  text-transform: capitalize;
+}
 button,
 a,
 input,
@@ -47,6 +50,7 @@ textarea {
 }
 button {
   cursor: pointer;
+  text-transform: capitalize;
 }
 button:disabled {
   opacity: 0.5;
@@ -194,6 +198,7 @@ nav a {
   padding: 8px 0;
   color: var(--muted);
   transition: color 0.15s;
+  text-transform: capitalize;
 }
 nav a:hover {
   color: var(--red);
@@ -242,6 +247,7 @@ nav a.active:after {
   border-radius: 6px;
   min-height: 48px;
   transition: filter 0.15s;
+  text-transform: capitalize;
 }
 .button:hover {
   filter: brightness(0.93);
@@ -672,7 +678,9 @@ nav a.active:after {
   border-radius: 12px;
   background: var(--bg);
   padding: 24px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
   display: flex;
   flex-direction: column;
 }

@@ -29,7 +29,8 @@ const emergencyList: EmergencyContact[] = [
     phone: "01730324750",
     displayPhone: "01730-324750",
     descBn: "জরুরি চিকিৎসা সেবা, রক্তের প্রয়োজনে যোগাযোগ ও স্বাস্থ্য সহায়তা।",
-    descEn: "Emergency medical department, blood transfusion coordination, and clinical support.",
+    descEn:
+      "Emergency medical department, blood transfusion coordination, and clinical support.",
     icon: Building2,
     available: "২৪ ঘণ্টা জরুরি বিভাগ",
   },
@@ -49,7 +50,8 @@ const emergencyList: EmergencyContact[] = [
     phone: "01320044795",
     displayPhone: "01320-044795",
     descBn: "যেকোনো জরুরি নিরাপত্তা বা আইন-শৃঙ্খলা সংক্রান্ত প্রয়োজনে।",
-    descEn: "Direct helpline for urgent security and community assistance in Madhupur.",
+    descEn:
+      "Direct helpline for urgent security and community assistance in Madhupur.",
     icon: Shield,
     available: "২৪ ঘণ্টা সহায়তা",
   },

@@ -297,7 +297,7 @@ export function Notifications() {
             <AlertCircle size={32} />
           </div>
           <h3 className="inbox-empty-title">
-            {t(en, "বার্তা লোড করা সম্ভব হয়নি", "Could not load messages")}
+            {t(en, "বার্তা লোড করা সম্ভব হয়নি", "Could Not Load Messages")}
           </h3>
           <p className="inbox-empty-desc">
             {q.error instanceof Error

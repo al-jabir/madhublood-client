@@ -26,7 +26,7 @@ export function DraftsPanel({
   });
   return (
     <section className="panel">
-      <h2>{t(en, "সংরক্ষিত খসড়া", "Saved drafts")}</h2>
+      <h2>{t(en, "সংরক্ষিত খসড়া", "Saved Drafts")}</h2>
       <p>
         {t(
           en,

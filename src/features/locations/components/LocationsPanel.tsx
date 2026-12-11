@@ -44,7 +44,7 @@ export function LocationsPanel() {
           </p>
         )}
         <div className="admin-section-heading">
-          <h2>{t(en, "যাচাইকৃত এলাকা যোগ করুন", "Add a reviewed location")}</h2>
+          <h2>{t(en, "যাচাইকৃত এলাকা যোগ করুন", "Add a Reviewed Location")}</h2>
           <p>
             {t(
               en,
@@ -152,7 +152,7 @@ export function LocationsPanel() {
       </section>
       <section className="panel">
         <div className="admin-section-heading">
-          <h2>{t(en, "সংরক্ষিত এলাকা", "Location directory")}</h2>
+          <h2>{t(en, "সংরক্ষিত এলাকা", "Location Directory")}</h2>
           <p>
             {q.data.items.length}{" "}
             {t(en, "টি এলাকা দেখানো হচ্ছে", "locations shown")}

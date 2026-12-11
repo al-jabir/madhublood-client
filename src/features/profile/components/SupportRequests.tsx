@@ -78,7 +78,7 @@ export function SupportRequests() {
         </button>
       </form>
       <div className="support-history-heading">
-        <h4>{t(en, "আপনার অনুরোধ", "Your requests")}</h4>
+        <h4>{t(en, "আপনার অনুরোধ", "Your Requests")}</h4>
         <button
           type="button"
           className="text-link"

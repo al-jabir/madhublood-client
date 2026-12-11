@@ -56,7 +56,7 @@ export function EditRequest() {
   return (
     <section className="page narrow">
       <div className="page-heading">
-        <h1>{t(en, "অনুরোধ সম্পাদনা", "Edit request")}</h1>
+        <h1>{t(en, "অনুরোধ সম্পাদনা", "Edit Request")}</h1>
         <p>
           {t(
             en,

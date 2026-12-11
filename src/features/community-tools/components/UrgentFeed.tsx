@@ -40,9 +40,9 @@ export function UrgentFeed() {
         <div>
           <span className="tool-eyebrow">
             <Droplets size={16} />
-            {t(en, "দ্রুত সহায়তা", "URGENT SUPPORT")}
+            {t(en, "দ্রুত সহায়তা", "Urgent Support")}
           </span>
-          <h2>{t(en, "জরুরি রক্তের অনুরোধ", "Urgent blood requests")}</h2>
+          <h2>{t(en, "জরুরি রক্তের অনুরোধ", "Urgent Blood Requests")}</h2>
           <p>
             {t(
               en,

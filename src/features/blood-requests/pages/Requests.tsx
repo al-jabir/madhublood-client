@@ -16,7 +16,7 @@ export function Requests() {
   return (
     <section className="page">
       <PageHeading
-        title={t(en, "রক্তের অনুরোধ", "Blood requests")}
+        title={t(en, "রক্তের অনুরোধ", "Blood Requests")}
         desc={t(
           en,
           "যাচাইকৃত অনুরোধে সাড়া দিন। যোগাযোগ সর্বদা সম্মতিভিত্তিক।",

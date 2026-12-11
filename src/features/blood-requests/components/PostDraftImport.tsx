@@ -102,7 +102,7 @@ export function PostDraftImport({
       className="panel"
       style={{ display: "grid", gap: 16, marginBottom: 24 }}
     >
-      <h2>{t(en, "পোস্ট থেকে খসড়া তৈরি", "Draft from a social post")}</h2>
+      <h2>{t(en, "পোস্ট থেকে খসড়া তৈরি", "Draft from a Social Post")}</h2>
       <p>
         {t(
           en,

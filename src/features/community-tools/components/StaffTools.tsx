@@ -30,7 +30,7 @@ export function CoordinatorTasks({
   });
   return (
     <section className="community-tool">
-      <h3>{t(en, "এই পাতার যোগাযোগের কাজ", "Follow-up tasks on this page")}</h3>
+      <h3>{t(en, "এই পাতার যোগাযোগের কাজ", "Follow-up Tasks on This Page")}</h3>
       <p className="tool-muted">
         {t(
           en,
@@ -126,7 +126,7 @@ function AnnouncementEditor({ initial }: { initial: Announcement | null }) {
         save.mutate();
       }}
     >
-      <h2>{t(en, "কমিউনিটির ঘোষণা", "Community announcement")}</h2>
+      <h2>{t(en, "কমিউনিটির ঘোষণা", "Community Announcement")}</h2>
       <p className="tool-muted">
         {t(
           en,
@@ -247,7 +247,7 @@ export function CommunityOperations() {
           {t(
             en,
             "মানুষের পর্যালোচনা প্রয়োজন",
-            "Requests needing a closer look",
+            "Requests Needing a Closer Look",
           )}
         </h2>
         <p className="tool-muted">

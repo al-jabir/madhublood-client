@@ -14,28 +14,30 @@ export function CommunityStats({ enabled = true }: { enabled?: boolean }) {
   const metrics = [
     [
       "activeRequests",
-      t(en, "সক্রিয় রক্তের অনুরোধ", "Active blood requests"),
+      t(en, "সক্রিয় রক্তের অনুরোধ", "Active Blood Requests"),
       "/requests",
     ],
     [
       "availableDonors",
-      t(en, "রক্তদানে প্রস্তুত", "Available donor profiles"),
+      t(en, "রক্তদানে প্রস্তুত", "Available Donor Profiles"),
       "/donors?available=true",
     ],
     [
       "contributingDonors",
-      t(en, "রক্তদান নথিভুক্ত করেছেন", "Members recording donations"),
+      t(en, "রক্তদান নথিভুক্ত করেছেন", "Members Recording Donations"),
       "/how-it-works",
     ],
     [
       "recordedDonations",
-      t(en, "নথিভুক্ত রক্তদান", "Recorded donations"),
+      t(en, "নথিভুক্ত রক্তদান", "Recorded Donations"),
       "/how-it-works",
     ],
   ];
   return (
     <section className="section-wrapper community-live-section">
-      <h2>{t(en, "আমাদের কমিউনিটির বর্তমান চিত্র", "Our community, live")}</h2>
+      <h2>
+        {t(en, "আমাদের কমিউনিটির বর্তমান চিত্র", "Our Community at a Glance")}
+      </h2>
       <p>
         {t(
           en,

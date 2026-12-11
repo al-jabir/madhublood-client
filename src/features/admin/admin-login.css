@@ -2,7 +2,12 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at 50% 10%, #1e1b2e 0%, #0f172a 60%, #020617 100%);
+  background: radial-gradient(
+    circle at 50% 10%,
+    #1e1b2e 0%,
+    #0f172a 60%,
+    #020617 100%
+  );
   color: #f8fafc;
   font-family: inherit;
   position: relative;
@@ -69,7 +74,6 @@
   font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.8px;
-  text-transform: uppercase;
   background: rgba(225, 29, 72, 0.2);
   color: #fb7185;
   border: 1px solid rgba(244, 63, 94, 0.35);
@@ -134,7 +138,11 @@
   width: 52px;
   height: 52px;
   margin: 0 auto 16px;
-  background: linear-gradient(135deg, rgba(225, 29, 72, 0.25) 0%, rgba(190, 18, 60, 0.1) 100%);
+  background: linear-gradient(
+    135deg,
+    rgba(225, 29, 72, 0.25) 0%,
+    rgba(190, 18, 60, 0.1) 100%
+  );
   border: 1px solid rgba(244, 63, 94, 0.4);
   border-radius: 16px;
   display: flex;

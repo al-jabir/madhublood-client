@@ -354,9 +354,9 @@ export function VolunteerDashboard({
           <div>
             <span className="volunteer-eyebrow">
               <HeartHandshake size={16} />
-              {t(en, "মানুষের পাশে, প্রতিটি ধাপে", "CARE THROUGH EVERY STEP")}
+              {t(en, "মানুষের পাশে, প্রতিটি ধাপে", "Care Through Every Step")}
             </span>
-            <h1>{t(en, "স্বেচ্ছাসেবকের ড্যাশবোর্ড", "Volunteer dashboard")}</h1>
+            <h1>{t(en, "স্বেচ্ছাসেবকের ড্যাশবোর্ড", "Volunteer Dashboard")}</h1>
             <p>
               {t(
                 en,
@@ -393,7 +393,7 @@ export function VolunteerDashboard({
         {!submit && !manage ? (
           <div className="volunteer-empty">
             <ClipboardList size={30} />
-            <h2>{t(en, "কাজের অনুমতি প্রয়োজন", "Work permission required")}</h2>
+            <h2>{t(en, "কাজের অনুমতি প্রয়োজন", "Work Permission Required")}</h2>
             <p>
               {t(
                 en,
@@ -512,7 +512,7 @@ export function VolunteerDashboard({
                     <div className="volunteer-guidance">
                       <div>
                         <span className="volunteer-eyebrow">
-                          {t(en, "আপনার পরের কাজ", "YOUR NEXT STEP")}
+                          {t(en, "আপনার পরের কাজ", "Your Next Step")}
                         </span>
                         <h2>
                           {q.data.stats.callbacks > 0
@@ -1125,7 +1125,7 @@ export function VolunteerDashboard({
                     <div className="volunteer-list-heading">
                       <div>
                         <h2>
-                          {t(en, "আমার কাজের ইতিহাস", "My activity history")}
+                          {t(en, "আমার কাজের ইতিহাস", "My Activity History")}
                         </h2>
                         <p>
                           {t(

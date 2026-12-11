@@ -163,7 +163,7 @@ export function Dashboard() {
             <div className="dashboard-summary">
               <div className="panel">
                 <Activity className="red" />
-                <h3>{t(en, "আমার রক্তের অনুরোধ", "My blood requests")}</h3>
+                <h3>{t(en, "আমার রক্তের অনুরোধ", "My Blood Requests")}</h3>
                 <strong className="metric">
                   {q.isError || q.isPending
                     ? "—"
@@ -173,7 +173,7 @@ export function Dashboard() {
               </div>
               <div className="panel">
                 <ShieldCheck className="green" />
-                <h3>{t(en, "ব্যক্তিগত প্রোফাইল", "Personal profile")}</h3>
+                <h3>{t(en, "ব্যক্তিগত প্রোফাইল", "Personal Profile")}</h3>
                 <strong>
                   {me?.profileCompleted
                     ? t(en, "সম্পূর্ণ", "Complete")
@@ -183,7 +183,7 @@ export function Dashboard() {
               {canVolunteer(me, "submit-referrals") && (
                 <Link to="/requests/new" className="panel create-tile">
                   <Plus />
-                  <h3>{t(en, "নতুন অনুরোধ", "Create a request")}</h3>
+                  <h3>{t(en, "নতুন অনুরোধ", "Create a Request")}</h3>
                   <ArrowUpRight />
                 </Link>
               )}
@@ -191,7 +191,7 @@ export function Dashboard() {
                 <Link to="/requests" className="panel create-tile">
                   <Activity />
                   <h3>
-                    {t(en, "প্রকাশিত অনুরোধ দেখুন", "View blood requests")}
+                    {t(en, "প্রকাশিত অনুরোধ দেখুন", "View Blood Requests")}
                   </h3>
                   <ArrowUpRight />
                 </Link>
@@ -202,7 +202,7 @@ export function Dashboard() {
                 <Link to="/volunteer" className="panel create-tile">
                   <HeartHandshake />
                   <h3>
-                    {t(en, "স্বেচ্ছাসেবকের ড্যাশবোর্ড", "Volunteer workspace")}
+                    {t(en, "স্বেচ্ছাসেবকের ড্যাশবোর্ড", "Volunteer Workspace")}
                   </h3>
                   <ArrowUpRight />
                 </Link>
@@ -246,7 +246,7 @@ export function Dashboard() {
                     {t(
                       en,
                       "আপনি কি রক্তদানে আগ্রহী?",
-                      "Are you interested in donating blood?",
+                      "Are You Interested in Donating Blood?",
                     )}
                   </h4>
                   <p>
@@ -267,7 +267,7 @@ export function Dashboard() {
               </div>
             ) : null}
 
-            <h2>{t(en, "আমার অনুরোধ", "My requests")}</h2>
+            <h2>{t(en, "আমার অনুরোধ", "My Requests")}</h2>
             <CursorPager
               navigation={pagination}
               nextCursor={q.data?.nextCursor}
@@ -300,7 +300,7 @@ export function Dashboard() {
         {tab === "profile" && <ProfileOverview />}
         {tab === "donor" && (
           <section className="donor-onboarding">
-            <h2>{t(en, "রক্তদাতা হিসেবে আপনার তথ্য", "Your donor details")}</h2>
+            <h2>{t(en, "রক্তদাতা হিসেবে আপনার তথ্য", "Your Donor Details")}</h2>
             <p>
               {t(
                 en,
