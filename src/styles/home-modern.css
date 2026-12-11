@@ -2540,6 +2540,247 @@ html.dark .maintenance-fullscreen-page .maintenance-card,
   }
 }
 
+/* Recoverable app error page */
+.app-error-screen {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(18px, 5vw, 48px);
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app-error-glow {
+  position: absolute;
+  z-index: -1;
+  width: min(58vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+.app-error-glow-one {
+  top: -36%;
+  left: -15%;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.11), transparent 68%);
+}
+
+.app-error-glow-two {
+  right: -18%;
+  bottom: -48%;
+  background: radial-gradient(
+    circle,
+    rgba(248, 113, 113, 0.12),
+    transparent 68%
+  );
+}
+
+.app-error-card {
+  width: min(100%, 580px);
+  padding: clamp(26px, 5vw, 48px);
+  border: 1px solid color-mix(in srgb, var(--red) 14%, var(--line));
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--bg) 92%, white);
+  box-shadow: 0 28px 90px rgba(30, 41, 59, 0.12);
+  text-align: center;
+  animation: app-error-enter 380ms ease-out both;
+}
+
+[data-theme="dark"] .app-error-card,
+html.dark .app-error-card,
+.dark .app-error-card {
+  background: color-mix(in srgb, var(--bg) 92%, #fff 8%);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32);
+}
+
+@keyframes app-error-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-error-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.app-error-brand > span:last-child > span {
+  color: var(--red);
+}
+
+.app-error-brand small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.app-error-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #fff;
+  background: var(--red);
+}
+
+.app-error-symbol {
+  width: 82px;
+  height: 82px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin: 34px auto 18px;
+  border: 1px solid rgba(220, 38, 38, 0.18);
+  border-radius: 25px;
+  color: var(--red);
+  background: rgba(220, 38, 38, 0.07);
+}
+
+.app-error-symbol-halo {
+  position: absolute;
+  inset: -7px;
+  border: 1px dashed rgba(220, 38, 38, 0.25);
+  border-radius: 30px;
+  animation: spin-slow 28s linear infinite;
+}
+
+.app-error-eyebrow {
+  display: inline-flex;
+  padding: 6px 11px;
+  border: 1px solid rgba(220, 38, 38, 0.14);
+  border-radius: 999px;
+  color: var(--red);
+  background: rgba(220, 38, 38, 0.06);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.app-error-card h1 {
+  margin: 16px 0 9px;
+  color: var(--ink);
+  font-size: clamp(23px, 4vw, 30px);
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.app-error-description {
+  max-width: 430px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.app-error-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-top: 27px;
+}
+
+.app-error-retry,
+.app-error-home {
+  min-height: 46px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  padding: 0 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.app-error-retry {
+  border-color: var(--red);
+  color: #fff;
+  background: var(--red);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.2);
+}
+
+.app-error-home {
+  color: var(--ink);
+  background: var(--bg);
+}
+
+.app-error-retry:hover,
+.app-error-home:hover {
+  transform: translateY(-2px);
+}
+
+.app-error-home:hover {
+  border-color: color-mix(in srgb, var(--red) 38%, var(--line));
+}
+
+.app-error-retry:focus-visible,
+.app-error-home:focus-visible,
+.app-error-brand:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--red) 55%, transparent);
+  outline-offset: 3px;
+}
+
+.app-error-footnote {
+  margin-top: 23px;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .app-error-card {
+    border-radius: 23px;
+  }
+
+  .app-error-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-error-card,
+  .app-error-symbol-halo {
+    animation: none;
+  }
+
+  .app-error-retry,
+  .app-error-home {
+    transition: none;
+  }
+}
+
 /* Maintenance Header: Keep standard header, remove nav items, preserve login & controls */
 .site-header.maintenance-header {
   display: flex !important;
