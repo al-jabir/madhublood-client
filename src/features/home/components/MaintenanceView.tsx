@@ -1,5 +1,4 @@
-import { Link } from "react-router-dom";
-import { Wrench, ShieldAlert, Info, Sparkles, Eye } from "lucide-react";
+import { Wrench, ShieldAlert, Info, Sparkles } from "lucide-react";
 import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 
@@ -7,16 +6,12 @@ interface MaintenanceViewProps {
   supportMessage?: string;
   isFetching?: boolean;
   onRefresh?: () => void;
-  isAdmin?: boolean;
-  onPreview?: () => void;
 }
 
 export function MaintenanceView({
   supportMessage,
   isFetching,
   onRefresh,
-  isAdmin,
-  onPreview,
 }: MaintenanceViewProps) {
   const { en } = usePrefs();
 
@@ -104,8 +99,8 @@ export function MaintenanceView({
             <p>
               {t(
                 en,
-                "অতি জরুরী পরিস্থিতিতে সরাসরি নিকটস্থ হাসপাতাল, ব্লাড ব্যাংক বা স্থানীয় জরুরি হেল্পলাইনে যোগাযোগ করার অনুরোধ করা হচ্ছে।",
-                "In urgent medical emergencies, please directly contact your nearest hospital blood bank or local emergency services.",
+                "অতি জরুরি প্রয়োজনে মধুপুরের নিকটস্থ হাসপাতাল বা ব্লাড ব্যাংকের সঙ্গে সরাসরি যোগাযোগ করুন।",
+                "For urgent needs, contact a nearby hospital or blood bank in Madhupur directly.",
               )}
             </p>
           </div>
@@ -125,42 +120,6 @@ export function MaintenanceView({
             </button>
           )}
         </div>
-        {/* Admin / Staff Controls (only if admin previews view) */}
-        {isAdmin && (
-          <div className="maintenance-admin-card">
-            <div className="maintenance-admin-info">
-              <span className="maintenance-admin-tag">
-                {t(en, "অ্যাডমিন অ্যাক্সেস", "Admin Access")}
-              </span>
-              <p>
-                {t(
-                  en,
-                  "আপনি প্রশাসক হিসেবে যুক্ত আছেন। রক্ষণাবেক্ষণ মোড বন্ধ করতে অ্যাডমিন সেটিংসে যান অথবা সাইটের প্রিভিউ দেখুন।",
-                  "You are logged in as an administrator. You can turn off maintenance mode in settings or preview the live site.",
-                )}
-              </p>
-            </div>
-            <div className="maintenance-admin-buttons">
-              <Link
-                to="/admin?section=settings"
-                className="button secondary small"
-              >
-                <Wrench size={14} />
-                <span>{t(en, "অ্যাডমিন সেটিংস", "Admin Settings")}</span>
-              </Link>
-              {onPreview && (
-                <button
-                  type="button"
-                  className="button secondary small"
-                  onClick={onPreview}
-                >
-                  <Eye size={14} />
-                  <span>{t(en, "সাইট প্রিভিউ", "Preview Site")}</span>
-                </button>
-              )}
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );

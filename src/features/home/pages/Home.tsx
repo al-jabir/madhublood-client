@@ -184,7 +184,6 @@ export function Home() {
         supportMessage={platform.data?.supportMessage}
         isFetching={platform.isFetching}
         onRefresh={() => platform.refetch()}
-        isAdmin={false}
       />
     );
   }

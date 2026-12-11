@@ -43,8 +43,9 @@ export function RootLayout() {
   const platformQuery = useQuery({
     queryKey: ["platform"],
     queryFn: superAdminApi.platform,
-    staleTime: 120000,
-    refetchInterval: 60000,
+    staleTime: 15000,
+    refetchInterval: 15000,
+    refetchOnWindowFocus: true,
   });
 
   const isMaintenance = Boolean(platformQuery.data?.maintenance);
@@ -75,6 +76,56 @@ export function RootLayout() {
         </main>
         <Toaster richColors position="top-center" />
       </>
+    );
+
+  // Maintenance mode closes every public route, including sign-in and
+  // registration. The admin routes above remain available to administrators.
+  if (isMaintenance)
+    return (
+      <div className="maintenance-fullscreen-page">
+        <header className="maintenance-fullscreen-topbar">
+          <Link to="/" className="brand" aria-label="MadhuBlood">
+            <span className="brand-icon">
+              <Droplets fill="currentColor" />
+            </span>
+            <span>
+              Madhu<span className="red">Blood</span>
+              <small>
+                {t(
+                  en,
+                  "মধুপুরে রক্তদাতা সমন্বয়",
+                  "Madhupur donor coordination",
+                )}
+              </small>
+            </span>
+          </Link>
+          <div className="maintenance-fullscreen-controls">
+            <button
+              className="icon"
+              onClick={toggleLang}
+              aria-label="Change language"
+            >
+              <Languages size={17} />
+              <span>{en ? "বাংলা" : "EN"}</span>
+            </button>
+            <button
+              className="icon"
+              onClick={toggleTheme}
+              aria-label="Toggle theme"
+            >
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+          </div>
+        </header>
+        <main id="main" className="maintenance-fullscreen-main">
+          <MaintenanceView
+            supportMessage={platformQuery.data?.supportMessage}
+            isFetching={platformQuery.isFetching}
+            onRefresh={() => void platformQuery.refetch()}
+          />
+        </main>
+        <Toaster richColors position="top-center" />
+      </div>
     );
 
   return (
@@ -266,24 +317,9 @@ export function RootLayout() {
             </button>
           </aside>
         )}
-        {isMaintenance && !isAdmin ? (
-          isAuthRoute ? (
-            <Suspense fallback={<Loading />}>
-              <Outlet />
-            </Suspense>
-          ) : (
-            <MaintenanceView
-              supportMessage={platformQuery.data?.supportMessage}
-              isFetching={platformQuery.isFetching}
-              onRefresh={() => platformQuery.refetch()}
-              isAdmin={false}
-            />
-          )
-        ) : (
-          <Suspense fallback={<Loading />}>
-            <Outlet />
-          </Suspense>
-        )}
+        <Suspense fallback={<Loading />}>
+          <Outlet />
+        </Suspense>
       </main>
       {(!isMaintenance || isAdmin) && (
         <footer>
