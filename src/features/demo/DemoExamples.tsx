@@ -5,21 +5,26 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { toast } from "sonner";
 import { errorText } from "@/utils/error-text";
+import { qc } from "@/lib/query-client";
 export function DemoExamples({
   manage = false,
   enabled = true,
+  kind,
 }: {
   manage?: boolean;
   enabled?: boolean;
+  kind?: "donor" | "request";
 }) {
   const { en } = usePrefs();
   const [page, setPage] = useState(0);
   const [busy, setBusy] = useState(false);
   const q = useQuery({
-    queryKey: ["demo-data"],
-    queryFn: demoApi.list,
+    queryKey: ["demo-data", manage ? "manage" : "public"],
+    queryFn: manage ? demoApi.manage : demoApi.list,
     retry: false,
     enabled,
+    staleTime: manage ? 120000 : 15000,
+    refetchOnWindowFocus: !manage,
   });
   async function change(clear: boolean) {
     if (
@@ -37,7 +42,7 @@ export function DemoExamples({
     try {
       if (clear) await demoApi.clear();
       else await demoApi.generate();
-      await q.refetch();
+      await qc.invalidateQueries({ queryKey: ["demo-data"] });
       setPage(0);
       toast.success(t(en, "Demo তথ্য আপডেট হয়েছে", "Demo data updated"));
     } catch (e) {
@@ -46,26 +51,67 @@ export function DemoExamples({
       setBusy(false);
     }
   }
-  if (!manage && (!q.data?.total || q.isError)) return null;
-  const items = q.data?.items ?? [];
+  async function setVisibility(value: boolean) {
+    setBusy(true);
+    try {
+      await demoApi.visibility(value);
+      await qc.invalidateQueries({ queryKey: ["demo-data"] });
+      toast.success(
+        value
+          ? t(en, "ডেমো কার্ড চালু হয়েছে", "Demo cards are now visible")
+          : t(en, "ডেমো কার্ড লুকানো হয়েছে", "Demo cards are now hidden"),
+      );
+    } catch (e) {
+      toast.error(errorText(e));
+    } finally {
+      setBusy(false);
+    }
+  }
+  const publicVisible = q.data?.enabled ?? Boolean(q.data?.total);
+  if (!manage && (!publicVisible || !q.data?.total || q.isError)) return null;
+  const allItems = q.data?.items ?? [];
+  const items = kind ? allItems.filter((item) => item.kind === kind) : allItems;
   const pages = Math.ceil(items.length / 9);
   return (
     <section className="panel demo-examples">
       <span className="badge">
         {t(en, "ডেমো · কাল্পনিক উদাহরণ", "DEMO · Fictional examples")}
       </span>
-      <h2>{t(en, "কার্ডগুলো কীভাবে দেখাবে", "Explore example cards")}</h2>
+      <h2>
+        {kind === "donor"
+          ? t(en, "রক্তদাতা কার্ড · ডেমো", "Donor cards · demo")
+          : kind === "request"
+            ? t(en, "রক্তের অনুরোধ · ডেমো", "Blood requests · demo")
+            : t(en, "কার্ডগুলো কীভাবে দেখাবে", "Explore example cards")}
+      </h2>
       <p>
         {t(
           en,
-          "২৫টি রক্তদাতা ও ২৫টি অনুরোধের উদাহরণ। বাস্তব জরুরি অনুরোধ নয়। যোগাযোগ, matching বা notification হয় না।",
-          "25 donor and 25 request examples. These are not real emergencies. No contact, matching or notifications are available.",
+          kind === "donor"
+            ? "এগুলো কাল্পনিক রক্তদাতা কার্ড; বাস্তব ব্যক্তি, যোগাযোগ বা রক্তদাতা অনুসন্ধানের অংশ নয়।"
+            : kind === "request"
+              ? "এগুলো কাল্পনিক রক্তের অনুরোধ; বাস্তব জরুরি অনুরোধ, matching বা notification নয়।"
+              : "২৫টি রক্তদাতা ও ২৫টি অনুরোধের উদাহরণ। বাস্তব জরুরি অনুরোধ নয়। যোগাযোগ, matching বা notification হয় না।",
+          kind === "donor"
+            ? "Fictional donor cards only. They are not real people, contact details or part of donor search."
+            : kind === "request"
+              ? "Fictional blood requests only. They are not real emergencies and do not trigger matching or notifications."
+              : "25 donor and 25 request examples. These are not real emergencies. No contact, matching or notifications are available.",
         )}
       </p>
       {manage && (
         <div className="demo-actions">
           <button
             className="button"
+            disabled={busy || !items.length}
+            onClick={() => void setVisibility(!q.data?.enabled)}
+          >
+            {q.data?.enabled
+              ? t(en, "পাবলিক demo বন্ধ করুন", "Hide public demo")
+              : t(en, "পাবলিক demo চালু করুন", "Show public demo")}
+          </button>
+          <button
+            className="button secondary"
             disabled={busy || q.isPending}
             onClick={() => void change(false)}
           >
@@ -82,7 +128,12 @@ export function DemoExamples({
       )}
       {q.isError && manage && <p role="alert">{errorText(q.error)}</p>}
       <p role="status">
-        {items.length} {t(en, "টি demo উদাহরণ", "demo examples")}
+        {items.length} {t(en, "টি demo উদাহরণ", "demo examples")} ·{" "}
+        {manage && q.data?.enabled
+          ? t(en, "পাবলিক পেজে দেখা যাচ্ছে", "visible on public pages")
+          : manage
+            ? t(en, "পাবলিক পেজে লুকানো", "hidden from public pages")
+            : t(en, "শুধু ডেমো", "demo only")}
       </p>
       <div className="card-grid">
         {items.slice(page * 9, page * 9 + 9).map((item) => (
@@ -95,8 +146,12 @@ export function DemoExamples({
             <p>{item.area}</p>
             <p>
               {item.kind === "donor"
-                ? t(en, "রক্তদাতা কার্ডের উদাহরণ", "Example donor card")
-                : `${item.units} ${t(en, "ব্যাগ · উদাহরণ হাসপাতাল", "units · Example hospital")}`}
+                ? t(
+                    en,
+                    "কাল্পনিক রক্তদাতা · যোগাযোগ নেই",
+                    "Fictional donor · no contact",
+                  )
+                : `${item.hospital ?? t(en, "উদাহরণ হাসপাতাল", "Example hospital")} · ${item.units ?? 1} ${t(en, "ইউনিট প্রয়োজন", "units needed")}`}
             </p>
             <small>{t(en, "শুধু দেখার জন্য", "Preview only")}</small>
           </article>

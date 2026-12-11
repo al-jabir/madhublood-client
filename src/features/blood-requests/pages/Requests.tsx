@@ -7,6 +7,7 @@ import { usePrefs } from "@/store/preferences.store";
 import { t } from "@/i18n/translate";
 import { RequestList } from "@/features/blood-requests/components/RequestList";
 import { PageHeading } from "@/components/common/PageHeading";
+import { DemoExamples } from "@/features/demo/DemoExamples";
 
 export function Requests() {
   const { en } = usePrefs();
@@ -45,6 +46,7 @@ export function Requests() {
         </button>
       </div>
       {urgent ? <UrgentFeed /> : <RequestList />}
+      <DemoExamples kind="request" />
     </section>
   );
 }

@@ -20,6 +20,7 @@ import { Empty } from "@/components/feedback/Empty";
 import { Pager } from "@/components/ui/Pager";
 import { PageHeading } from "@/components/common/PageHeading";
 import { locationsApi } from "@/features/locations/api/locations.api";
+import { DemoExamples } from "@/features/demo/DemoExamples";
 
 export function Donors() {
   const { en } = usePrefs();
@@ -448,6 +449,7 @@ export function Donors() {
           <Pager page={page} total={q.data.total} setPage={setPage} />
         </>
       )}
+      <DemoExamples kind="donor" />
     </section>
   );
 }
